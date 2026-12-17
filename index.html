@@ -72,6 +72,9 @@
   .cents{margin:8px 6px 2px}
   .tuner .note{font-size:34px}
   .tabbox.dim-hl .hl{color:#c9d3e4;font-weight:400}
+  .tb-tuner{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--amber);
+    border:1px solid var(--line2);border-radius:999px;padding:3px 12px;white-space:nowrap}
+  .tb-tuner small{color:var(--muted)}
   .seq{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
   .seq-step{border:1px solid var(--line2);border-radius:12px;padding:10px 14px;min-width:128px;background:var(--panel)}
   .seq-step .sn{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
@@ -477,6 +480,7 @@
     <div class="topbar">
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Deschide roadmap-ul">☰</button>
       <div class="tb-title" id="topbarTitle">Lecții</div>
+      <div class="tb-tuner" id="tbTuner" title="Acordor live — intrarea e mereu pornită">♪ —</div>
     </div>
     <header class="lesson-head">
       <div>
@@ -534,21 +538,20 @@
         <h3>Intrare chitară — Scarlett</h3>
         <p class="hint" style="margin-bottom:8px">Semnal <b>clean / DI</b> prin Scarlett.</p>
         <div class="row">
-          <button class="btn small" id="micBtn" type="button">Pornește intrarea</button>
-          <span class="pill off" id="micState">oprită</span>
+          <span class="pill warn" id="micState">pornește…</span>
           <button class="btn ghost small" id="manualBtn" type="button">Mod manual</button>
         </div>
         <div style="margin-top:10px">
           <div class="seg chan-seg" role="group" aria-label="Canal de intrare">
-            <button type="button" data-chan="auto" class="on">Auto</button>
+            <button type="button" data-chan="auto">Auto</button>
             <button type="button" data-chan="0">Input 1</button>
-            <button type="button" data-chan="1">Input 2</button>
+            <button type="button" data-chan="1" class="on">Input 2</button>
           </div>
         </div>
         <div class="level" aria-hidden="true"><i id="levelBar"></i></div>
         <div class="tuner">
           <div class="note" id="tunerNote">—</div>
-          <div class="freq" id="tunerFreq">pornește intrarea, apoi cântă o notă singură, clean</div>
+          <div class="freq" id="tunerFreq">se pornește intrarea… apoi cântă o notă singură, clean</div>
           <div class="cents"><i id="centsDot"></i></div>
           <div class="cents-labels"><span>−50¢</span><span>0</span><span>+50¢</span></div>
         </div>
@@ -587,8 +590,10 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"
 /* corzi: număr coardă -> midi coardă liberă (acordaj standard) */
 var STRING_MIDI = {1:64, 2:59, 3:55, 4:50, 5:45, 6:40, 7:35};
 var STRING_LABEL = {1:"e",2:"B",3:"G",4:"D",5:"A",6:"E",7:"B"};
+var savedStrings = 6;
+try { if (localStorage.getItem("guitar-strings") === "7") savedStrings = 7; } catch(e){}
 var state = {
-  strings: 6,
+  strings: savedStrings,
   lesson: "u1",
   step: 0,
   u1Step: 0,
@@ -618,9 +623,14 @@ function audioCtx(){
   if (!AC){
     AC = new (window.AudioContext || window.webkitAudioContext)();
     buildAudioGraph();
-    ensureSamples(); /* încărcare leneșă: abia la prima intenție de sunet */
+    /* încărcare leneșă: sample-urile abia când contextul chiar rulează
+       (inputul pornește automat la încărcare, fără să tragă sunetele după el) */
+    if (AC.state === "running") ensureSamples();
   }
-  if (AC.state === "suspended") AC.resume();
+  if (AC.state === "suspended"){
+    var p = AC.resume();
+    if (p && p.then) p.then(function(){ ensureSamples(); }).catch(function(){});
+  }
   return AC;
 }
 /* Lanț de mixaj: bus-uri pe straturi -> ducking (pian+pad respiră sub tobă mare)
@@ -2188,7 +2198,8 @@ function loopStop(){
 /* ============================== detecție pitch ============================== */
 var mic = { stream:null, analysers:[null,null], bufs:[null,null], raf:null, lastNote:null, stableCount:0,
             lastStableMidi:null, listeners:[], settings:null, deviceLabel:"",
-            channel:"auto", activeChannel:0, rms:[0,0],
+            channel:1, activeChannel:1, rms:[0,0], starting:false, denied:false,
+            reconnectTimer:null, reconnectTries:0,
             displayMidi:null, displayCents:0, lastSeenAt:0, silenceFrames:0,
             diag:{ permission:"neverificată", devices:[], attempts:[], lastError:null, trackState:"—" } };
 function onDetectedNote(fn){ mic.listeners.push(fn); }
@@ -2229,7 +2240,7 @@ function autoCorrelate(buf, sampleRate){
   }
   var freq = sampleRate / T0;
   var clarity = maxVal / c[0];
-  if (freq < 55 || freq > 1400 || clarity < 0.50) return { freq:-1, rms:rms, clarity:clarity };
+  if (freq < 48 || freq > 1400 || clarity < 0.50) return { freq:-1, rms:rms, clarity:clarity };
   return { freq:freq, rms:rms, clarity:clarity };
 }
 function rmsOf(buf){
@@ -2271,6 +2282,9 @@ function pitchLoop(){
     mic.silenceFrames = 0;
     var name = NOTE_NAMES[midi % 12], oct = Math.floor(midi/12) - 1;
     noteEl.innerHTML = esc(name) + "<small>" + oct + "</small>";
+    var tbT = document.getElementById("tbTuner");
+    if (tbT) tbT.innerHTML = "♪ " + esc(name) + oct + " <small>" +
+      (cents >= 0 ? "+" : "") + cents + "¢ · Input " + (mic.activeChannel + 1) + "</small>";
     noteEl.classList.remove("held");
     freqEl.textContent = chanLabel + " · " + res.freq.toFixed(1) + " Hz · " +
       (cents >= 0 ? "+" : "") + cents + "¢";
@@ -2299,6 +2313,8 @@ function pitchLoop(){
     } else {
       mic.displayMidi = null;
       noteEl.textContent = "—";
+      var tbT2 = document.getElementById("tbTuner");
+      if (tbT2) tbT2.textContent = state.micOn ? "♪ Input " + (mic.activeChannel + 1) : "♪ —";
       noteEl.classList.remove("held");
       var loudest = Math.max(mic.rms[0], mic.rms[1]);
       freqEl.textContent = !state.micOn ? "intrarea e oprită"
@@ -2337,15 +2353,19 @@ async function queryMicPermission(){
       var st = await navigator.permissions.query({ name: "microphone" });
       mic.diag.permission = st.state === "granted" ? "permisă"
         : st.state === "denied" ? "REFUZATĂ în browser" : "neîntrebată încă (prompt)";
-      st.onchange = function(){ queryMicPermission(); };
+      st.onchange = function(){
+        queryMicPermission().then(function(){
+          if (st.state === "granted"){ mic.denied = false; ensureMicAuto(); }
+        });
+      };
     } else mic.diag.permission = "nereportată de browser";
   }catch(e){ mic.diag.permission = "nereportată de browser"; }
 }
 async function startMic(){
+  if (mic.starting || state.micOn) return;
+  mic.starting = true;
   var errBox = document.getElementById("micError");
   errBox.classList.add("hidden");
-  var btn = document.getElementById("micBtn");
-  btn.disabled = true; btn.textContent = "Se pornește…";
   document.getElementById("micState").className = "pill warn";
   document.getElementById("micState").textContent = "pornește…";
   mic.diag.attempts = []; mic.diag.lastError = null;
@@ -2361,6 +2381,14 @@ async function startMic(){
     var base = { echoCancellation: false, noiseSuppression: false, autoGainControl: false,
                  channelCount: { ideal: 2 } };
     var tries = [];
+    var savedDevice = null;
+    try { savedDevice = localStorage.getItem("guitar-mic-device"); } catch(e){}
+    if (savedDevice){
+      tries.push({ label: "dispozitivul salvat (exact) + stereo",
+        audio: Object.assign({}, base, { deviceId: { exact: savedDevice } }) });
+      tries.push({ label: "dispozitivul salvat (preferință) + stereo",
+        audio: Object.assign({}, base, { deviceId: { ideal: savedDevice } }) });
+    }
     tries.push({ label: "intrarea implicită din Windows + stereo", audio: Object.assign({}, base) });
     tries.push({ label: "cerere minimă {audio:true}", audio: true });
     var stream = null, lastErr = null;
@@ -2383,9 +2411,20 @@ async function startMic(){
     var track = stream.getAudioTracks()[0];
     mic.settings = track.getSettings ? track.getSettings() : {};
     mic.deviceLabel = track.label || "";
+    mic.denied = false; mic.reconnectTries = 0;
+    try {
+      if (mic.settings.deviceId) localStorage.setItem("guitar-mic-device", mic.settings.deviceId);
+      if (mic.deviceLabel) localStorage.setItem("guitar-mic-label", mic.deviceLabel);
+    } catch(e){}
     mic.diag.trackState = track.readyState + (track.muted ? " · muted" : "");
     track.addEventListener("ended", function(){
       mic.diag.trackState = "ended";
+      /* intrarea e mereu pornită: reconectare automată */
+      state.micOn = false; mic.stream = null; mic.analysers = [null, null];
+      cancelAnimationFrame(mic.raf);
+      document.getElementById("micState").className = "pill warn";
+      document.getElementById("micState").textContent = "se reconectează…";
+      scheduleMicReconnect();
     });
     track.addEventListener("mute", function(){
       mic.diag.trackState = "muted";
@@ -2394,7 +2433,12 @@ async function startMic(){
       mic.diag.trackState = track.readyState;
     });
     var ctx = audioCtx();
-    if (ctx.state === "suspended") await ctx.resume();
+    if (ctx.state === "suspended"){
+      /* fără gest, resume() poate rămâne în așteptare — nu blocăm pornirea;
+         primul click/tastă oriunde îl trezește (ensureMicAuto) */
+      try { await Promise.race([ctx.resume(),
+        new Promise(function(r){ setTimeout(r, 350); })]); } catch(e){}
+    }
     var src = ctx.createMediaStreamSource(stream);
     /* stereo real: splitter pe canale, câte un analyser pentru Input 1 și 2 */
     var splitter = ctx.createChannelSplitter(2);
@@ -2407,8 +2451,7 @@ async function startMic(){
     }
     state.micOn = true; state.manual = false;
     document.getElementById("micState").className = "pill ok";
-    document.getElementById("micState").textContent = "activă";
-    btn.textContent = "Oprește intrarea";
+    document.getElementById("micState").textContent = "activă · Input " + (mic.activeChannel + 1);
     updateManualUI();
     cancelAnimationFrame(mic.raf);
     pitchLoop();
@@ -2420,7 +2463,7 @@ async function startMic(){
     mic.diag.trackState = "—";
     document.getElementById("micState").className = "pill warn";
     document.getElementById("micState").textContent = "indisponibilă";
-    btn.textContent = "Reîncearcă intrarea";
+    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) mic.denied = true;
     errBox.innerHTML = micErrorHelp(err);
     errBox.classList.remove("hidden");
     var retry = document.getElementById("micRetryBtn");
@@ -2431,9 +2474,34 @@ async function startMic(){
     updateManualUI();
     refreshStageMode();
   }finally{
-    btn.disabled = false;
+    mic.starting = false;
   }
 }
+/* intrarea audio e MEREU pornită: pornire automată la încărcare, la primul
+   gest oriunde în pagină (dacă browserul cere gest), la reconectarea
+   dispozitivului și când permisiunea e acordată ulterior. Buton manual de
+   pornire/oprire nu există; rămâne doar Reîncearcă în mesajul de eroare. */
+function ensureMicAuto(){
+  if (AC && AC.state === "suspended"){ try { AC.resume(); } catch(e){} }
+  if (!state.micOn && !mic.starting && !mic.denied) startMic();
+}
+function scheduleMicReconnect(){
+  if (mic.reconnectTimer) return;
+  mic.reconnectTries++;
+  var delay = Math.min(8000, 700 * mic.reconnectTries);
+  mic.reconnectTimer = setTimeout(function(){
+    mic.reconnectTimer = null;
+    if (!state.micOn) startMic();
+  }, delay);
+}
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener){
+  navigator.mediaDevices.addEventListener("devicechange", function(){
+    if (!state.micOn && !mic.denied) scheduleMicReconnect();
+  });
+}
+["pointerdown", "keydown", "touchstart"].forEach(function(ev){
+  document.addEventListener(ev, function(){ ensureMicAuto(); }, { passive:true });
+});
 function stopMic(keepUi){
   if (mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); });
   mic.stream = null; mic.analysers = [null, null]; mic.settings = null;
@@ -2441,14 +2509,13 @@ function stopMic(keepUi){
   cancelAnimationFrame(mic.raf);
   if (!keepUi){
     state.micOn = false;
-    document.getElementById("micState").className = "pill off";
-    document.getElementById("micState").textContent = "oprită";
-    document.getElementById("micBtn").textContent = "Pornește intrarea";
+    document.getElementById("micState").className = "pill warn";
+    document.getElementById("micState").textContent = "pornește…";
     var lb = document.getElementById("levelBar");
     if (lb) lb.style.width = "0";
     var tn = document.getElementById("tunerNote");
     tn.textContent = "—"; tn.classList.remove("held");
-    document.getElementById("tunerFreq").textContent = "pornește intrarea, apoi cântă o notă singură, clean";
+    document.getElementById("tunerFreq").textContent = "se pornește intrarea… apoi cântă o notă singură, clean";
   }
 }
 function updateManualUI(){
@@ -2561,6 +2628,7 @@ function stepHear(stage){
     "D|--------------0---|------------------|\n" +
     "A|--------0--2------|--------0--2------|\n" +
     'E|-<span class="hl">0</span>--<span class="hl">0</span>--3----------|-<span class="hl">0</span>--<span class="hl">0</span>--3-------<span class="hl">12</span>-|\n' +
+    (state.strings === 7 ? "B|------------------|------------------|\n" : "") +
     '   <span class="hl">0</span> = E2 (coarda 6 liberă) · <span class="hl">12</span> = E3 (o octavă mai sus)' +
     "</pre></div>" +
     '<p class="sub" style="margin-top:14px">Observă finalul: riff-ul urcă și aterizează pe <b>E3 — coarda 6, fretul 12</b>. ' +
@@ -2655,7 +2723,8 @@ function promptPool(){
     { note:"E", string:3, fret:9 }, { note:"A", string:3, fret:2 }
   ];
   if (state.strings === 7){
-    pool.push({ note:"E", string:7, fret:5 }, { note:"A", string:7, fret:10 });
+    pool.push({ note:"B", string:7, fret:0 }, { note:"E", string:7, fret:5 },
+              { note:"A", string:7, fret:10 }, { note:"B", string:7, fret:12 });
   }
   return pool.map(function(p){
     p.midi = STRING_MIDI[p.string] + p.fret;
@@ -2665,17 +2734,23 @@ function promptPool(){
 }
 function stepPlay(stage){
   if (!state.play){
-    state.play = { queue: shuffle(promptPool()).slice(0, 8), idx:0, hint:false,
+    var poolAll = promptPool();
+    var sevenPool = poolAll.filter(function(p){ return p.string === 7; });
+    var queue = sevenPool.length
+      ? shuffle(shuffle(sevenPool).slice(0, 3).concat(
+          shuffle(poolAll.filter(function(p){ return p.string !== 7; })).slice(0, 5)))
+      : shuffle(poolAll).slice(0, 8);
+    state.play = { queue: queue, idx:0, hint:false,
                    startedAt:null, finished:false, wrongThis:0 };
   }
   var P = state.play;
   var cur = P.queue[P.idx];
   var modeNote = state.manual
     ? '<div class="alert"><b>Mod manual (rezervă).</b> Detecția e oprită, deci confirmi tu fiecare notă. ' +
-      'Apasă „Pornește intrarea” în panoul din dreapta ca jocul să verifice singur.</div>'
+      'Intrarea pornește automat — dacă permisiunea e refuzată, apasă „Reîncearcă intrarea” în panoul din dreapta.</div>'
     : (!state.micOn
-      ? '<div class="alert"><b>Intrarea audio nu e pornită.</b> Apasă „Pornește intrarea” în panoul din dreapta ' +
-        '(varianta locală). Fără ea, jocul nu te poate auzi.</div>'
+      ? '<div class="alert"><b>Intrarea audio pornește automat.</b> Dacă nu a pornit, verifică permisiunea de microfon și mesajul din panoul din dreapta. ' +
+        'Fără ea, jocul nu te poate auzi.</div>'
       : "");
   if (P.finished || !cur){
     var avg = state.stats.times.length
@@ -2816,7 +2891,7 @@ function stepVariation(stage){
   var R = VAR_ROUNDS[V.round];
   var modeNote = state.manual
     ? '<div class="alert"><b>Mod manual (rezervă).</b> Confirmi tu răspunsul, fără verificare.</div>'
-    : (!state.micOn ? '<div class="alert"><b>Intrarea audio nu e pornită.</b> Pornește-o din panoul din dreapta ca răspunsul să fie verificat.</div>' : "");
+    : (!state.micOn ? '<div class="alert"><b>Intrarea audio nu e pornită.</b> Pornește automat; verifică permisiunea de microfon ca răspunsul să fie verificat.</div>' : "");
   var phaseLabel = V.phase === "riff" ? "① Ascultă riff-ul — nu cânta încă"
     : V.phase === "window" ? "② Acum tu — răspunde peste backing"
     : V.phase === "done" ? "✓ Răspuns complet"
@@ -3250,10 +3325,10 @@ function advPaintStep(s){ paintAdvCards(); paintAdvProgress(s); }
 function advModeNote(){
   if (state.manual)
     return '<div class="alert"><b>Mod manual (rezervă).</b> Detecția e oprită, deci confirmi tu aterizările. ' +
-      'Apasă „Pornește intrarea” în panoul din dreapta ca jocul să verifice singur.</div>';
+      'Intrarea pornește automat — dacă permisiunea e refuzată, apasă „Reîncearcă intrarea” în panoul din dreapta.</div>';
   if (!state.micOn)
-    return '<div class="alert"><b>Intrarea audio nu e pornită.</b> Apasă „Pornește intrarea” în panoul din dreapta ' +
-      '(varianta locală). Fără ea, jocul nu te poate auzi.</div>';
+    return '<div class="alert"><b>Intrarea audio pornește automat.</b> Dacă nu a pornit, verifică permisiunea de microfon și mesajul din panoul din dreapta. ' +
+      'Fără ea, jocul nu te poate auzi.</div>';
   return "";
 }
 function advTargetMidi(pc){ return 62 + ((pc - 2 + 12) % 12); } /* registru D4–C♯5 */
@@ -4186,7 +4261,7 @@ function checkpointLesson(id, unit, num, title, palette, varPalette, bpm, style,
   return { id:id, unit:unit, num:num, title:title, short:"Test amestecat, regenerat la fiecare reluare. Trecerea deblochează unitatea următoare.",
     palette:palette, varPalette:varPalette, bpm:bpm, style:style, minutes:15, checkpoint:true,
     chords:chords, lede:lede, hear:hear, conceptTitle:"Recapitulare înainte de test", concept:concept,
-    hl:[], prompts:pool, playCount:10, passWrong:6, varRounds:varRounds, idea:idea, src:src };
+    hl:[], prompts:pool, fromIds:fromIds, playCount:10, passWrong:6, varRounds:varRounds, idea:idea, src:src };
 }
 GEN_LESSONS.splice(5, 0, checkpointLesson("u1-checkpoint","U1","U1 · Checkpoint","Checkpoint U1 — harta gâtului, verificată",
   "ambient","funk",84,"ambient",
@@ -4217,6 +4292,64 @@ GEN_LESSONS.push(checkpointLesson("u2-checkpoint","U2","U2 · Checkpoint","Check
   "Ideea de încheiere a tranșei 1: o secțiune completă peste i–VI–III–VII, cu culori și final compus.",
   ["Unitatea 2 — recapitulare","triade, inversiuni, voice leading, add9/sus, funcții","test amestecat regenerat; trecerea închide tranșa 1 (U1+U2)"]));
 
+/* 7 corzi: ținte reale pe coarda 7 (B jos, B1 liberă), adăugate lecțiilor
+   unde au sens muzical; la 6 corzi nu apar niciodată. Checkpoint-urile le
+   moștenesc din lecțiile componente. */
+var SEVEN_PROMPTS = {
+  "u1-octave": [
+    P("B1 → B2","coarda 7 liberă și etajul ei",[N(7,0,"rădăcina — B1"),N(5,2,"octava — B2")]),
+    P("E2 → E3","ancora E, de pe coarda 7",[N(7,5,"rădăcina — E2"),N(4,2,"octava — E3")]),
+    P("A2 → A3","ancora A, de pe coarda 7",[N(7,10,"rădăcina — A2"),N(3,2,"octava — A3")])
+  ],
+  "u1-naturale": [
+    P("B1","coarda 7 liberă — noua ancoră de jos",[N(7,0,"B1")]),
+    P("C2","lipit de B: B→C e un semiton",[N(7,1,"C2")]),
+    P("D2","doi freturi mai sus",[N(7,3,"D2")]),
+    P("E2","ancora, pe coarda 7",[N(7,5,"E2")]),
+    P("F2","lipit de E: E→F e un semiton",[N(7,6,"F2")]),
+    P("G2","",[N(7,8,"G2")]),
+    P("A2","a doua ancoră, pe coarda 7",[N(7,10,"A2")])
+  ],
+  "u1-intervale": [
+    P("B1 → D2","terța minoră de pe coarda 7",[N(7,0,"rădăcina — B1"),N(7,3,"♭3 — D2")]),
+    P("B1 → F♯2","cvinta de pe coarda 7",[N(7,0,"rădăcina — B1"),N(7,7,"5 — F♯2")]),
+    P("B1 → B2","octava, aceeași coardă",[N(7,0,"rădăcina — B1"),N(7,12,"octava — B2")])
+  ],
+  "u1-portativ": [
+    P("B1","coarda 7 liberă — sub portativ, dar pe hartă",[N(7,0,"B1")]),
+    P("E2","ancora, pe coarda 7",[N(7,5,"E2")])
+  ],
+  "u2-triade": [
+    P("Em de jos","rădăcina pe coarda 7",[N(7,5,"1 — E2"),N(6,7,"5 — B2"),N(4,2,"1 — E3")])
+  ],
+  "u2-inversiuni": [
+    P("Em/B","basul e cvinta, pe coarda 7 liberă",[N(7,0,"5 în bas — B1"),N(4,2,"1 — E3")])
+  ],
+  "u2-voiceleading": [
+    P("Basul coboară","E2 pe coarda 7, apoi D2",[N(7,5,"E2"),N(7,3,"D2")])
+  ],
+  "u2-open": [
+    P("E2 deschis","ancora jos, pe coarda 7",[N(7,5,"E2"),N(2,0,"B3 — coarda deschisă")])
+  ],
+  "u2-progresii": [
+    P("Rădăcina lui Em","de pe coarda 7",[N(7,5,"1 — E2"),N(7,10,"A2 — spre VI")])
+  ]
+};
+function sevenExtras(lesson){
+  if (state.strings !== 7) return [];
+  if (SEVEN_PROMPTS[lesson.id]) return SEVEN_PROMPTS[lesson.id];
+  if (lesson.fromIds){
+    var out = [];
+    lesson.fromIds.forEach(function(fid){
+      if (SEVEN_PROMPTS[fid]) out = out.concat(SEVEN_PROMPTS[fid]);
+    });
+    return out;
+  }
+  return [];
+}
+function lessonPrompts(lesson){
+  return lesson.prompts.concat(sevenExtras(lesson));
+}
 /* registrul cursului: lecția-prototip + lecțiile generice, în ordine;
    preview-ul avansat rămâne mereu deschis, în afara secvenței */
 /* autorul (autorii) din sursa lecției: "Ted Greene, Chord Chemistry + ..." */
@@ -4553,10 +4686,10 @@ var GEN_STEPS_META = [
 function genModeNote(){
   if (state.manual)
     return '<div class="alert"><b>Mod manual (rezervă).</b> Detecția e oprită, deci confirmi tu fiecare țintă. ' +
-      'Apasă „Pornește intrarea” în panoul din dreapta ca jocul să verifice singur.</div>';
+      'Intrarea pornește automat — dacă permisiunea e refuzată, apasă „Reîncearcă intrarea” în panoul din dreapta.</div>';
   if (!state.micOn)
-    return '<div class="alert"><b>Intrarea audio nu e pornită.</b> Apasă „Pornește intrarea” în panoul din dreapta ' +
-      '(merge pe linkul direct GitHub Pages și local; în Muse cadrul blochează microfonul).</div>';
+    return '<div class="alert"><b>Intrarea audio pornește automat.</b> Dacă nu a pornit, verifică permisiunea de microfon și mesajul din panoul din dreapta. ' +
+      'Merge pe linkul direct GitHub Pages și local; în Muse cadrul blochează microfonul.</div>';
   return "";
 }
 function noteWhere(n){
@@ -4592,6 +4725,11 @@ function genConcept(stage, lesson){
   var G = gs(lesson.id);
   var hl = {};
   (lesson.hl || []).forEach(function(h){ hl[h[0] + ":" + h[1]] = { cls:h[2], label:h[3] }; });
+  if (state.strings === 7){
+    hl["7:0"] = { cls:"show-plain", label:"B1" };
+    hl["7:5"] = { cls:"show-e", label:"E2" };
+    hl["7:10"] = { cls:"show-a", label:"A2" };
+  }
   var staffDemo = lesson.id === "u1-portativ"
     ? '<div class="staff-row">' + [52,55,57,59].map(function(m){
         return '<div class="staff-cell">' + staffHTML(m, true) +
@@ -4615,14 +4753,18 @@ function genConcept(stage, lesson){
   G.done[1] = true;
 }
 function genPlayQueue(lesson){
-  var count = lesson.playCount || Math.min(8, lesson.prompts.length);
-  var pool = shuffle(lesson.prompts);
+  var all = lessonPrompts(lesson);
+  var count = lesson.playCount || Math.min(8, all.length);
+  var extras = sevenExtras(lesson);
   var queue = [];
+  /* la 7 corzi, cel puțin două ținte pe coarda 7 intră garantat în rundă */
+  if (extras.length) queue = shuffle(extras).slice(0, Math.min(2, count));
+  var rest = shuffle(all.filter(function(p){ return queue.indexOf(p) < 0; }));
   while (queue.length < count){
-    pool.forEach(function(p){ if (queue.length < count) queue.push(p); });
-    pool = shuffle(lesson.prompts);
+    rest.forEach(function(p){ if (queue.length < count) queue.push(p); });
+    rest = shuffle(all);
   }
-  return queue;
+  return shuffle(queue);
 }
 function genPlay(stage, lesson){
   var G = gs(lesson.id);
@@ -5153,21 +5295,27 @@ function goStep(i){
 /* lecțiile se aleg din harta cursului (renderCourseMap leagă butoanele) */
 document.getElementById("str6").addEventListener("click", function(){ setStrings(6); });
 document.getElementById("str7").addEventListener("click", function(){ setStrings(7); });
+function syncStringsUI(){
+  document.getElementById("str6").classList.toggle("on", state.strings === 6);
+  document.getElementById("str7").classList.toggle("on", state.strings === 7);
+}
 function setStrings(n){
   if (state.strings === n) return;
   state.strings = n;
-  document.getElementById("str6").classList.toggle("on", n === 6);
-  document.getElementById("str7").classList.toggle("on", n === 7);
+  try { localStorage.setItem("guitar-strings", String(n)); } catch(e){}
+  syncStringsUI();
   state.play = null; /* pool-ul de ancore se schimbă cu coarda B joasă */
+  Object.keys(genState).forEach(function(id){ genState[id].play = null; });
   renderStep(state.step, true);
 }
-document.getElementById("micBtn").addEventListener("click", function(){
-  if (state.micOn){ stopMic(false); refreshStageMode(); }
-  else startMic();
-});
+syncStringsUI();
 document.querySelectorAll("[data-chan]").forEach(function(b){
   b.addEventListener("click", function(){
     mic.channel = b.dataset.chan === "auto" ? "auto" : +b.dataset.chan;
+    if (mic.channel !== "auto") mic.activeChannel = mic.channel;
+    try { localStorage.setItem("guitar-mic-channel", String(mic.channel)); } catch(e){}
+    if (state.micOn) document.getElementById("micState").textContent =
+      "activă · Input " + (mic.activeChannel + 1);
     document.querySelectorAll("[data-chan]").forEach(function(x){
       x.classList.toggle("on", x === b);
     });
@@ -5210,6 +5358,18 @@ renderHeader();
 var startLesson = genLesson(state.lesson);
 setPaletteContext(state.lesson === "adv" ? "fusion" : startLesson ? startLesson.palette : "rhodes");
 renderStep(savedStep(state.lesson), true);
+/* canal salvat (implicit Input 2) + intrarea pornește singură */
+try {
+  var savedChan = localStorage.getItem("guitar-mic-channel");
+  if (savedChan === "auto" || savedChan === "0" || savedChan === "1"){
+    mic.channel = savedChan === "auto" ? "auto" : +savedChan;
+    if (mic.channel !== "auto") mic.activeChannel = mic.channel;
+    document.querySelectorAll("[data-chan]").forEach(function(x){
+      x.classList.toggle("on", x.dataset.chan === savedChan);
+    });
+  }
+} catch(e){}
+ensureMicAuto();
 </script>
 </body>
 </html>
