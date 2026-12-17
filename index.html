@@ -217,9 +217,24 @@
     border-radius:8px;padding:8px 4px;font-weight:600;font-size:13.5px}
   .crit .opts button.on{background:var(--teal);border-color:var(--teal);color:#04231e}
   .hidden{display:none!important}
-  .mix-row{display:grid;grid-template-columns:104px 1fr 34px;gap:10px;align-items:center;margin:4px 0;font-size:13px;color:var(--muted)}
+  .mix-row{display:grid;grid-template-columns:92px 30px 1fr 30px;gap:8px;align-items:center;margin:4px 0;font-size:13px;color:var(--muted)}
+  .mix-row.no-solo{grid-template-columns:92px 30px 1fr 30px}
   .mix-row output{font-family:"JetBrains Mono",monospace;text-align:right;color:var(--ink);font-size:12px}
-  .mix-row input[type=range]{width:100%;accent-color:var(--amber);min-height:24px;cursor:pointer}
+  .mix-row input[type=range]{width:100%;accent-color:var(--amber);min-height:24px;cursor:pointer;min-width:0}
+  .mix-row.solo-muted{opacity:.42}
+  .solo-btn{width:30px;height:26px;min-height:26px;padding:0;border-radius:7px;border:1px solid var(--line2);
+    background:var(--panel2);color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;line-height:1}
+  .solo-btn:hover{color:var(--ink);border-color:var(--amber-dim)}
+  .solo-btn.on{background:var(--amber);border-color:var(--amber);color:#171106}
+  .solo-spacer{width:30px}
+  .teacher-card{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px 14px 10px 10px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:640px}
+  .teacher-avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:19px;color:#10131a}
+  .teacher-card .tname{font-weight:800;font-size:14.5px;line-height:1.25}
+  .teacher-card .tname .trole{color:var(--muted);font-weight:600}
+  .teacher-card .tline{color:var(--muted);font-size:13px;font-style:italic;line-height:1.35}
+  .teacher-card .ttone{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);margin-top:2px}
 
   /* ---------- alegerea lecției + lecția avansată ---------- */
   .lesson-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 8px}
@@ -320,6 +335,14 @@
       <p class="lede" id="lessonLede">Ureche → chitară → nume. Auzi un riff în E minor, găsești unde locuiesc
         <b>E (mi)</b> și <b>A (la)</b> pe corzile groase, le cânți pe ritm cu detecție reală prin Scarlett,
         apoi termini riff-ul în felul tău. ~12 minute, o singură idee a ta la final.</p>
+      <div class="teacher-card" id="teacherCard" aria-live="polite">
+        <div class="teacher-avatar" id="teacherAvatar" style="background:#f0a832">I</div>
+        <div>
+          <div class="tname"><span id="teacherName">Ilinca</span> <span class="trole" id="teacherRole">— mentora fusion</span></div>
+          <div class="tline" id="teacherLine">„Întâi auzim unde locuiește nota, apoi îi dăm nume.”</div>
+          <div class="ttone" id="teacherTone">Rhodes cald · chitară caldă, puțin delay</div>
+        </div>
+      </div>
     </div>
     <div class="head-meta">
       <span class="meta-chip">Acordaj: <b>standard</b></span>
@@ -340,19 +363,20 @@
         <h3>Mixer — backing + chitară</h3>
         <p class="hint" style="margin-bottom:4px"><b>Chitara principală</b> = riff-ul / exemplele jocului
           (chitara ta o auzi prin Neural DSP / Ableton).</p>
-        <div class="mix-row"><label for="mixMaster">Master</label><input class="mix-slider" id="mixMaster" data-bus="master" type="range" min="0" max="100" value="90"><output>90</output></div>
-        <div class="mix-row"><label for="mixGuitar"><b style="color:var(--ink)">Chitară principală</b></label><input class="mix-slider" id="mixGuitar" data-bus="guitar" type="range" min="0" max="100" value="90"><output>90</output></div>
-        <div class="mix-row"><label for="mixKeys">Pian electric</label><input class="mix-slider" id="mixKeys" data-bus="keys" type="range" min="0" max="100" value="85"><output>85</output></div>
-        <div class="mix-row"><label for="mixPad">Pad</label><input class="mix-slider" id="mixPad" data-bus="pad" type="range" min="0" max="100" value="70"><output>70</output></div>
-        <div class="mix-row"><label for="mixBass">Bas</label><input class="mix-slider" id="mixBass" data-bus="bass" type="range" min="0" max="100" value="90"><output>90</output></div>
-        <div class="mix-row"><label for="mixDrums">Tobe</label><input class="mix-slider" id="mixDrums" data-bus="drums" type="range" min="0" max="100" value="85"><output>85</output></div>
+        <div class="mix-row" data-row="master"><label for="mixMaster">Master</label><span class="solo-spacer" aria-hidden="true"></span><input class="mix-slider" id="mixMaster" data-bus="master" type="range" min="0" max="100" value="90"><output>90</output></div>
+        <div class="mix-row" data-row="guitar"><label for="mixGuitar"><b style="color:var(--ink)">Chitară principală</b></label><button type="button" class="solo-btn" data-solo="guitar" aria-pressed="false" title="Solo guitar — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo guitar">S</button><input class="mix-slider" id="mixGuitar" data-bus="guitar" type="range" min="0" max="100" value="90"><output>90</output></div>
+        <div class="mix-row" data-row="keys"><label for="mixKeys">Pian / clape</label><button type="button" class="solo-btn" data-solo="keys" aria-pressed="false" title="Solo keys — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo keys">S</button><input class="mix-slider" id="mixKeys" data-bus="keys" type="range" min="0" max="100" value="85"><output>85</output></div>
+        <div class="mix-row" data-row="pad"><label for="mixPad">Pad</label><button type="button" class="solo-btn" data-solo="pad" aria-pressed="false" title="Solo pad — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo pad">S</button><input class="mix-slider" id="mixPad" data-bus="pad" type="range" min="0" max="100" value="70"><output>70</output></div>
+        <div class="mix-row" data-row="bass"><label for="mixBass">Bas</label><button type="button" class="solo-btn" data-solo="bass" aria-pressed="false" title="Solo bass — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo bass">S</button><input class="mix-slider" id="mixBass" data-bus="bass" type="range" min="0" max="100" value="90"><output>90</output></div>
+        <div class="mix-row" data-row="drums"><label for="mixDrums">Tobe</label><button type="button" class="solo-btn" data-solo="drums" aria-pressed="false" title="Solo drums — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo drums">S</button><input class="mix-slider" id="mixDrums" data-bus="drums" type="range" min="0" max="100" value="85"><output>85</output></div>
+        <p class="hint" id="soloStatus" style="margin:4px 0 2px">Solo: niciunul — apasă <b>S</b> lângă un fader ca să auzi doar instrumentul acela (merge și în timpul redării, poți combina mai multe).</p>
         <div class="row" style="margin-top:6px"><button class="btn ghost small" id="mixReset" type="button">Resetează mixajul</button></div>
         <p class="hint" style="margin:10px 0 4px"><b>Chitară + bas (A/B)</b> — comută în timp ce riff-ul cântă:</p>
         <div class="seg" role="group" aria-label="Versiune chitară și bas">
           <button type="button" id="leadNew" class="on">Realistă · Karoryfer</button>
           <button type="button" id="leadOld">Veche · FluidR3</button>
         </div>
-        <p class="hint" id="leadStatus" style="margin:6px 0 2px">Chitară principală: Emilyguitar (velocity layers + round-robin) și bas Darkblack — se încarcă la prima redare.</p>
+        <p class="hint" id="leadStatus" style="margin:6px 0 2px">Chitară principală: Emilyguitar (velocity layers + round-robin) și bas Darkblack — se încarcă la prima redare. În lecția avansată chitara e <b>solo curat</b>: o singură notă, un singur take, fără double-track, legato sau ecouri care să sune a doua notă.</p>
         <p class="hint" style="margin:10px 0 4px"><b>Paletă backing</b> — fiecare lecție/exemplu are sunetul ei:</p>
         <select id="paletteSelect" aria-label="Paletă backing">
           <option value="auto" selected>Auto — per lecție / exemplu</option>
@@ -361,8 +385,17 @@
           <option value="funk">Funk clean — comping de chitară + clavinet</option>
           <option value="ambient">Ambient — orgă + pad sweep, tobe moi</option>
           <option value="prog">Prog synth — e-piano 2 + bas synth</option>
+          <option value="neosoul">Neo-soul — vibrafon + bas fretless</option>
+          <option value="metalprog">Metal prog — chitară distortion + orgă rock</option>
+          <option value="lofi">Lo-fi — e-piano întunecat, tobe moi</option>
+          <option value="jazztrio">Jazz trio — pian + chitară jazz + bas acustic</option>
+          <option value="cinematic">Cinematic — celesta + coarde + sub</option>
+          <option value="funkrock">Funk rock — chitară overdrive + bas slap</option>
+          <option value="cleanarp">Arpegiu clean — nylon + pad halo</option>
+          <option value="synthwave">Synthwave — polysynth + bas synth 2</option>
         </select>
         <p class="hint" id="paletteStatus" style="margin:6px 0 2px">Paletă activă: Rhodes cald (Unitatea 1).</p>
+        <p class="hint" id="teacherStatus" style="margin:2px 0 2px">Profesor tonal: Ilinca — mentora fusion (Auto, după lecție).</p>
         <p class="hint" id="sampleStatus" style="margin:8px 0 2px">Sunete: sample-uri reale (pian electric, bas, pad, chitară, tobe acustice) — se încarcă la prima redare.</p>
         <p class="hint" style="margin:0;font-size:11.5px">Credite sample-uri: chitară principală — Karoryfer Emilyguitar și bas — Karoryfer
           Black and Blue Basses (Darkblack), <a href="https://github.com/sfzinstruments/karoryfer.emilyguitar" target="_blank" rel="noopener" style="color:var(--muted)">CC0</a>,
@@ -469,6 +502,12 @@ function stringNumbers(){ return state.strings === 7 ? [1,2,3,4,5,6,7] : [1,2,3,
 var AC = null, AU = null;
 var MIX_DEFAULTS = { master:90, guitar:90, keys:85, pad:70, bass:90, drums:85 };
 var mixVals = { master:90, guitar:90, keys:85, pad:70, bass:90, drums:85 };
+/* solo per instrument (butonul S lângă fader): mai multe solo-uri se adună;
+   niciun solo = mix normal. Master nu are solo — e volumul general. */
+var soloState = { guitar:false, keys:false, pad:false, bass:false, drums:false };
+var SOLO_NAMES = { guitar:"Chitară principală", keys:"Pian / clape", pad:"Pad", bass:"Bas", drums:"Tobe" };
+function anySolo(){ return Object.keys(soloState).some(function(k){ return soloState[k]; }); }
+function soloAudible(bus){ return !anySolo() || !!soloState[bus]; }
 function audioCtx(){
   if (!AC){
     AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -626,25 +665,73 @@ function buildAudioGraph(){
   tremLfo.connect(tremDepth); tremDepth.connect(trem.gain);
   trem.connect(duck); tremLfo.start();
 
+  var keysBus = bus(trem), padBus = bus(duck), drumsBus = bus();
+  /* send de reverb separat per bus: la solo, coada de reverb a instrumentelor
+     tăiate tace și ea — altfel „solo chitară” ar lăsa pianul să curgă prin reverb */
+  function verbSend(){ var g = ctx.createGain(); g.gain.value = 1; g.connect(verbIn); return g; }
+  var verbSends = { keys:verbSend(), pad:verbSend(), bass:verbSend(), drums:verbSend() };
   AU = {
     master: master, duck: duck, verbIn: verbIn, delayIn: delayIn, delayNode: delay,
     leadIn: leadIn, guitar: leadOut, bassDuck: bassDuck, tremDepth: tremDepth,
-    keys: bus(trem), pad: bus(duck), bass: bassIn, drums: bus(),
+    keys: keysBus, pad: padBus, bass: bassIn, drums: drumsBus,
+    verbSends: verbSends,
+    leadVerb: leadVerb, leadDelay: leadDelay, fbGain: fb, delayGain: delayGain,
+    leadPresence: leadPresence, cabLp: cabLp, leadClean: null,
     noiseBuf: null, stringCache: {}, openHat: null,
     leadVoices: [], bassVoices: []
+  };
+  AU.verbSendFor = function(dest){
+    if (dest === AU.keys) return verbSends.keys;
+    if (dest === AU.pad) return verbSends.pad;
+    if (dest === AU.bass) return verbSends.bass;
+    if (dest === AU.drums) return verbSends.drums;
+    return verbIn;
   };
   applyMix();
 }
 function applyMix(){
   if (!AU) return;
   var t = AC.currentTime;
+  function g(bus, scale){
+    return soloAudible(bus) ? Math.pow(mixVals[bus] / 100, 1.4) * (scale || 1) : 0;
+  }
   AU.master.gain.setTargetAtTime(Math.pow(mixVals.master / 100, 1.4) * 1.05, t, 0.03);
-  if (AU.guitar) AU.guitar.gain.setTargetAtTime(Math.pow(mixVals.guitar / 100, 1.4) * 1.12, t, 0.03);
-  AU.keys.gain.setTargetAtTime(Math.pow(mixVals.keys / 100, 1.4), t, 0.03);
-  AU.pad.gain.setTargetAtTime(Math.pow(mixVals.pad / 100, 1.4), t, 0.03);
-  AU.bass.gain.setTargetAtTime(Math.pow(mixVals.bass / 100, 1.4), t, 0.03);
-  AU.drums.gain.setTargetAtTime(Math.pow(mixVals.drums / 100, 1.4), t, 0.03);
+  if (AU.guitar) AU.guitar.gain.setTargetAtTime(g("guitar", 1.12), t, 0.03);
+  AU.keys.gain.setTargetAtTime(g("keys"), t, 0.03);
+  AU.pad.gain.setTargetAtTime(g("pad"), t, 0.03);
+  AU.bass.gain.setTargetAtTime(g("bass"), t, 0.03);
+  AU.drums.gain.setTargetAtTime(g("drums"), t, 0.03);
+  /* cozile de reverb urmează solo-ul bus-ului lor */
+  if (AU.verbSends) Object.keys(AU.verbSends).forEach(function(bus){
+    AU.verbSends[bus].gain.setTargetAtTime(soloAudible(bus) ? 1 : 0, t, 0.03);
+  });
 }
+function paintSolo(){
+  document.querySelectorAll(".solo-btn").forEach(function(b){
+    var on = !!soloState[b.dataset.solo];
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll(".mix-row[data-row]").forEach(function(row){
+    var bus = row.dataset.row;
+    row.classList.toggle("solo-muted", bus !== "master" && !soloAudible(bus));
+  });
+  var node = document.getElementById("soloStatus");
+  if (node){
+    var active = Object.keys(soloState).filter(function(k){ return soloState[k]; })
+      .map(function(k){ return SOLO_NAMES[k]; });
+    node.innerHTML = active.length
+      ? "Solo activ: <b>" + active.join(" + ") + "</b> — restul instrumentelor tac (inclusiv reverb-ul lor). Apasă din nou S ca să revii la mix."
+      : "Solo: niciunul — apasă <b>S</b> lângă un fader ca să auzi doar instrumentul acela (merge și în timpul redării, poți combina mai multe).";
+  }
+}
+document.querySelectorAll(".solo-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    soloState[b.dataset.solo] = !soloState[b.dataset.solo];
+    paintSolo();
+    applyMix(); /* rampă scurtă, fără restart — merge în timpul redării */
+  });
+});
 document.querySelectorAll(".mix-slider").forEach(function(sl){
   sl.addEventListener("input", function(){
     mixVals[sl.dataset.bus] = +sl.value;
@@ -654,6 +741,8 @@ document.querySelectorAll(".mix-slider").forEach(function(sl){
 });
 var mixResetBtn = document.getElementById("mixReset");
 if (mixResetBtn) mixResetBtn.addEventListener("click", function(){
+  Object.keys(soloState).forEach(function(k){ soloState[k] = false; });
+  paintSolo();
   document.querySelectorAll(".mix-slider").forEach(function(sl){
     sl.value = MIX_DEFAULTS[sl.dataset.bus];
     mixVals[sl.dataset.bus] = MIX_DEFAULTS[sl.dataset.bus];
@@ -982,26 +1071,118 @@ function rrPick(key, count){
   return i + 1;
 }
 
-/* ---- palete de backing: fiecare lecție/exemplu sună altfel ----
-   Auto = paleta contextului (U1 Rhodes, avansat Fusion, variația Funk,
-   fraza Ambient). Manual = forțează paleta peste tot. Sample-urile unei
-   palete se încarcă leneș, doar când paleta devine activă. */
+/* ---- palete de backing + profesori tonali ----
+   Fiecare lecție/exemplu are o identitate tonală: un profesor-arhetip
+   (personaj original, inspirat de stiluri — nu imitarea unui artist real)
+   cu vocea lui, paleta de backing (clape, pad, bas, tobe) și tonul de
+   chitară (prezență, cabinet, reverb, delay). Auto = profesorul+paleta
+   cerute de lecția/exemplul curent (U1 Rhodes, avansat Fusion, variația
+   Funk, fraza Ambient, măsura goală Prog). Manual = forțează paleta (și
+   profesorul ei) peste tot. Lecțiile viitoare moștenesc același roster:
+   adaugi o paletă + un profesor și le legi prin câmpul teacher.
+   Sample-urile unei palete se încarcă leneș, doar când paleta devine activă. */
+var TEACHERS = {
+  ilinca: { name:"Ilinca", role:"mentora fusion", color:"#f0a832",
+    line:"„Întâi auzim unde locuiește nota, apoi îi dăm nume.”",
+    toneLabel:"chitară caldă, puțin delay",
+    tone:{ verb:0.13, delay:0.07, fb:0.30, delayGain:0.5, presence:2.4, cabLp:5400 } },
+  vlad: { name:"Vlad", role:"ghidul de fusion", color:"#a78bfa",
+    line:"„Aceeași notă, altă funcție — ascultă ce se schimbă sub ea.”",
+    toneLabel:"solo curat, o singură notă, spațiu discret",
+    tone:{ verb:0.11, delay:0.05, fb:0.24, delayGain:0.42, presence:2.8, cabLp:5800 } },
+  radu: { name:"Radu", role:"antrenorul de groove funk", color:"#2dd4bf",
+    line:"„Groove-ul e în pauze. Lasă loc și nota lovește mai tare.”",
+    toneLabel:"chitară uscată, atac în față",
+    tone:{ verb:0.05, delay:0.02, fb:0.16, delayGain:0.3, presence:3.2, cabLp:6200 } },
+  sofia: { name:"Sofia", role:"compozitoarea ambient", color:"#7dd3fc",
+    line:"„O frază bună respiră. Nu umple fiecare secundă.”",
+    toneLabel:"chitară spațioasă, reverb lung",
+    tone:{ verb:0.22, delay:0.12, fb:0.36, delayGain:0.55, presence:1.6, cabLp:4600 } },
+  teo: { name:"Teo", role:"arhitectul prog", color:"#f472b6",
+    line:"„Construim tensiunea, apoi o rezolvăm cromatic, cu intenție.”",
+    toneLabel:"chitară precisă, delay ritmic",
+    tone:{ verb:0.10, delay:0.10, fb:0.34, delayGain:0.5, presence:3.0, cabLp:6000 } },
+  ana: { name:"Ana", role:"grooverul neo-soul", color:"#fbbf24",
+    line:"„Întârzie nota un pic — acolo locuiește soul-ul.”",
+    toneLabel:"chitară rotundă, vibrato lent",
+    tone:{ verb:0.14, delay:0.06, fb:0.26, delayGain:0.45, presence:1.8, cabLp:4400 } },
+  mihai: { name:"Mihai", role:"arhitectul prog-metal", color:"#f26d6d",
+    line:"„Precizie întâi, viteză după. Fiecare notă își câștigă locul.”",
+    toneLabel:"chitară tăioasă, spațiu minim",
+    tone:{ verb:0.06, delay:0.04, fb:0.20, delayGain:0.35, presence:4.0, cabLp:6600 } },
+  luna: { name:"Luna", role:"producătoarea lo-fi", color:"#c4b5fd",
+    line:"„Perfectul e plictisitor. Păstrăm praful și respirația.”",
+    toneLabel:"chitară întunecată, ca pe bandă",
+    tone:{ verb:0.10, delay:0.03, fb:0.22, delayGain:0.35, presence:0.2, cabLp:3200 } },
+  emil: { name:"Emil", role:"ghidul de trio jazz", color:"#4ade80",
+    line:"„Ascultă basul. El îți spune unde e casa, tu alegi drumul.”",
+    toneLabel:"chitară de club mic, aproape uscată",
+    tone:{ verb:0.10, delay:0.02, fb:0.14, delayGain:0.28, presence:1.2, cabLp:4200 } },
+  clara: { name:"Clara", role:"compozitoarea de film", color:"#fda4af",
+    line:"„O singură notă, plasată bine, poate ține toată scena.”",
+    toneLabel:"chitară cinematografică, coadă lungă",
+    tone:{ verb:0.24, delay:0.10, fb:0.34, delayGain:0.52, presence:2.0, cabLp:5000 } },
+  bogdan: { name:"Bogdan", role:"antrenorul funk-rock", color:"#fb923c",
+    line:"„Lovește coarda ca pe o tobă, apoi las-o să cânte.”",
+    toneLabel:"chitară cu mușcătură, puțin spațiu",
+    tone:{ verb:0.07, delay:0.03, fb:0.18, delayGain:0.32, presence:3.4, cabLp:6400 } },
+  irina: { name:"Irina", role:"arpegii clean", color:"#67e8f9",
+    line:"„Desface acordul în note și auzi cum se leagă vocile.”",
+    toneLabel:"chitară cristalină, delay luminos",
+    tone:{ verb:0.20, delay:0.11, fb:0.36, delayGain:0.55, presence:2.6, cabLp:5600 } },
+  daria: { name:"Daria", role:"synthwave nocturn", color:"#e879f9",
+    line:"„Neonul e în delay. Repetă motivul și lasă-l să strălucească.”",
+    toneLabel:"chitară cu ecou neon",
+    tone:{ verb:0.16, delay:0.14, fb:0.40, delayGain:0.58, presence:2.8, cabLp:5800 } }
+};
 var PALETTES = {
-  rhodes:  { label:"Rhodes cald (Unitatea 1)", keys:"electric_piano_1", keysGain:10.5, keysLp:3400,
+  rhodes:  { label:"Rhodes cald (Unitatea 1)", teacher:"ilinca", keys:"electric_piano_1", keysGain:10.5, keysLp:3400,
              pad:"pad_2_warm", padGain:17, padAttack:0.5, bass:"finger",
              drumRate:1, drumLp:9500, drumGain:1, hatGain:1, tremolo:true },
-  fusion:  { label:"Fusion — pian acustic + orgă (avansat)", keys:"acoustic_grand_piano", keysGain:13, keysLp:6200,
-             pad:"drawbar_organ", padGain:9, padAttack:0.09, bass:"finger",
+  fusion:  { label:"Fusion — pian acustic + orgă (avansat)", teacher:"vlad", keys:"acoustic_grand_piano", keysGain:13, keysLp:6200,
+             pad:"drawbar_organ", padGain:9, padAttack:0.09, padLp:3400, bass:"finger",
              drumRate:1.012, drumLp:11000, drumGain:0.92, hatGain:0.85, tremolo:false },
-  funk:    { label:"Funk clean — comping + clavinet", keys:"clavinet", keysGain:11, keysLp:5600, comping:true,
+  funk:    { label:"Funk clean — comping + clavinet", teacher:"radu", keys:"clavinet", keysGain:11, keysLp:5600, comping:true,
              pad:"electric_guitar_muted", padGain:26, padAttack:0.004, bass:"pick",
              drumRate:1.02, drumLp:10500, drumGain:1.02, hatGain:1.25, tremolo:false },
-  ambient: { label:"Ambient — orgă + pad sweep", keys:"electric_piano_2", keysGain:11, keysLp:3000,
+  ambient: { label:"Ambient — orgă + pad sweep", teacher:"sofia", keys:"electric_piano_2", keysGain:11, keysLp:3000,
              pad:"pad_8_sweep", padGain:11, padAttack:0.85, bass:"finger",
              drumRate:0.985, drumLp:6200, drumGain:0.72, hatGain:0.55, tremolo:true },
-  prog:    { label:"Prog synth — e-piano 2 + bas synth", keys:"electric_piano_2", keysGain:12, keysLp:4800,
+  prog:    { label:"Prog synth — e-piano 2 + bas synth", teacher:"teo", keys:"electric_piano_2", keysGain:12, keysLp:4800,
              pad:"pad_8_sweep", padGain:13, padAttack:0.35, bass:"synth",
-             drumRate:1.008, drumLp:10000, drumGain:1.08, hatGain:1.1, tremolo:false }
+             drumRate:1.008, drumLp:10000, drumGain:1.08, hatGain:1.1, tremolo:false },
+  neosoul: { label:"Neo-soul — vibrafon + bas fretless", teacher:"ana", keys:"vibraphone", keysGain:12, keysLp:4200, keysVerb:0.24,
+             pad:"pad_1_new_age", padGain:13, padAttack:0.6, padLp:2400, bass:"fretless",
+             drumRate:0.98, drumLp:7200, drumGain:0.82, hatGain:0.6, tremolo:true, tremDepth:0.05 },
+  metalprog:{ label:"Metal prog — chitară distortion + orgă rock", teacher:"mihai",
+             keys:"distortion_guitar", keysGain:8.5, keysLp:5200, keysShort:0.5, comping:true,
+             compingInst:"overdriven_guitar", compingGain:6.5,
+             pad:"rock_organ", padGain:8, padAttack:0.06, padLp:3800, bass:"pick", synthPad:0,
+             drumRate:1.03, drumLp:12500, drumGain:1.12, hatGain:1.2, kickGain:1.15, snareGain:1.1, tremolo:false },
+  lofi:    { label:"Lo-fi — e-piano întunecat, tobe moi", teacher:"luna", keys:"electric_piano_2", keysGain:11, keysLp:2100, keysVerb:0.22,
+             pad:"pad_2_warm", padGain:15, padAttack:0.7, padLp:1500, bass:"acoustic",
+             drumRate:0.94, drumLp:3800, drumGain:0.8, hatGain:0.45, drumVerb:0.5, tremolo:true, tremDepth:0.07 },
+  jazztrio:{ label:"Jazz trio — pian + chitară jazz + bas acustic", teacher:"emil",
+             keys:"acoustic_grand_piano", keysGain:11.5, keysLp:5200, keysVerb:0.14,
+             pad:"electric_guitar_jazz", padGain:20, padAttack:0.01, padLp:3600,
+             padStagger:0.07, padShort:1.1, bass:"acoustic", synthPad:0,
+             drumRate:0.99, drumLp:6200, drumGain:0.78, hatGain:0.5, drumVerb:0.7, tremolo:false },
+  cinematic:{ label:"Cinematic — celesta + coarde + sub", teacher:"clara", keys:"celesta", keysGain:13, keysLp:6000, keysVerb:0.38,
+             pad:"string_ensemble_1", padGain:12, padAttack:0.9, padLp:3000, padVerb:0.45, bass:"synth2",
+             drumRate:0.96, drumLp:5500, drumGain:0.74, hatGain:0.35, drumVerb:1.4, tremolo:false },
+  funkrock:{ label:"Funk rock — chitară overdrive + bas slap", teacher:"bogdan",
+             keys:"overdriven_guitar", keysGain:9, keysLp:5600, keysShort:0.45, comping:true,
+             compingInst:"electric_guitar_muted", compingGain:16,
+             pad:"percussive_organ", padGain:9, padAttack:0.02, padLp:4200, padShort:0.9, bass:"slap", synthPad:0,
+             drumRate:1.025, drumLp:11500, drumGain:1.06, hatGain:1.3, snareGain:1.08, tremolo:false },
+  cleanarp:{ label:"Arpegiu clean — nylon + pad halo", teacher:"irina",
+             keys:"acoustic_guitar_nylon", keysGain:15, keysLp:4600, keysVerb:0.26, keysStagger:0.085,
+             pad:"pad_7_halo", padGain:11, padAttack:0.8, padLp:2600, padVerb:0.4, bass:"fretless",
+             drumRate:0.985, drumLp:6800, drumGain:0.7, hatGain:0.5, tremolo:false },
+  synthwave:{ label:"Synthwave — polysynth + bas synth 2", teacher:"daria",
+             keys:"pad_3_polysynth", keysGain:10, keysLp:3800, keysShort:0.7, keysVerb:0.2,
+             pad:"pad_8_sweep", padGain:12, padAttack:0.4, padLp:2800, bass:"synth2",
+             drumRate:1.01, drumLp:9000, drumGain:1.1, hatGain:0.9, kickGain:1.12, tremolo:false }
 };
 var paletteChoice = "auto";       /* ce a ales utilizatorul în mixer */
 var paletteContext = "rhodes";    /* ce cere lecția/exemplul curent */
@@ -1009,11 +1190,25 @@ var paletteLoaded = {};
 function activePalette(){
   return PALETTES[paletteChoice === "auto" ? paletteContext : paletteChoice] || PALETTES.rhodes;
 }
+function currentTeacher(){
+  return TEACHERS[activePalette().teacher] || TEACHERS.ilinca;
+}
 function paletteStatus(){
+  var pal = activePalette(), tch = currentTeacher();
   var node = document.getElementById("paletteStatus");
-  if (!node) return;
-  node.textContent = "Paletă activă: " + activePalette().label +
+  if (node) node.textContent = "Paletă activă: " + pal.label +
     (paletteChoice === "auto" ? " (Auto, după lecție/exemplu)." : " (aleasă manual).");
+  var tnode = document.getElementById("teacherStatus");
+  if (tnode) tnode.textContent = "Profesor tonal: " + tch.name + " — " + tch.role +
+    (paletteChoice === "auto" ? " (Auto, după lecție/exemplu)." : " (paletă aleasă manual).");
+  var av = document.getElementById("teacherAvatar");
+  if (av){ av.textContent = tch.name.charAt(0); av.style.background = tch.color; }
+  var nm = document.getElementById("teacherName"); if (nm) nm.textContent = tch.name;
+  var rl = document.getElementById("teacherRole"); if (rl) rl.textContent = "— " + tch.role;
+  var ln = document.getElementById("teacherLine"); if (ln) ln.textContent = tch.line;
+  var tn = document.getElementById("teacherTone");
+  if (tn) tn.textContent = pal.label + " · " + tch.toneLabel;
+  if (typeof applyLeadTone === "function") applyLeadTone();
 }
 function setPaletteContext(name){
   if (PALETTES[name]) paletteContext = name;
@@ -1024,15 +1219,26 @@ function setPaletteContext(name){
 var KEYS_NOTES = [52,54,55,57,59,62,64,66,69,71];
 var PAD_NOTES = [52,54,55,57,59,62,64,66,69,76,78,81];
 var BASS_FLUID_NOTES = [36,40,42,43,45,47,48,50,52,54,55];
+/* stiluri de bas FluidR3 pentru palete (finger = Karoryfer Darkblack real) */
+var BASS_FLUID = {
+  pick:     { inst:"electric_bass_pick", gain:8.6, lp:2600, lpVel:5200, sustain:0.52 },
+  synth:    { inst:"synth_bass_1",       gain:9.5, lp:1500, lpVel:2200, sustain:0.78, sub:true },
+  synth2:   { inst:"synth_bass_2",       gain:9.0, lp:1700, lpVel:2600, sustain:0.82, sub:true },
+  fretless: { inst:"fretless_bass",      gain:8.8, lp:1900, lpVel:2400, sustain:0.72 },
+  acoustic: { inst:"acoustic_bass",      gain:9.2, lp:1500, lpVel:1800, sustain:0.66 },
+  slap:     { inst:"slap_bass_1",        gain:8.4, lp:3000, lpVel:5600, sustain:0.45 }
+};
 function ensurePaletteSamples(name){
   if (!AC || paletteLoaded[name] || !PALETTES[name]) return;
   paletteLoaded[name] = true;
   var p = PALETTES[name], urls = [];
   KEYS_NOTES.forEach(function(m){ urls.push(gleitzUrl(p.keys, m)); });
   PAD_NOTES.forEach(function(m){ urls.push(gleitzUrl(p.pad, m)); });
-  if (p.bass === "pick") BASS_FLUID_NOTES.forEach(function(m){ urls.push(gleitzUrl("electric_bass_pick", m)); });
-  if (p.bass === "synth") BASS_FLUID_NOTES.forEach(function(m){ urls.push(gleitzUrl("synth_bass_1", m)); });
-  if (p.comping) KEYS_NOTES.forEach(function(m){ urls.push(gleitzUrl("electric_guitar_clean", m)); });
+  if (p.bass && p.bass !== "finger" && BASS_FLUID[p.bass])
+    BASS_FLUID_NOTES.forEach(function(m){ urls.push(gleitzUrl(BASS_FLUID[p.bass].inst, m)); });
+  if (p.comping) KEYS_NOTES.forEach(function(m){
+    urls.push(gleitzUrl(p.compingInst || "electric_guitar_clean", m));
+  });
   urls.forEach(function(u){ loadSample(u); });
 }
 function ensureOldLeadSamples(){
@@ -1152,31 +1358,57 @@ function sampleVoice(buf, t, peak, dur, dest, opts){
     var pan = panNode(opts.pan); g.connect(pan); out = pan;
   }
   out.connect(dest);
-  if (opts.verb) sendTo(g, AU.verbIn, opts.verb);
+  if (opts.verb) sendTo(g, AU.verbSendFor ? AU.verbSendFor(dest) : AU.verbIn, opts.verb);
   src.start(t, opts.offset || 0);
   src.stop(t + dur + 0.15);
   return { src:src, gain:g, peak:peak, end:t + dur };
 }
-/* note-off real: vocea anterioară e înecată de mâna care schimbă nota */
-function dampVoices(list, t, amount, timeConst){
+/* note-off real: vocea anterioară e înecată de mâna care schimbă nota.
+   strict=true (solo curat din avansat): coboară la zero adevărat și oprește
+   sursa — varianta veche lăsa nota anterioară la 2,5% din vârf până la
+   finalul ei, adică o a doua notă fantomă sub cea nouă. */
+function dampVoices(list, t, amount, timeConst, strict){
   for (var i = list.length - 1; i >= 0; i--){
     var v = list[i];
     if (v.end < t - 0.05){ list.splice(i, 1); continue; }
     if (v.start > t + 0.001) continue; /* programată în viitor, nu o atingem */
     try {
       v.gain.gain.cancelScheduledValues(t);
-      v.gain.gain.setTargetAtTime(Math.max(0.0001, v.peak * (amount == null ? 0.02 : amount)),
-                                  t, timeConst || 0.018);
+      if (strict){
+        v.gain.gain.setTargetAtTime(0.0001, t, timeConst || 0.008);
+        if (v.src) v.src.stop(t + 0.14);
+      } else {
+        v.gain.gain.setTargetAtTime(Math.max(0.0001, v.peak * (amount == null ? 0.02 : amount)),
+                                    t, timeConst || 0.018);
+      }
     } catch (e) {}
     list.splice(i, 1);
   }
+}
+/* Tonul de chitară al profesorului curent (prezență, cabinet, reverb, delay).
+   În modul solo curat (lecția avansată) spațiul e plafonat jos: delay-ul cu
+   feedback și reverb-ul lung făceau fiecare notă să sune ca două. */
+function applyLeadTone(){
+  if (!AU || !AC) return;
+  var tone = currentTeacher().tone, t = AC.currentTime, clean = !!AU.leadClean;
+  AU.leadVerb.gain.setTargetAtTime(clean ? Math.min(tone.verb, 0.07) : tone.verb, t, 0.08);
+  AU.leadDelay.gain.setTargetAtTime(clean ? Math.min(tone.delay, 0.018) : tone.delay, t, 0.08);
+  AU.fbGain.gain.setTargetAtTime(clean ? Math.min(tone.fb, 0.16) : tone.fb, t, 0.08);
+  AU.delayGain.gain.setTargetAtTime(clean ? Math.min(tone.delayGain, 0.32) : tone.delayGain, t, 0.08);
+  AU.leadPresence.gain.setTargetAtTime(tone.presence, t, 0.08);
+  AU.cabLp.frequency.setTargetAtTime(tone.cabLp, t, 0.08);
 }
 
 
 /* ---- controale mixer: A/B chitară+bas și paletă backing ---- */
 function applyPaletteFx(){
-  if (AU && AU.tremDepth)
-    AU.tremDepth.gain.setTargetAtTime(activePalette().tremolo ? 0.10 : 0.015, AC.currentTime, 0.1);
+  if (AU && AU.tremDepth){
+    var pal = activePalette();
+    AU.tremDepth.gain.setTargetAtTime(
+      pal.tremDepth != null ? pal.tremDepth : (pal.tremolo ? 0.10 : 0.015),
+      AC.currentTime, 0.1);
+  }
+  applyLeadTone(); /* tonul de chitară al profesorului paletei */
 }
 var leadNewBtn = document.getElementById("leadNew");
 var leadOldBtn = document.getElementById("leadOld");
@@ -1261,17 +1493,18 @@ function guitarNoise(kind, t, gain, pan){
     hp:900, lp:7500, pan:pan || 0, rate:0.94 + Math.random() * 0.12
   });
 }
-function addVibrato(voices, t, dur, depthCents){
+function addVibrato(voices, t, dur, depthCents, startDelay){
   if (dur < 0.65) return;
   var ctx = audioCtx();
+  var delay0 = startDelay == null ? 0.32 : startDelay;
   voices.forEach(function(v, i){
     var lfo = ctx.createOscillator();
     lfo.frequency.value = (5.0 + Math.random() * 0.7) * (i ? 1.06 : 1);
     var lg = ctx.createGain();
     var depth = Math.pow(2, (depthCents || 16) / 1200) - 1;
     lg.gain.setValueAtTime(0, t);
-    lg.gain.setValueAtTime(0, t + 0.32);                    /* vibrato întârziat, ca la un chitarist */
-    lg.gain.linearRampToValueAtTime(depth * (v.rate || 1), t + Math.min(dur, 0.95));
+    lg.gain.setValueAtTime(0, t + delay0);                  /* vibrato întârziat, ca la un chitarist */
+    lg.gain.linearRampToValueAtTime(depth * (v.rate || 1), t + Math.min(dur, delay0 + 0.55));
     lfo.connect(lg); lg.connect(v.src.playbackRate);
     lfo.start(t); lfo.stop(t + dur + 0.15);
   });
@@ -1286,38 +1519,56 @@ function addVibrato(voices, t, dur, depthCents){
    - vibrato întârziat pe notele lungi; zgomot de fret la schimbări de poziție */
 function pluckNew(midi, t, dur, gain, bright, opts){
   opts = opts || {};
+  /* SOLO CURAT (lecția avansată): o singură notă, un singur take.
+     Auditul sample-urilor Emilyguitar înglobate: fiecare e monofonic și
+     acordat (≤14 cenți la atac, fără a doua notă în spectru). Problema era
+     redarea: crossfade între straturi de velocity × double-track stereo
+     dezacordat = până la 4 take-uri simultane pe notele lungi, plus legato,
+     zgomote de fret și delay cu feedback — împreună sunau ca mai multe note.
+     Aici: un strat (mf, niciodată f — eb4_f are o rezonanță simpatică la
+     ~441 Hz), fără double-track/detune/legato/zgomote, pan central,
+     damping strict al notei anterioare. Riff-ul din U1 rămâne neschimbat. */
+  var clean = !!opts.clean;
   var vel = opts.vel != null ? opts.vel
     : Math.max(0.12, Math.min(1, gain / 0.40 * (bright ? 1.12 : 0.88)));
   var center = nearestEntry(GTR_CENTERS, midi);
   var shift = midi - center[0];
   var baseRate = Math.pow(2, shift / 12);
-  var layers = layerPick(opts.mute ? Math.min(vel, 0.42) : vel, !!GTR_F[center[1]]);
-  var voices = [], anyBuf = false;
-  if (!opts.ringThrough) dampVoices(AU.leadVoices, t, 0.025, opts.legato || opts.slide ? 0.030 : 0.016);
-  else dampVoices(AU.leadVoices, t, 0.30, 0.05);
+  var layers;
+  if (clean){
+    layers = [{ layer: vel < 0.38 ? "mp" : "mf", w:1 }];
+    dampVoices(AU.leadVoices, t, 0, 0.008, true); /* strict monofonic */
+  } else {
+    layers = layerPick(opts.mute ? Math.min(vel, 0.42) : vel, !!GTR_F[center[1]]);
+    if (!opts.ringThrough) dampVoices(AU.leadVoices, t, 0.025, opts.legato || opts.slide ? 0.030 : 0.016);
+    else dampVoices(AU.leadVoices, t, 0.30, 0.05);
+  }
   var doubleGain = opts.double != null ? opts.double : (dur >= 0.8 ? 0.38 : 0.58);
+  var voices = [], anyBuf = false;
   layers.forEach(function(lp){
     var rrCount = lp.layer === "f" ? (GTR_F[center[1]] || 1) : center[2];
-    for (var side = 0; side < 2; side++){
+    var sides = clean ? 1 : 2;
+    for (var side = 0; side < sides; side++){
       var rr = rrPick("gtr:" + center[1] + ":" + lp.layer, rrCount);
       var buf = sampleBuf(gtrUrl(center[1], lp.layer, rr));
       if (!buf) continue;
       anyBuf = true;
-      var detune = side ? 1.0032 : 0.9994; /* ~+5.5 / -1 cent, ca două take-uri */
-      var rate = baseRate * detune * (1 + (Math.random() - 0.5) * 0.0009);
-      var peak = gain * 5.4 * LAYER_COMP[lp.layer] * lp.w * (side ? doubleGain : 1);
+      var detune = clean ? 1 : (side ? 1.0032 : 0.9994); /* ~+5.5 / -1 cent, ca două take-uri */
+      var rate = baseRate * detune * (clean ? 1 : 1 + (Math.random() - 0.5) * 0.0009);
+      var peak = gain * 5.4 * LAYER_COMP[lp.layer] * lp.w *
+                 (clean ? 1.18 : (side ? doubleGain : 1));
       var slideFrom = null;
-      if ((opts.slide || opts.legato) && opts.fromMidi != null)
+      if (!clean && (opts.slide || opts.legato) && opts.fromMidi != null)
         slideFrom = rate * Math.pow(2, (opts.fromMidi - midi) / 12);
       var v = sampleVoice(buf, t + (side ? 0.0085 : 0), peak,
-        opts.mute ? Math.min(dur, 0.30) : dur + 0.22, AU.leadIn, {
-          attack: opts.legato ? 0.020 : (opts.slide ? 0.010 : 0.003),
-          release: opts.mute ? 0.055 : 0.16,
-          sustain: opts.mute ? 0.16 : (opts.legato ? 0.66 : 0.48),
-          decay: opts.mute ? 0.085 : 0.30,
-          lp: opts.mute ? 1650 : (bright ? 6800 : 4600),
-          lpEnd: opts.mute ? 750 : (bright ? 3400 : 2300),
-          pan: side ? 0.30 : -0.30,
+        opts.mute ? Math.min(dur, 0.30) : dur + (clean ? 0.08 : 0.22), AU.leadIn, {
+          attack: clean ? 0.003 : (opts.legato ? 0.020 : (opts.slide ? 0.010 : 0.003)),
+          release: opts.mute ? 0.055 : (clean ? 0.12 : 0.16),
+          sustain: opts.mute ? 0.16 : (clean ? 0.55 : (opts.legato ? 0.66 : 0.48)),
+          decay: opts.mute ? 0.085 : (clean ? 0.35 : 0.30),
+          lp: opts.mute ? 1650 : (clean ? 5600 : (bright ? 6800 : 4600)),
+          lpEnd: opts.mute ? 750 : (clean ? 3000 : (bright ? 3400 : 2300)),
+          pan: clean ? 0 : (side ? 0.30 : -0.30),
           rate: rate, slideFromRate: slideFrom,
           slideTime: opts.slide ? 0.11 : 0.06
         });
@@ -1326,7 +1577,9 @@ function pluckNew(midi, t, dur, gain, bright, opts){
     }
   });
   if (!anyBuf) return false;
-  addVibrato(voices, t, dur, bright ? 18 : 13);
+  if (clean) addVibrato(voices, t, dur, 9, 0.45); /* discret și târziu */
+  else addVibrato(voices, t, dur, bright ? 18 : 13);
+  if (clean) return true; /* fără zgomote de fret/pană peste nota-țintă */
   /* zgomote reale, cu măsură: fret la salt mare, coardă înecată la palm mute,
      pana care se așază pe coardă la accente */
   if (opts.fromMidi != null && Math.abs(midi - opts.fromMidi) >= 5 && !opts.slide)
@@ -1339,11 +1592,18 @@ function pluckNew(midi, t, dur, gain, bright, opts){
 function pluck(midi, when, dur, gain, bright, opts){
   var ctx = audioCtx(), t = when || ctx.currentTime;
   dur = dur || 0.5; gain = gain || 0.22;
+  opts = opts || {};
+  /* în lecția avansată chitara principală e solo curat, monofonic, cu o
+     singură notă clară (schelet, frază, ținte, rezolvări); riff-ul din U1
+     își păstrează double-track-ul care sună bine acolo */
+  if (opts.clean == null && state.lesson === "adv") opts = Object.assign({}, opts, { clean:true });
+  if (AU.leadClean !== !!opts.clean){ AU.leadClean = !!opts.clean; applyLeadTone(); }
   if (LEAD.mode === "new" && pluckNew(midi, t, dur, gain, bright, opts)) return;
   pluckOld(midi, t, dur, gain, bright, opts);
 }
 function pluckOld(midi, t, dur, gain, bright, opts){
   var ctx = audioCtx();
+  if (opts && opts.clean) dampVoices(AU.leadVoices, t, 0, 0.008, true);
   /* chitară electrică reală (sample clean prin amplificatorul de mai sus),
      cu coarda simulată ca strat de susținere — ținta rămâne clară */
   var gtrBuf = sampleBuf(gleitzUrl("electric_guitar_clean", midi));
@@ -1355,7 +1615,9 @@ function pluckOld(midi, t, dur, gain, bright, opts){
       rate:1 + (Math.random() - 0.5) * 0.0012
     });
   }
-  var ksGain = gtrBuf ? gain * 0.45 : gain;
+  var clean = !!(opts && opts.clean);
+  if (clean && gtrVoice){ gtrVoice.start = t; AU.leadVoices.push(gtrVoice); }
+  var ksGain = clean && gtrBuf ? 0 : (gtrBuf ? gain * 0.45 : gain);
   var src = ctx.createBufferSource();
   src.buffer = stringBuffer(midi);
   var body = ctx.createBiquadFilter(); body.type = "peaking";
@@ -1403,19 +1665,21 @@ function pianoNote(midi, t, vel, dur){
   var buf = sampleBuf(gleitzUrl(pal.keys, midi));
   if (!buf && pal.keys !== "electric_piano_1") buf = sampleBuf(gleitzUrl("electric_piano_1", midi));
   if (!buf){ synthPianoNote(midi, t, vel, dur); return; }
-  /* paleta Funk: clavinetul lovește scurt, ca un comping ritmic */
-  var noteDur = pal.comping ? Math.min(dur, 0.42) : dur + 0.35;
+  /* paletele de comping (Funk, Metal prog, Funk rock): lovituri scurte, ritmice */
+  var short = pal.keysShort || (pal.comping ? 0.42 : 0);
+  var noteDur = short ? Math.min(dur, short) : dur + 0.35;
   sampleVoice(buf, t, vel * pal.keysGain, noteDur, AU.keys, {
-    attack:0.004, release:pal.comping ? 0.07 : 0.38,
-    sustain:pal.comping ? 0.35 : 0.82, decay:pal.comping ? 0.10 : 0.45,
+    attack:0.004, release:short ? 0.07 : 0.38,
+    sustain:short ? 0.35 : 0.82, decay:short ? 0.10 : 0.45,
     lp:pal.keysLp + vel * 42000, /* lovitură mai tare = mai mult „bark” */
     pan:Math.max(-0.38, Math.min(0.38, (midi - 60) / 42)),
-    verb:pal.comping ? 0.07 : 0.18, rate:1 + (Math.random() - 0.5) * 0.001
+    verb:pal.keysVerb != null ? pal.keysVerb : (pal.comping ? 0.07 : 0.18),
+    rate:1 + (Math.random() - 0.5) * 0.001
   });
-  /* Funk: sub clavinet, o chitară clean scurtă — comping, nu solo */
+  /* strat de comping sub clape (chitară clean/muted/overdrive, după paletă) */
   if (pal.comping){
-    var gbuf = sampleBuf(gleitzUrl("electric_guitar_clean", midi));
-    if (gbuf) sampleVoice(gbuf, t + 0.006, vel * 7.5, 0.34, AU.keys, {
+    var gbuf = sampleBuf(gleitzUrl(pal.compingInst || "electric_guitar_clean", midi));
+    if (gbuf) sampleVoice(gbuf, t + 0.006, vel * (pal.compingGain || 7.5), 0.34, AU.keys, {
       attack:0.003, release:0.06, sustain:0.30, decay:0.09, lp:5200,
       pan:Math.max(-0.5, Math.min(0.5, (midi - 60) / 30)), verb:0.05
     });
@@ -1429,7 +1693,7 @@ function synthPianoNote(midi, t, vel, dur){
   lp.frequency.value = 950 + vel * 15000;
   var out = ctx.createGain(); out.gain.value = 1;
   lp.connect(out); out.connect(pan); pan.connect(AU.keys);
-  sendTo(out, AU.verbIn, 0.22);
+  sendTo(out, AU.verbSends ? AU.verbSends.keys : AU.verbIn, 0.22);
   var ratios = [1, 2, 3.01, 4.02, 5.04];
   var amps   = [1, 0.52, 0.26, 0.13, 0.055];
   var decays = [1, 0.55, 0.34, 0.21, 0.13];
@@ -1458,8 +1722,9 @@ function synthPianoNote(midi, t, vel, dur){
   ham.start(t, Math.random() * 1.5); ham.stop(t + 0.06);
 }
 function pianoChord(voicing, t, vel, dur, seed){
+  var stagger = activePalette().keysStagger || 0.016; /* arpegiu clean: notele se desfac */
   voicing.forEach(function(m, i){
-    pianoNote(m, t + i * 0.016 + hum(seed + i * 3.1, 0.004),
+    pianoNote(m, t + i * stagger + hum(seed + i * 3.1, 0.004),
               vel * (1 - i * 0.10) * (1 + hum(seed + i * 5.7, 0.10)), dur);
   });
 }
@@ -1474,18 +1739,20 @@ function padChord(voicing, t, dur, vel){
   if (bufs.every(function(b){ return !b; })){ synthPadChord(voicing, t, dur, vel); return; }
   voicing.forEach(function(m, i){
     if (!bufs[i]) return;
-    /* Funk: „pad-ul” e arpegiu muted de chitară, notele intră pe rând */
-    var stagger = pal.comping ? i * 0.055 : 0;
+    /* unele palete desfac „pad-ul” în arpegiu (muted funk, chitară jazz) */
+    var stagger = i * (pal.padStagger || (pal.comping ? 0.055 : 0));
+    var padShort = pal.padShort || (pal.comping ? 0.85 : 0);
     sampleVoice(bufs[i], t + stagger, vel * pal.padGain / Math.sqrt(voicing.length),
-      pal.comping ? Math.min(dur, 0.85) : dur + 0.55, AU.pad, {
-      attack:pal.padAttack, release:pal.comping ? 0.10 : 0.7,
-      sustain:pal.comping ? 0.30 : 0.92, decay:pal.comping ? 0.12 : 0.8,
-      lp:pal.pad === "drawbar_organ" ? 3400 : 2600,
+      padShort ? Math.min(dur, padShort) : dur + 0.55, AU.pad, {
+      attack:pal.padAttack, release:padShort ? 0.10 : 0.7,
+      sustain:padShort ? 0.30 : 0.92, decay:padShort ? 0.12 : 0.8,
+      lp:pal.padLp || 2600,
       pan:voicing.length > 1 ? -0.42 + 0.84 * i / (voicing.length - 1) : 0,
-      verb:pal.comping ? 0.06 : 0.30
+      verb:pal.padVerb != null ? pal.padVerb : (pal.comping ? 0.06 : 0.30)
     });
   });
-  if (!pal.comping) synthPadChord(voicing, t, dur, vel * 0.32);
+  var synthAmt = pal.synthPad != null ? pal.synthPad : (pal.comping ? 0 : 0.32);
+  if (synthAmt > 0) synthPadChord(voicing, t, dur, vel * synthAmt);
 }
 function synthPadChord(voicing, t, dur, vel){
   var ctx = audioCtx();
@@ -1496,7 +1763,7 @@ function synthPadChord(voicing, t, dur, vel){
   lp.frequency.linearRampToValueAtTime(800, t + dur);
   var out = ctx.createGain(); out.gain.value = 1;
   lp.connect(out); out.connect(AU.pad);
-  sendTo(out, AU.verbIn, 0.35);
+  sendTo(out, AU.verbSends ? AU.verbSends.pad : AU.verbIn, 0.35);
   voicing.forEach(function(m, i){
     [-7, 7].forEach(function(det){
       var o = ctx.createOscillator(); o.type = "sawtooth";
@@ -1530,17 +1797,17 @@ function bassNote(midi, t, dur, vel, opts){
   var pal = activePalette();
   if (LEAD.mode === "new" && pal.bass === "finger" && bassNew(midi, t, dur, vel, opts)) return;
   if (LEAD.mode === "new" && pal.bass !== "finger"){
-    var inst = pal.bass === "pick" ? "electric_bass_pick" : "synth_bass_1";
-    var pbuf = sampleBuf(gleitzUrl(inst, midi));
+    var style = BASS_FLUID[pal.bass] || BASS_FLUID.pick;
+    var pbuf = sampleBuf(gleitzUrl(style.inst, midi));
     if (pbuf){
       dampVoices(AU.bassVoices, t, 0.03, 0.014);
-      var pv = sampleVoice(pbuf, t, vel * (pal.bass === "pick" ? 8.6 : 9.5), dur + 0.10, AU.bass, {
-        attack:0.004, release:0.08, sustain:pal.bass === "pick" ? 0.52 : 0.78, decay:0.22,
-        lp:pal.bass === "pick" ? 2600 + vel * 5200 : 1500 + vel * 2200, verb:0.03,
+      var pv = sampleVoice(pbuf, t, vel * style.gain, dur + 0.10, AU.bass, {
+        attack:0.004, release:0.08, sustain:style.sustain, decay:0.22,
+        lp:style.lp + vel * style.lpVel, verb:0.03,
         rate:1 + (Math.random() - 0.5) * 0.0012
       });
       pv.start = t; AU.bassVoices.push(pv);
-      if (pal.bass === "synth") bassSub(midi, t, dur, vel * 0.5);
+      if (style.sub) bassSub(midi, t, dur, vel * 0.5);
       return;
     }
     if (bassNew(midi, t, dur, vel, opts)) return;
@@ -1645,8 +1912,8 @@ function kick(when, vel){
   if (!buf){ synthKick(when, vel); return; }
   duckMusic(when);
   var pal = activePalette();
-  sampleVoice(buf, when, (vel < 0.34 ? vel * 9 : vel * 4.0) * pal.drumGain, 0.9, AU.drums, {
-    attack:0.002, release:0.25, lp:Math.min(6800, pal.drumLp), verb:0.05,
+  sampleVoice(buf, when, (vel < 0.34 ? vel * 9 : vel * 4.0) * pal.drumGain * (pal.kickGain || 1), 0.9, AU.drums, {
+    attack:0.002, release:0.25, lp:Math.min(6800, pal.drumLp), verb:0.05 * (pal.drumVerb || 1),
     rate:(0.99 + Math.random() * 0.02) * pal.drumRate
   });
 }
@@ -1676,9 +1943,9 @@ function snare(t, vel){
   var buf = drumBuf(kind);
   if (!buf){ synthSnare(t, vel); return; }
   var pal = activePalette();
-  var gain = (kind === "snareGhost" ? vel * 6 : (kind === "snareMid" ? vel * 4 : vel * 2.5)) * pal.drumGain;
+  var gain = (kind === "snareGhost" ? vel * 6 : (kind === "snareMid" ? vel * 4 : vel * 2.5)) * pal.drumGain * (pal.snareGain || 1);
   sampleVoice(buf, t, gain, 0.85, AU.drums, {
-    attack:0.002, release:0.3, lp:pal.drumLp, pan:-0.08, verb:0.16,
+    attack:0.002, release:0.3, lp:pal.drumLp, pan:-0.08, verb:0.16 * (pal.drumVerb || 1),
     rate:(0.99 + Math.random() * 0.02) * pal.drumRate
   });
 }
@@ -1693,7 +1960,7 @@ function synthSnare(t, vel){
   g.gain.setValueAtTime(vel, t);
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
   noise.connect(bp); bp.connect(hp); hp.connect(g); g.connect(AU.drums);
-  sendTo(g, AU.verbIn, 0.18);
+  sendTo(g, AU.verbSends ? AU.verbSends.drums : AU.verbIn, 0.18);
   noise.start(t, Math.random() * 1.5); noise.stop(t + 0.2);
   var body = ctx.createOscillator(); body.type = "triangle";
   body.frequency.setValueAtTime(196 * (0.97 + Math.random() * 0.06), t);
@@ -2905,18 +3172,18 @@ function scheduleAdvStep(s, t){
      coborârile treptate, arc de velocity, vibrato pe notele lungi */
   if (advLoop.opts.skeleton && st === 0)
     pluck(chord.skeleton.midi, t - 0.002 + jit(0.002), 1.25, 0.36 * (1 + jit(0.05)), true,
-          { vel:0.88, double:0.34 });
+          { vel:0.88, clean:true }); /* o singură notă-țintă, clară */
   if (advLoop.opts.phrase && ADV_PHRASE[s] != null){
     var phraseSteps = Object.keys(ADV_PHRASE).map(Number).sort(function(a,b){ return a - b; });
     var pIdx = phraseSteps.indexOf(s);
     var pPrev = pIdx > 0 ? ADV_PHRASE[phraseSteps[pIdx - 1]] : null;
     var pInterval = pPrev == null ? 0 : ADV_PHRASE[s] - pPrev;
     var pVel = 0.72 + 0.24 * Math.sin(Math.PI * pIdx / Math.max(1, phraseSteps.length - 1));
+    /* fraza e solo curat: fiecare notă ciupită, monofonic, fără legato/slide
+       peste nota anterioară — se aude o singură notă o dată */
     pluck(ADV_PHRASE[s], t + 0.006 + hum(seed + 5, 0.004), 0.95,
           0.34 * (1 + jit(0.05)), true,
-          { vel:pVel, fromMidi:pPrev, double:0.36,
-            legato: Math.abs(pInterval) > 0 && Math.abs(pInterval) <= 2 && pIdx % 2 === 1,
-            slide: Math.abs(pInterval) >= 3 && Math.abs(pInterval) <= 5 && pIdx % 3 === 2 });
+          { vel:pVel, fromMidi:pPrev, clean:true });
   }
 }
 function advChordCardsHTML(){
@@ -3638,6 +3905,9 @@ function switchLesson(lesson){
   if (state.lesson === "u1") state.u1Step = state.step; else adv.step = state.step;
   state.lesson = lesson;
   renderHeader();
+  /* profesorul tonal implicit al lecției (Auto); exemplele îl pot schimba
+     la pornirea loop-ului, alegerea manuală din mixer rămâne stăpână */
+  setPaletteContext(lesson === "adv" ? "fusion" : "rhodes");
   renderStep(lesson === "u1" ? state.u1Step : adv.step, false);
 }
 function renderStepsNav(){
