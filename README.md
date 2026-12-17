@@ -1,1 +1,1 @@
-# guitar-theory-lessons-
+# guitar-theory-lessons
