@@ -4281,16 +4281,634 @@ GEN_LESSONS.push(checkpointLesson("u2-checkpoint","U2","U2 · Checkpoint","Check
   "prog","synthwave",92,"arp",
   [CH("Em(add9)",40,[52,55,59,66],[66,64]),CH("Cadd9",36,[48,52,55,62],[62,64]),
    CH("G(add9)",43,[55,59,62,69],[69,67]),CH("D",38,[50,54,57,62],[62,66])],
-  "Zece ținte amestecate din Unitatea 2: triade, inversiuni, voice leading, culori add9/sus și funcții de progresie. Trecerea închide tranșa 1 și pregătește scalele ca sunete (U3).",
+  "Zece ținte amestecate din Unitatea 2: triade, inversiuni, voice leading, culori add9/sus și funcții de progresie. Trecerea deblochează scalele ca sunete (U3).",
   "Progresia de checkpoint poartă culorile unității: add9 peste tot, rezolvări curate. Testul verifică funcțiile, nu shape-urile: fiecare țintă îți cere o notă cu un rol.",
   "<p>Recapitulare: <b>triada</b> e 1–3–5, terța decide caracterul; <b>inversiunea</b> mișcă basul, nu acordul; <b>voice leading</b> păstrează notele comune și mișcă restul puțin; <b>add9</b> colorează păstrând terța, <b>sus</b> o înlocuiește și cere rezolvare; <b>i–VI–III–VII</b> e povestea funcțiilor în E minor.</p><p>Testul: 10 ținte amestecate, treci cu cel mult 6 note greșite. Reluarea regenerează amestecul.</p>",
   ["u2-triade","u2-inversiuni","u2-voiceleading","u2-open","u2-progresii"],
-  [{ title:"Finalul tranșei 1", why:"<b>F♯3 → E3</b>: culoarea/terța rezolvată acasă, cu pauză înainte. Așa sună o secțiune încheiată cu intenție.",
+  [{ title:"Finalul Unității 2", why:"<b>F♯3 → E3</b>: culoarea/terța rezolvată acasă, cu pauză înainte. Așa sună o secțiune încheiată cu intenție.",
      seq:[N(4,4,"F♯3"),N(4,2,"E3 — acasă")], maxExtra:3 },
    { title:"Deschiderea spre U3", why:"<b>G3 → B3 → E4</b>: urcarea prin notele acordului spre octavă. De aici, U3 adaugă culorile scalelor peste aceleași ținte.",
      seq:[N(3,0,"G3"),N(2,0,"B3"),N(1,0,"E4")], maxExtra:3 }],
-  "Ideea de încheiere a tranșei 1: o secțiune completă peste i–VI–III–VII, cu culori și final compus.",
-  ["Unitatea 2 — recapitulare","triade, inversiuni, voice leading, add9/sus, funcții","test amestecat regenerat; trecerea închide tranșa 1 (U1+U2)"]));
+  "Ideea de încheiere a Unității 2: o secțiune completă peste i–VI–III–VII, cu culori și final compus.",
+  ["Unitatea 2 — recapitulare","triade, inversiuni, voice leading, add9/sus, funcții","test amestecat regenerat; trecerea deblochează Unitatea 3"]));
+
+
+/* ================= Unitățile 3–6: toate modulele =================
+   Aceeași arhitectură verificată ca U1/U2: auzi → concept pe gât → ținte
+   exacte cu detecție (octavă exactă) → variație anti-robot → idee salvată.
+   Profesorul = autorul cărții din care vine conceptul; sursa sub fiecare
+   pas; exerciții originale, cărțile sunt hartă de curriculum. Palete Auto
+   variate per lecție din cele 13 existente; niciun sample nou — poarta QA
+   rămâne cea verificată (sample-uri monofonice, acordate, fără clipping;
+   chitara principală clean, fără overdrive neintenționat; distortion doar
+   în paletele etichetate Metal prog / Funk rock, pe backing). */
+GEN_LESSONS.push(
+{ id:"u3-eolian", unit:"U3", num:"U3 · Lecția 1", title:"Eolianul — minorul natural ca sunet",
+  short:"Colecția E F♯ G A B C D peste Em: ținte, nu shape de memorat.",
+  palette:"prog", varPalette:"ambient", bpm:92, style:"arp", minutes:15,
+  chords:[CH("Em",40,[52,55,59,64],[64,62]),CH("C",36,[48,52,55,60],[60,64]),
+          CH("G",43,[55,59,62,67],[67,62]),CH("D",38,[50,54,57,62],[62,66])],
+  lede:"Scalele intră ca <b>sunete cu funcții</b>, nu ca desene. Eolianul e colecția pe care o cânți deja din U2 — <b>E F♯ G A B C D</b> — auzită acum ca o singură lume peste Em–C–G–D.",
+  hear:"Exemplul aterizează pe notele acordului (<b>E, G, B</b> peste Em) și trece prin culorile colecției (<b>D</b> = ♭7, <b>C</b> = ♭6). Aceeași colecție peste toate cele patru acorduri; funcția se schimbă, notele nu.",
+  conceptTitle:"Șapte note, trei ținte, patru culori",
+  concept:"<p><b>E eolian (minor natural): 1 2 ♭3 4 5 ♭6 ♭7</b> = E F♯ G A B C D. Peste Em, țintele tari sunt <b>1, ♭3, 5</b> (E, G, B — triada din U2). Restul sunt culori cu tendințe: <b>2 (F♯)</b> vrea spre 1 sau ♭3, <b>4 (A)</b> plutește, <b>♭6 (C)</b> e întunericul minorului, <b>♭7 (D)</b> e treapta care nu cere rezolvare — de asta minorul natural sună deschis, nu tensionat.</p><p>Pe gât, în zona freturilor 0–5 ai toată colecția sub degete fără să schimbi poziția. Nu memora desenul: găsește <b>ținta</b> (1/♭3/5) și lasă culorile să treacă între ținte. Portativul, treptat: E3, G3, A3, B3 sunt liniile/spațiile știute din U1 — aceleași note, acum cu funcții.</p>",
+  staffDemo:[52,55,57,59],
+  hl:[[6,0,"show-root","E2"],[6,2,"show-plain","F#2"],[6,3,"show-third","G2"],[5,0,"show-plain","A2"],[5,2,"show-fifth","B2"],[5,3,"show-color","C3"],[5,5,"show-seventh","D3"],[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"]],
+  prompts:[
+    P("Țintele peste Em","1 – ♭3 – 5",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3")]),
+    P("Culorile de jos","2 – ♭6 – ♭7, spre casă",[N(6,2,"2 — F♯2"),N(5,3,"♭6 — C3"),N(5,5,"♭7 — D3"),N(4,2,"1 — E3")]),
+    P("Urcarea colecției","E F♯ G A pe corzile groase",[N(6,0,"1 — E2"),N(6,2,"2 — F♯2"),N(6,3,"♭3 — G2"),N(5,0,"4 — A2")]),
+    P("Coborârea spre țintă","D – C – B – E: culori rezolvate",[N(2,3,"♭7 — D4"),N(2,1,"♭6 — C4"),N(2,0,"5 — B3"),N(1,0,"1 — E4")]),
+    P("Citește nota","pe coarda 4 — ținta 1",[N(4,2,"1 — linia 1")],{ staff:52 }),
+    P("Citește nota","pe coarda 3 — ținta ♭3",[N(3,0,"♭3 — linia 2")],{ staff:55 }),
+    P("Citește nota","pe coarda 2 — ținta 5",[N(2,0,"5 — linia 3")],{ staff:59 })
+  ],
+  varRounds:[
+    { title:"Culoarea ♭6, rezolvată", why:"<b>C4 → B3 → E3</b>: întunericul ♭6 cade semiton pe cvintă, apoi acasă. Pauză înainte de E3 — rezolvarea se aude, nu se grăbește.",
+      seq:[N(2,1,"♭6 — C4"),N(2,0,"5 — B3"),N(4,2,"1 — E3")], maxExtra:3 },
+    { title:"Deschiderea pe ♭7", why:"<b>D4 → E4</b>: ♭7 nu cere nimic, dar urcarea pe octava rădăcinii închide fraza luminos. Lasă D-ul să sune peste schimbarea de acord.",
+      seq:[N(2,3,"♭7 — D4"),N(1,0,"1 — E4")], maxExtra:3 }
+  ],
+  idea:"O frază eoliană peste Em–C–G–D: aterizări pe 1/♭3/5, culorile doar în trecere. Dacă știi funcția fiecărei aterizări, scala e a ta.",
+  src:["Frank Gambale, Improvisation Made Easier + Guthrie Govan, Creative Guitar 1","sunetul Aeolian legat de acordurile lui + „Scales and Chords”","minor natural ca funcții și ținte peste progresie, nu ca fingering memorat"] },
+
+{ id:"u3-dorian", unit:"U3", num:"U3 · Lecția 2", title:"Dorianul — o singură notă schimbă lumina",
+  short:"C♯ în loc de C peste Em7–A7: ♮6 e semnătura fusion.",
+  palette:"neosoul", varPalette:"funk", bpm:90, style:"comp", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[64,62]),CH("A7",45,[52,55,57,61],[61,64]),
+          CH("Em7",40,[52,55,59,62],[62,59]),CH("A7",45,[52,55,57,61],[64,61])],
+  lede:"Dorianul e eolianul cu <b>o singură notă ridicată</b>: C♯ în loc de C. Peste Em7–A7, neo-soul, auzi cum minorul devine luminos fără să înceteze să fie minor.",
+  hear:"Backing-ul alternează Em7 cu <b>A7</b> — acordul care cere C♯ (terța lui). Exemplul aterizează pe <b>C♯</b> peste A7 și pe <b>E/G/B</b> peste Em7: aceeași colecție, două case.",
+  conceptTitle:"♮6 — nota care decide modul",
+  concept:"<p><b>E dorian: 1 2 ♭3 4 5 6 ♭7</b> = E F♯ G A B <b>C♯</b> D. Față de eolian, doar treapta a 6-a urcă un semiton. Efectul: fraza nu mai cade spre întuneric, ci <b>plutește înainte</b> — sunetul din fusion, funk și jumătate din prog-ul melodic.</p><p>Acordul-partener e <b>A7</b> (sau A major): terța lui e C♯, deci backing-ul îți spune modul. Regula practică: peste Em–Am cânți eolian (C natural), peste Em–A cânți dorian (C♯). <b>Acordul alege nota, nu shape-ul.</b></p>",
+  hl:[[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"],[2,2,"show-color","C#4"],[2,3,"show-seventh","D4"],[5,4,"show-color","C#3"],[4,4,"show-plain","F#3"],[3,2,"show-plain","A3"]],
+  prompts:[
+    P("Nota-semnătură","C♯3 → C♯4: ♮6 în două octave",[N(5,4,"6 — C♯3"),N(2,2,"6 — C♯4")]),
+    P("Eolian vs dorian","C4 apoi C♯4: un semiton, alt mod",[N(2,1,"♭6 — C4, eolian"),N(2,2,"6 — C♯4, dorian")]),
+    P("Țintele peste Em7","1 – ♭3 – ♭7",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,3,"♭7 — D4")]),
+    P("Țintele peste A7","terța lui A e semnătura",[N(3,2,"1 — A3"),N(2,2,"3 — C♯4"),N(1,0,"5 — E4")]),
+    P("Urcarea doriană","E F♯ G A B C♯",[N(4,2,"1 — E3"),N(4,4,"2 — F♯3"),N(3,0,"♭3 — G3"),N(3,2,"4 — A3"),N(2,0,"5 — B3"),N(2,2,"6 — C♯4")]),
+    P("Aterizarea luminoasă","C♯4 → E4 peste A7 spre Em7",[N(2,2,"6 — C♯4"),N(1,0,"1 — E4")])
+  ],
+  varRounds:[
+    { title:"Semnătura, cântată ca frază", why:"<b>B3 → C♯4 → D4</b>: urci prin 5–6–♭7, zona care nu există în eolian. Pauză după D4; lumina doriană e în urcare, nu în viteză.",
+      seq:[N(2,0,"5 — B3"),N(2,2,"6 — C♯4"),N(2,3,"♭7 — D4")], maxExtra:3 },
+    { title:"Coborârea acasă", why:"<b>C♯4 → B3 → E3</b>: semnătura coboară pe cvintă și acasă. Dacă ai cânta C natural aici, fraza ar cădea în eolian — simte diferența.",
+      seq:[N(2,2,"6 — C♯4"),N(2,0,"5 — B3"),N(4,2,"1 — E3")], maxExtra:3 }
+  ],
+  idea:"Fraze doriene peste Em7–A7, cu C♯ mereu auzit ca semnătură. Salvează una în care ♮6 e nota pe care o ții cel mai mult.",
+  src:["Frank Gambale, Improvisation Made Easier","sunetul Dorian și acordurile derivate din el","♮6 ca notă-decizie între eolian și dorian, aleasă de acordul din backing"] },
+
+{ id:"u3-ionian", unit:"U3", num:"U3 · Lecția 3", title:"Ionianul și pentatonica — majorul fără frică",
+  short:"G major peste G–C–D–Em; pentatonica e scheletul sigur.",
+  palette:"cleanarp", varPalette:"neosoul", bpm:88, style:"arp", minutes:15,
+  chords:[CH("G",43,[55,59,62,67],[67,62]),CH("C",36,[48,52,55,60],[64,60]),
+          CH("D",38,[50,54,57,62],[66,62]),CH("Em",40,[52,55,59,64],[64,59])],
+  lede:"Aceeași colecție de note naturale, altă casă: <b>G major (ionian)</b>. Arpegii clean peste G–C–D–Em și pentatonica majoră ca schelet pe care nu poți greși.",
+  hear:"Exemplul aterizează pe <b>G, B, D</b> peste G și pe <b>E</b> peste C (terța). Notele sunt cele din eolianul lui E — dar casa e G, deci frazele vor să se odihnească altundeva.",
+  conceptTitle:"Aceleași note, altă gravitație + pentatonica",
+  concept:"<p><b>G ionian: 1 2 3 4 5 6 7</b> = G A B C D E F♯. Țintele peste G: <b>1, 3, 5</b> (G, B, D). Treapta <b>7 (F♯)</b> trage puternic spre 1 — tensiunea majorului. <b>4 (C)</b> peste G e nota de evitat ținută lung; peste C major e chiar rădăcina.</p><p><b>Pentatonica majoră</b> (1 2 3 5 6 = G A B D E) scoate exact notele cu fricțiune (4 și 7). De asta „sună bine orice”: scheletul e sigur, dar și previzibil — folosește-o ca plasă, apoi adaugă F♯-ul ca tensiune rezolvată. La fel, <b>pentatonica minoră</b> (1 ♭3 4 5 ♭7) e scheletul eolianului/dorianului din lecțiile trecute.</p>",
+  hl:[[6,3,"show-root","G2"],[5,0,"show-plain","A2"],[5,2,"show-third","B2"],[5,5,"show-fifth","D3"],[4,2,"show-plain","E3"],[4,4,"show-seventh","F#3"],[3,0,"show-root","G3"],[2,0,"show-third","B3"],[2,3,"show-fifth","D4"]],
+  prompts:[
+    P("Țintele peste G","1 – 3 – 5",[N(3,0,"1 — G3"),N(2,0,"3 — B3"),N(2,3,"5 — D4")]),
+    P("Pentatonica majoră","G A B D E, fără fricțiune",[N(3,0,"1 — G3"),N(3,2,"2 — A3"),N(2,0,"3 — B3"),N(2,3,"5 — D4"),N(1,0,"6 — E4")]),
+    P("Tensiunea 7 → 1","F♯ trage spre G",[N(4,4,"7 — F♯3"),N(3,0,"1 — G3")]),
+    P("Terțele progresiei","B3 – E4 – F♯3 – G3",[N(2,0,"3 peste G"),N(1,0,"3 peste C"),N(4,4,"3 peste D"),N(3,0,"♭3 peste Em")]),
+    P("Pentatonica minoră","E G A B D: scheletul minorului",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(3,2,"4 — A3"),N(2,0,"5 — B3"),N(2,3,"♭7 — D4")]),
+    P("Casa se mută","E4 peste Em, apoi G3 peste G",[N(1,0,"1 — E4, casă minoră"),N(3,0,"1 — G3, casă majoră")])
+  ],
+  varRounds:[
+    { title:"Fraza majoră cu tensiune", why:"<b>F♯3 → G3 → B3</b>: tensiunea 7 rezolvată pe 1, apoi terța. Majorul sună compus când 7-ul e folosit, nu evitat.",
+      seq:[N(4,4,"7 — F♯3"),N(3,0,"1 — G3"),N(2,0,"3 — B3")], maxExtra:3 },
+    { title:"Pentatonica, dar cu pauze", why:"<b>D4 → B3 → G3</b> din pentatonică, cu pauză între fiecare. Scheletul sigur devine frază prin ritm, nu prin note noi.",
+      seq:[N(2,3,"5 — D4"),N(2,0,"3 — B3"),N(3,0,"1 — G3")], maxExtra:3 }
+  ],
+  idea:"O melodie majoră peste G–C–D–Em din pentatonică + un F♯ rezolvat. Dacă sună a refren, ai înțeles ionianul.",
+  src:["Guthrie Govan, Creative Guitar 1 + Frank Gambale, Improvisation Made Easier","„Scales and Chords” + sunetul Ionian","majorul ca gravitație mutată și pentatonica ca schelet sigur, cu tensiunea 7 rezolvată"] },
+
+{ id:"u3-culori", unit:"U3", num:"U3 · Lecția 4", title:"Mixolidian și lidian — culorile acordurilor",
+  short:"♭7 peste dominantă, ♯4 peste maj7: nota care colorează acordul.",
+  palette:"jazztrio", varPalette:"fusion", bpm:94, style:"comp", minutes:15,
+  chords:[CH("D7",38,[50,54,57,60],[60,66]),CH("G",43,[55,59,62,67],[67,62]),
+          CH("Cmaj7",36,[48,52,55,59],[66,64]),CH("G(add9)",43,[55,59,62,69],[69,67])],
+  lede:"Două culori care apar peste tot în fusion/prog: <b>mixolidianul</b> (♭7 peste un acord major/dominant) și <b>lidianul</b> (♯4 peste maj7). Trio de jazz, ținte exacte.",
+  hear:"Peste <b>D7</b>, exemplul ține <b>C</b> (♭7 — nu C♯!): asta e mixolidianul. Peste <b>Cmaj7</b> ține <b>F♯</b> (♯4): lidianul, plutirea modernă. Fiecare culoare e o singură notă-decizie.",
+  conceptTitle:"O notă-decizie per acord",
+  concept:"<p><b>D mixolidian: 1 2 3 4 5 6 ♭7</b> = D E F♯ G A B C. Peste D7, ♭7 (C) e în acord; 3 (F♯) spune major. Combinația 3+♭7 e motorul dominantei: vrea să rezolve spre G. Greșeala clasică: C♯ peste D7 (sună a D major, nu a dominantă).</p><p><b>C lidian: 1 2 3 ♯4 5 6 7</b> = C D E F♯ G A B. ♯4 (F♯) înlocuiește 4-ul (F) care freca de terță; rezultatul plutește — sunetul Cmaj7♯11 din preview-ul avansat, acum înțeles. Regula: <b>acordul din backing îți spune culoarea</b> (D7 → C natural; Cmaj7 → F♯).</p>",
+  hl:[[4,0,"show-root","D3"],[4,4,"show-third","F#3"],[3,2,"show-fifth","A3"],[2,1,"show-seventh","C4"],[2,3,"show-root","D4"],[3,5,"show-root","C4"],[1,0,"show-third","E4"],[1,2,"show-color","F#4"],[2,0,"show-seventh","B3"]],
+  prompts:[
+    P("Motorul dominantei","3 + ♭7 peste D7: F♯3 → C4",[N(4,4,"3 — F♯3"),N(2,1,"♭7 — C4")]),
+    P("Rezolvarea dominantei","C4 → B3: ♭7 cade pe terța lui G",[N(2,1,"♭7 peste D7"),N(2,0,"3 peste G")]),
+    P("Culoarea lidiană","F♯4 peste Cmaj7: ♯4",[N(1,2,"♯4 — F♯4"),N(1,0,"3 — E4")]),
+    P("Țintele peste Cmaj7","1 – 3 – 7",[N(3,5,"1 — C4"),N(1,0,"3 — E4"),N(2,0,"7 — B3")]),
+    P("Mixolidianul urcat","D E F♯ A B C — fără treapta 4",[N(4,0,"1 — D3"),N(4,2,"2 — E3"),N(4,4,"3 — F♯3"),N(3,2,"5 — A3"),N(2,0,"6 — B3"),N(2,1,"♭7 — C4")]),
+    P("Două culori, o frază","C4 (mixolidian) → F♯4 (lidian)",[N(2,1,"♭7 — C4"),N(1,2,"♯4 — F♯4")])
+  ],
+  varRounds:[
+    { title:"Dominanta care rezolvă", why:"<b>C4 → B3 → G3</b>: ♭7-ul dominantei cade pe terța lui G, apoi rădăcina. Cea mai veche rezolvare din muzică, cântată cu intenție.",
+      seq:[N(2,1,"♭7 — C4"),N(2,0,"3 — B3"),N(3,0,"1 — G3")], maxExtra:3 },
+    { title:"Plutirea lidiană", why:"<b>F♯4 → E4</b> ținut lung peste Cmaj7: ♯4 nu cere rezolvare, doar culoare. Pauză mare după — plutirea e efectul.",
+      seq:[N(1,2,"♯4 — F♯4"),N(1,0,"3 — E4")], maxExtra:3 }
+  ],
+  idea:"Fraze în care culoarea (♭7 sau ♯4) e nota ținută cel mai mult. Salvează una mixolidiană și una lidiană în aceeași idee.",
+  src:["Frank Gambale, Improvisation Made Easier + Guthrie Govan, Creative Guitar II","sunetele Mixolydian și Lydian + „Approaching New Scales”","modul ca notă-decizie cerută de acord, abordat prin ținte, nu prin shape nou"] },
+
+{ id:"u3-arpegii", unit:"U3", num:"U3 · Lecția 5", title:"Arpegii de septimă — ținte peste schimbări",
+  short:"Em7, Cmaj7, D7, B7: aterizezi pe notele acordului, la timp.",
+  palette:"fusion", varPalette:"prog", bpm:96, style:"comp", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[64,62]),CH("Cmaj7",36,[48,52,55,59],[59,64]),
+          CH("D7",38,[50,54,57,60],[60,66]),CH("B7",47,[54,57,59,63],[63,59])],
+  lede:"Aici se leagă totul: peste acorduri care se schimbă, <b>aterizezi pe notele acordului nou</b> — mai ales terța și septima, care definesc acordul. Fusion, ca preview-ul avansat, dar acum sistematic.",
+  hear:"Exemplul urmărește <b>terțele</b>: G (Em7) → E (Cmaj7) → F♯ (D7) → D♯ (B7). B7 aduce D♯-ul — nota din afara colecției naturale, dominanta care trage spre Em. Asta e diferența dintre „cânt scala” și „cânt acordurile”.",
+  conceptTitle:"Terța și septima definesc acordul",
+  concept:"<p>Arpegiul de septimă = <b>1 3 5 7</b> (cu ♭ unde cere acordul): Em7 = E G B D; Cmaj7 = C E G B; D7 = D F♯ A C; B7 = B D♯ F♯ A. Rădăcina și cvinta sunt schelet; <b>terța spune major/minor, septima spune tipul</b> (maj7 luminos, 7 dominant tensionat, m7 moale).</p><p>Strategia de frazare: între schimbări poți trece prin orice note ale colecției, dar <b>pe bătaia schimbării aterizează pe 3 sau 7</b> al acordului nou. Urechea aude asta ca „știe ce cântă”. B7 e V-ul lui E minor: D♯ e sensibla care cere E — de asta progresia se întoarce acasă cu forță.</p>",
+  hl:[[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"],[2,3,"show-seventh","D4"],[2,1,"show-root","C4"],[1,0,"show-third","E4"],[4,4,"show-third","F#3"],[1,3,"show-third","G4"],[2,4,"show-third","D#4"]],
+  prompts:[
+    P("Em7 arpegiat","1 – ♭3 – 5 – ♭7",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3"),N(2,3,"♭7 — D4")]),
+    P("Cmaj7 arpegiat","1 – 3 – 5 – 7",[N(2,1,"1 — C4"),N(1,0,"3 — E4"),N(1,3,"5 — G4"),N(2,0,"7 — B3")]),
+    P("D7 arpegiat","1 – 3 – 5 – ♭7",[N(4,0,"1 — D3"),N(4,4,"3 — F♯3"),N(3,2,"5 — A3"),N(2,1,"♭7 — C4")]),
+    P("B7 arpegiat","dominanta cu D♯",[N(5,2,"1 — B2"),N(4,1,"3 — D♯3"),N(4,4,"5 — F♯3"),N(3,2,"♭7 — A3")]),
+    P("Linia terțelor","G3 – E4 – F♯3 – D♯4",[N(3,0,"♭3 peste Em7"),N(1,0,"3 peste Cmaj7"),N(4,4,"3 peste D7"),N(2,4,"3 peste B7")]),
+    P("Sensibila acasă","D♯4 → E4: B7 rezolvă în Em",[N(2,4,"3 — D♯4"),N(1,0,"1 — E4")])
+  ],
+  varRounds:[
+    { title:"Aterizare pe terță, la schimbare", why:"<b>D4 → E4</b>: ♭7-ul lui Em7 urcă pe terța lui Cmaj7 exact la schimbare. O notă de trecere, o aterizare — frazare de profesionist în miniatură.",
+      seq:[N(2,3,"♭7 — D4"),N(1,0,"3 — E4")], maxExtra:3 },
+    { title:"Dominanta care cere casă", why:"<b>A3 → D♯4 → E4</b>: septima și terța lui B7, rezolvate acasă. Ține D♯-ul o bătaie — tensiunea e povestea.",
+      seq:[N(3,2,"♭7 — A3"),N(2,4,"3 — D♯4"),N(1,0,"1 — E4")], maxExtra:3 }
+  ],
+  idea:"O frază peste Em7–Cmaj7–D7–B7 cu aterizare pe terță la fiecare schimbare. Notează-ți terțele — ele sunt harta.",
+  src:["Al Di Meola, A Guide to Chords, Scales & Arpeggios + Ted Greene, Chord Chemistry","arpegii legate de acorduri + familii de acorduri de septimă","arpegiul ca ținte 3/7 peste schimbări, nu ca pattern de viteză"] }
+);
+GEN_LESSONS.push(checkpointLesson("u3-checkpoint","U3","U3 · Checkpoint","Checkpoint U3 — scalele ca sunete, verificate",
+  "fusion","synthwave",96,"comp",
+  [CH("Em7",40,[52,55,59,62],[64,62]),CH("Cmaj7",36,[48,52,55,59],[66,64]),
+   CH("D7",38,[50,54,57,60],[60,66]),CH("B7",47,[54,57,59,63],[63,59])],
+  "Zece ținte amestecate din Unitatea 3: eolian, dorian, ionian/pentatonice, mixolidian/lidian și arpegii de septimă. Trecerea deblochează frazarea anti-robot (U4).",
+  "Backing fusion cu acordurile unității. Testul verifică notele-decizie: C vs C♯, F vs F♯, terțele și septimele — funcții, nu desene.",
+  "<p>Recapitulare: <b>eolian</b> = minor natural (♭6, ♭7); <b>dorian</b> ridică 6-le (C♯ peste Em–A); <b>ionian</b> mută casa pe major, pentatonica e scheletul sigur; <b>mixolidian</b> = ♭7 peste dominantă, <b>lidian</b> = ♯4 peste maj7; <b>arpegiile de septimă</b> aterizează pe 3 și 7 la schimbare. O singură notă-decizie per acord — asta verifică testul.</p>",
+  ["u3-eolian","u3-dorian","u3-ionian","u3-culori","u3-arpegii"],
+  [{ title:"Finalul unității 3", why:"<b>C♯4 → D4 → E4</b>: semnătura doriană urcând acasă prin ♭7. Trei funcții, o frază.",
+     seq:[N(2,2,"6 — C♯4"),N(2,3,"♭7 — D4"),N(1,0,"1 — E4")], maxExtra:3 },
+   { title:"Culoarea care plutește", why:"<b>F♯4 → E4</b> peste Cmaj7: lidianul, ținut lung. De aici, U4 lucrează cum spui fraza, nu ce note are.",
+     seq:[N(1,2,"♯4 — F♯4"),N(1,0,"3 — E4")], maxExtra:3 }],
+  "Ideea de încheiere a Unității 3: o frază cu o notă-decizie clară (C♯, F♯ sau D♯) peste progresie.",
+  ["Unitatea 3 — recapitulare","eolian, dorian, ionian, pentatonice, mixolidian, lidian, arpegii de septimă","test amestecat regenerat; trecerea deblochează Unitatea 4"]));
+
+GEN_LESSONS.push(
+{ id:"u4-ritm", unit:"U4", num:"U4 · Lecția 1", title:"Ritmul frazei — de ce sună robotic pe grid",
+  short:"Aceleași 3 note, plasate altfel: pauze, sincopă, anticipație.",
+  palette:"funk", varPalette:"funkrock", bpm:98, style:"funk", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[64,62]),CH("Em7",40,[52,55,59,62],[59,64]),
+          CH("Am7",45,[52,55,57,60],[60,64]),CH("B7",47,[54,57,59,63],[63,59])],
+  lede:"Cânți pe grid și tot sună robotic? Problema nu e precizia, e <b>plasarea</b>: frazele vii au pauze, sincope și anticipații. Funk: aceleași note, alt ritm, alt om.",
+  hear:"Exemplul cântă puține note, dar <b>nu pe bătăile tari</b>: intră după timp, ține peste bară, lasă goluri. Backing-ul funk îți arată unde sunt sincopele — chitara principală le urmează, nu le umple.",
+  conceptTitle:"Subdiviziune, pauză, sincopă, anticipație",
+  concept:"<p>Gridul are 16 subdiviziuni pe măsură (șaisprezecimi). Robotic = note egale, pe bătăi egale, fără goluri. Viu = <b>grupuri inegale + pauze</b>: de exemplu 3 note strânse, pauză lungă, o notă anticipată (cântată cu o subdiviziune <b>înainte</b> de schimbarea de acord, ca să „tragă” fraza înainte).</p><p>Reguli de lucru azi: <b>maxim 5 note pe măsură</b>, cel puțin o pauză de o bătaie între fraze, și o aterizare anticipată peste schimbare. Detecția verifică notele; ritmul îl verifici tu cu urechea peste backing — de asta variația are fereastră de răspuns, nu metronom de note.</p>",
+  hl:[[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"],[2,3,"show-seventh","D4"],[1,0,"show-root","E4"]],
+  prompts:[
+    P("Motivul de 3 note","E3 – G3 – B3: materialul brut",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3")]),
+    P("Motivul întors","B3 – G3 – E3",[N(2,0,"5 — B3"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3")]),
+    P("Anticipația","D4 înainte de schimbare, E4 pe ea",[N(2,3,"♭7 — D4, anticipat"),N(1,0,"1 — E4, pe acord")]),
+    P("Nota ținută peste bară","E4 lung, apoi G3 scurt",[N(1,0,"1 — E4, ținut"),N(3,0,"♭3 — G3")]),
+    P("Golul ca notă","B3, pauză, B3 din nou",[N(2,0,"5 — B3"),N(2,0,"5 — B3, după pauză")]),
+    P("Finalul pe septimă","G3 – D4: fraza rămâne deschisă",[N(3,0,"♭3 — G3"),N(2,3,"♭7 — D4")])
+  ],
+  varRounds:[
+    { title:"3 note, 2 pauze", why:"<b>E3 … G3 … B3</b> cu pauză de cel puțin o bătaie între ele. Dacă umpli golurile, runda e ratată ca idee, chiar dacă notele sunt corecte.",
+      seq:[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3")], maxExtra:2 },
+    { title:"Anticipația peste schimbare", why:"<b>D4</b> cântat chiar înainte de schimbarea de acord, <b>E4</b> pe acordul nou. Anticipația e ce face fraza să „meargă” înainte în loc să stea pe loc.",
+      seq:[N(2,3,"♭7 — D4, anticipat"),N(1,0,"1 — E4")], maxExtra:2 }
+  ],
+  idea:"O frază funk din maxim 5 note pe măsură, cu pauze audibile. Înregistreaz-o: dacă poți bate din palme ritmul ei, e compusă, nu improvizată la întâmplare.",
+  src:["Mick Goodrick, The Advancing Guitarist + Guthrie Govan, Creative Guitar 1","exerciții deschise cu constrângeri + „General Stuff” (de ce cânți așa)","ritm, pauză și sincopă ca exercițiu original — cărțile nu acoperă sistematic subdiviziunea"] },
+
+{ id:"u4-motiv", unit:"U4", num:"U4 · Lecția 2", title:"Motivul — repetă, variază, dezvoltă",
+  short:"O idee de 3 note devine frază prin repetiție cu diferență.",
+  palette:"lofi", varPalette:"neosoul", bpm:84, style:"comp", minutes:15,
+  chords:[CH("Am7",45,[52,55,57,60],[64,60]),CH("Fmaj7",41,[53,57,60,64],[65,64]),
+          CH("Cmaj7",36,[48,52,55,59],[64,59]),CH("G",43,[55,59,62,67],[62,67])],
+  lede:"Compozitorii nu inventează note noi la fiecare măsură: iau un <b>motiv scurt</b> și îl repetă cu o diferență. Lo-fi peste Am7–Fmaj7–Cmaj7–G: motivul tău, dezvoltat.",
+  hear:"Exemplul cântă același motiv de 3 note de mai multe ori, dar <b>finalul se schimbă</b> peste fiecare acord. Urechea recunoaște motivul și urmărește diferența — asta e dezvoltare, nu repetiție mecanică.",
+  conceptTitle:"Motiv, secvență, variație de final",
+  concept:"<p><b>Motiv</b> = idee scurtă, recognoscibilă (3–5 note cu ritm propriu). Tehnici de dezvoltare: <b>repetă-l identic</b> (ancoră), <b>mută-l</b> pe alt acord păstrând forma (secvență), <b>schimbă-i finalul</b> (întrebare → răspuns), <b>schimbă-i octava sau ritmul</b> păstrând notele.</p><p>Regula anti-robot: niciodată trei repetări identice la rând. A treia trebuie să difere — alt final, altă octavă, pauză în alt loc. Așa fraza are <b>arhitectură</b>, nu doar conținut.</p>",
+  hl:[[3,2,"show-root","A3"],[2,1,"show-third","C4"],[1,0,"show-fifth","E4"],[2,3,"show-seventh","D4"],[3,0,"show-plain","G3"],[4,2,"show-plain","E3"]],
+  prompts:[
+    P("Motivul de bază","A3 – C4 – E4",[N(3,2,"1 — A3"),N(2,1,"♭3 — C4"),N(1,0,"5 — E4")]),
+    P("Motivul cu alt final","A3 – C4 – D4",[N(3,2,"1 — A3"),N(2,1,"♭3 — C4"),N(2,3,"4 — D4, final nou")]),
+    P("Motivul mutat","G3 – B3 – D4: aceeași formă, alt acord",[N(3,0,"1 — G3"),N(2,0,"3 — B3"),N(2,3,"5 — D4")]),
+    P("Motivul întors","E4 – C4 – A3",[N(1,0,"5 — E4"),N(2,1,"♭3 — C4"),N(3,2,"1 — A3")]),
+    P("Motivul scurtat","doar primele două note: A3 – C4",[N(3,2,"1 — A3"),N(2,1,"♭3 — C4")]),
+    P("Răspunsul motivului","E3 – G3 – A3: coboară acasă",[N(4,2,"5 — E3"),N(3,0,"♭7 — G3"),N(3,2,"1 — A3")])
+  ],
+  varRounds:[
+    { title:"Motivul, apoi finalul schimbat", why:"Cântă <b>A3 – C4 – E4</b>, pauză, apoi termină pe <b>D4</b> în răspunsul tău (notele în plus sunt motivul repetat). Diferența de final e dezvoltarea.",
+      seq:[N(3,2,"1 — A3"),N(2,1,"♭3 — C4"),N(2,3,"4 — D4, finalul nou")], maxExtra:3 },
+    { title:"Secvența pe alt acord", why:"<b>G3 – B3 – D4</b>: aceeași formă de motiv, mutată. Urechea aude rudenia; acordul nou îi dă alt sens.",
+      seq:[N(3,0,"1 — G3"),N(2,0,"3 — B3"),N(2,3,"5 — D4")], maxExtra:3 }
+  ],
+  idea:"Un motiv de 3 note dezvoltat peste cele 4 acorduri: identic, mutat, final schimbat. Salvează-l cu numele motivului — îl refolosim în U5.",
+  src:["Mick Goodrick, The Advancing Guitarist","studiu construit din constrângeri și variație","motiv și dezvoltare ca exercițiu original de compoziție în miniatură"] },
+
+{ id:"u4-dialog", unit:"U4", num:"U4 · Lecția 3", title:"Întrebare și răspuns — fraza ca propoziție",
+  short:"Call & response: întrebare deschisă, răspuns închis, spațiu între ele.",
+  palette:"jazztrio", varPalette:"cleanarp", bpm:86, style:"comp", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[62,59]),CH("Am7",45,[52,55,57,60],[60,64]),
+          CH("Em7",40,[52,55,59,62],[64,62]),CH("B7",47,[54,57,59,63],[63,59])],
+  lede:"Frazele memorabile funcționează ca <b>dialog</b>: o întrebare care rămâne deschisă, un răspuns care închide. Trio de jazz: înveți să lași spațiu între replici.",
+  hear:"Exemplul întreabă cu o frază care se termină pe <b>B</b> (cvinta — deschis), tace, apoi răspunde terminând pe <b>E</b> (acasă — închis). Pauza dintre ele e parte din dialog, nu timp mort.",
+  conceptTitle:"Final deschis vs final închis",
+  concept:"<p>Finalul frazei spune dacă povestea continuă: termină pe <b>5 sau ♭7</b> = întrebare (tensiune, așteptare); termină pe <b>1 sau ♭3</b> = răspuns (odihnă). Aceleași note, alt final, alt sens — ca intonația unei propoziții.</p><p>Structura clasică: <b>2 măsuri întrebare + 2 măsuri răspuns</b>, cu răspunsul începând ca întrebarea (rudenie) și terminând închis. În variație, jocul întreabă în prima măsură; tu răspunzi în fereastră — exact dialogul, cu detecție pe aterizare.</p>",
+  hl:[[2,0,"show-fifth","B3"],[2,3,"show-seventh","D4"],[4,2,"show-root","E3"],[3,0,"show-third","G3"],[1,0,"show-root","E4"]],
+  prompts:[
+    P("Întrebarea","E3 – G3 – B3: final deschis pe cvintă",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3, deschis")]),
+    P("Răspunsul","B3 – G3 – E3: final închis acasă",[N(2,0,"5 — B3"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3, închis")]),
+    P("Întrebarea pe septimă","G3 – D4: rămâne în aer",[N(3,0,"♭3 — G3"),N(2,3,"♭7 — D4, deschis")]),
+    P("Răspunsul sus","D4 – E4: închidere pe octavă",[N(2,3,"♭7 — D4"),N(1,0,"1 — E4, închis")]),
+    P("Dialogul complet","întrebare + răspuns, 4 note",[N(4,2,"1 — E3"),N(2,0,"5 — B3, întrebare"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3, răspuns")]),
+    P("Răspunsul scurt","o singură notă: E4, după pauză",[N(1,0,"1 — E4")])
+  ],
+  varRounds:[
+    { title:"Răspunde închis", why:"Jocul întreabă terminând deschis; tu răspunzi <b>G3 → E3</b> și închizi. Lasă o bătaie de tăcere înainte de răspuns — dialogul respiră.",
+      seq:[N(3,0,"♭3 — G3"),N(4,2,"1 — E3, închis")], maxExtra:3 },
+    { title:"Răspunde tot deschis", why:"<b>E3 → B3</b>: răspunsul rămâne întrebare — povestea continuă spre măsura următoare. Finalul deschis e o alegere, nu o greșeală.",
+      seq:[N(4,2,"1 — E3"),N(2,0,"5 — B3, deschis")], maxExtra:3 }
+  ],
+  idea:"Un dialog de 4 măsuri peste Em7–Am7–Em7–B7: întrebare deschisă, răspuns închis. Salvează-l — e scheletul unei secțiuni din U5.",
+  src:["Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist","„Emulating Other Instruments” (frazare ca voce) + constrângeri de dialog","call & response ca exercițiu original, cu finaluri deschise/închise numite"] },
+
+{ id:"u4-gresite", unit:"U4", num:"U4 · Lecția 4", title:"Notele „greșite” — rezolvate cu intenție",
+  short:"Approach cromatic: nota din afara scalei, aterizată convingător.",
+  palette:"fusion", varPalette:"jazztrio", bpm:92, style:"comp", minutes:15,
+  chords:[CH("Em9",40,[52,55,59,66],[66,64]),CH("Cmaj7",36,[48,52,55,59],[64,59]),
+          CH("G(add9)",43,[55,59,62,69],[69,67]),CH("D/F#",42,[54,57,62,66],[66,62])],
+  lede:"Nu există note greșite, există <b>rezolvări slabe</b>. O notă din afara colecției, rezolvată semiton pe o țintă, sună a jazz/fusion — aceeași progresie ca preview-ul avansat, acum cu metoda întreagă.",
+  hear:"Exemplul atinge <b>D♯</b> și <b>A♯</b> — note din afara colecției — dar le rezolvă imediat semiton pe <b>E</b> și <b>B</b>. Urechea aude intenția, nu greșeala: tensiune scurtă, aterizare clară.",
+  conceptTitle:"Approach cromatic și înconjurare",
+  concept:"<p><b>Approach cromatic</b>: vii la țintă de la un semiton sub sau peste (D♯→E, F→E). <b>Înconjurare (enclosure)</b>: atingi nota de deasupra și de dedesubt, apoi aterizezi (F → D♯ → E). Nota „greșită” trebuie să fie <b>scurtă și pe subdiviziune slabă</b>; ținta, pe timp tare.</p><p>Regula de aur: cu cât rezolvarea e mai clară ritmic, cu atât nota din afară poate fi mai îndrăzneață. Dacă ții nota greșită lung, devine greșeală adevărată. Azi țintele sunt E, B, G — notele acordului; apropierile sunt ale tale.</p>",
+  hl:[[2,4,"show-color","D#4"],[1,0,"show-root","E4"],[1,1,"show-color","F4"],[3,3,"show-color","A#3"],[2,0,"show-fifth","B3"],[3,1,"show-color","G#3"],[3,0,"show-third","G3"]],
+  prompts:[
+    P("Approach de jos","D♯4 → E4",[N(2,4,"approach — D♯4"),N(1,0,"1 — E4")]),
+    P("Approach de sus","F4 → E4",[N(1,1,"approach — F4"),N(1,0,"1 — E4")]),
+    P("Înconjurarea lui E","F4 – D♯4 – E4",[N(1,1,"de sus — F4"),N(2,4,"de jos — D♯4"),N(1,0,"1 — E4")]),
+    P("Approach spre cvintă","A♯3 → B3",[N(3,3,"approach — A♯3"),N(2,0,"5 — B3")]),
+    P("Approach spre terță","G♯3 → G3",[N(3,1,"approach — G♯3"),N(3,0,"♭3 — G3")]),
+    P("Două rezolvări","D♯4→E4, apoi A♯3→B3",[N(2,4,"approach — D♯4"),N(1,0,"1 — E4"),N(3,3,"approach — A♯3"),N(2,0,"5 — B3")])
+  ],
+  varRounds:[
+    { title:"Înconjurarea, ca frază", why:"<b>F4 → D♯4 → E4</b> cu E-ul ținut lung. Notele din afară scurte, ținta lungă — proporția face intenția.",
+      seq:[N(1,1,"de sus — F4"),N(2,4,"de jos — D♯4"),N(1,0,"1 — E4")], maxExtra:3 },
+    { title:"Greșeala care devine semnătură", why:"<b>A♯3 → B3 → E3</b>: approach spre cvintă, apoi acasă. Repetată la fiecare ciclu, „greșeala” devine motiv.",
+      seq:[N(3,3,"approach — A♯3"),N(2,0,"5 — B3"),N(4,2,"1 — E3")], maxExtra:3 }
+  ],
+  idea:"O frază cu o singură notă din afară, rezolvată semiton pe o țintă. Dacă o poți repeta identic, nu mai e greșeală — e vocabular.",
+  src:["Guthrie Govan, Creative Guitar II","„The 'Wrong' Notes”","nota din afara colecției rezolvată cromatic pe țintă, exercițiu original"] },
+
+{ id:"u4-articulare", unit:"U4", num:"U4 · Lecția 5", title:"Articularea — vocea, nu doar notele",
+  short:"Bend, vibrato, slide, dinamică: aceeași notă, alt caracter.",
+  palette:"cinematic", varPalette:"ambient", bpm:78, style:"ambient", minutes:15,
+  chords:[CH("Em(add9)",40,[52,55,59,66],[64,66]),CH("Cmaj7",36,[48,52,55,59],[64,59]),
+          CH("G(add9)",43,[55,59,62,69],[67,69]),CH("Dsus4",38,[50,55,57,62],[62,57])],
+  lede:"Aceeași notă poate plânge, cânta sau șopti. Cinematic, lent: <b>bend spre țintă, vibrato întârziat, slide, dinamică</b> — articularea e ce separă fraza de exercițiu.",
+  hear:"Exemplul ține note lungi și le dă viață: atac curat, <b>vibrato care apare târziu</b>, volum care crește. Chitara principală e clean și monofonică — tot caracterul vine din articulare, nu din efecte.",
+  conceptTitle:"Bend, vibrato, slide, dinamică",
+  concept:"<p><b>Bend</b>: împingi coarda până la înălțimea-țintă (D4 bendat spre E4 = un ton). Detecția aude înălțimea finală — aterizează exact, apoi adaugă vibrato. <b>Vibrato întârziat</b>: nota începe curat, vibrația apare după o bătaie și se lărgește — ca vocea umană. <b>Slide</b>: vii la țintă alunecând de la 2–3 freturi sub, fără atac nou. <b>Dinamică</b>: aceeași frază pianissimo, apoi forte — alt sens.</p><p>Țintele de azi se cântă <b>cu articularea cerută</b>: detecția verifică nota finală exactă; articularea o verifici tu, cu urechea. Lent e greu: la 78 BPM nu ai unde te ascunde.</p>",
+  hl:[[2,3,"show-plain","D4"],[1,0,"show-root","E4"],[2,0,"show-fifth","B3"],[3,0,"show-third","G3"],[3,2,"show-plain","A3"],[1,3,"show-plain","G4"]],
+  prompts:[
+    P("Bend de un ton","D4 bendat spre E4, ține-l",[N(2,3,"plecarea — D4"),N(1,0,"ținta bendului — E4")]),
+    P("Slide spre casă","G3 slide spre A3, fără atac nou",[N(3,0,"plecarea — G3"),N(3,2,"aterizarea — A3")]),
+    P("Vibrato întârziat","E4 curat, apoi vibrato larg",[N(1,0,"1 — E4, cu vibrato târziu")]),
+    P("Dinamică în frază","B3 încet, G3 tare, E3 încet",[N(2,0,"5 — B3, încet"),N(3,0,"♭3 — G3, tare"),N(4,2,"1 — E3, încet")]),
+    P("Bend mic, expresiv","G3 bendat spre A3 (un ton)",[N(3,0,"plecarea — G3"),N(3,2,"ținta — A3")]),
+    P("Nota lungă de final","G4 ținut peste schimbare",[N(1,3,"G4 — ținut, vibrato târziu")])
+  ],
+  varRounds:[
+    { title:"Fraza cântată, nu tastată", why:"<b>D4 (bend) → E4</b> ținut cu vibrato întârziat, peste schimbarea de acord. O singură aterizare, tot caracterul în cum ajungi și cum rămâi.",
+      seq:[N(2,3,"plecarea — D4"),N(1,0,"ținta — E4")], maxExtra:2 },
+    { title:"Șoaptă și răspuns", why:"<b>B3</b> foarte încet, pauză, <b>G3</b> plin. Dinamica e frazare: contrastul spune povestea.",
+      seq:[N(2,0,"5 — B3, încet"),N(3,0,"♭3 — G3, plin")], maxExtra:2 }
+  ],
+  idea:"O frază lentă de maxim 4 note, fiecare articulată altfel (bend, slide, vibrato, dinamică). Salveaz-o: e vocea ta, nu scala.",
+  src:["Guthrie Govan, Creative Guitar II + Creative Guitar 1","„Emulating Other Instruments” + tehnică aplicată frazei","articularea ca vocabular de frazare, exerciții originale lente peste backing"] }
+);
+GEN_LESSONS.push(checkpointLesson("u4-checkpoint","U4","U4 · Checkpoint","Checkpoint U4 — frazarea, verificată",
+  "funk","fusion",94,"funk",
+  [CH("Em7",40,[52,55,59,62],[64,62]),CH("Am7",45,[52,55,57,60],[60,64]),
+   CH("Cmaj7",36,[48,52,55,59],[64,59]),CH("B7",47,[54,57,59,63],[63,59])],
+  "Zece ținte amestecate din Unitatea 4: ritm și pauze, motiv, dialog, note rezolvate, articulare. Trecerea deblochează compoziția ghidată (U5).",
+  "Backing funk cu acordurile unității. Testul verifică aterizările și rezolvările; frazarea (pauze, dinamică) o duci tu în variație și idee.",
+  "<p>Recapitulare: <b>ritmul</b> face fraza vie (pauze, sincopă, anticipație); <b>motivul</b> se dezvoltă prin repetiție cu diferență; <b>dialogul</b> alternează final deschis (5/♭7) cu final închis (1/♭3); <b>nota „greșită”</b> se rezolvă semiton, scurtă, pe țintă lungă; <b>articularea</b> (bend, vibrato târziu, slide, dinamică) dă vocea. Notele sunt aceleași din U3 — acum contează cum le spui.</p>",
+  ["u4-ritm","u4-motiv","u4-dialog","u4-gresite","u4-articulare"],
+  [{ title:"Finalul unității 4", why:"<b>A♯3 → B3 → E3</b> cu pauză înainte de acasă: rezolvare, dialog și ritm într-o frază.",
+     seq:[N(3,3,"approach — A♯3"),N(2,0,"5 — B3"),N(4,2,"1 — E3")], maxExtra:3 },
+   { title:"Motivul care închide", why:"<b>G3 → B3 → E4</b>: motivul urcă și închide sus, cu vibrato târziu pe E4.",
+     seq:[N(3,0,"♭3 — G3"),N(2,0,"5 — B3"),N(1,0,"1 — E4")], maxExtra:3 }],
+  "Ideea de încheiere a Unității 4: o frază cu pauze, un motiv recognoscibil și un final ales (deschis sau închis).",
+  ["Unitatea 4 — recapitulare","ritm, motiv, dialog, note rezolvate, articulare","test amestecat regenerat; trecerea deblochează Unitatea 5"]));
+
+GEN_LESSONS.push(
+{ id:"u5-cadente", unit:"U5", num:"U5 · Lecția 1", title:"Cadențe — cum se încheie o idee",
+  short:"V–i, iv–i, VII–i: trei feluri de a ajunge acasă.",
+  palette:"prog", varPalette:"metalprog", bpm:96, style:"drive", minutes:15,
+  chords:[CH("Am",45,[57,60,64,69],[69,64]),CH("B7",47,[54,57,59,63],[63,59]),
+          CH("Em",40,[52,55,59,64],[64,59]),CH("D",38,[50,54,57,62],[62,66])],
+  lede:"Compoziția începe cu finalurile: <b>cadența</b> e felul în care o secțiune ajunge acasă. Prog peste Am–B7–Em–D: trei încheieri, trei grade de forță.",
+  hear:"Backing-ul trece prin <b>iv–V–i</b> (Am–B7–Em): B7 trage cel mai tare spre casă, prin D♯. Apoi D (VII) împinge mai blând. Exemplul aterizează pe E la fiecare sosire — simte diferența de gravitație.",
+  conceptTitle:"V–i tare, iv–i moale, VII–i deschis",
+  concept:"<p><b>V–i (B7→Em)</b>: cadența tare. Terța lui B7 e D♯, sensibila care cere E; septima A cade pe G. Două rezolvări semiton simultane = sosire inevitabilă. <b>iv–i (Am→Em)</b>: cadența moale, fără sensibilă — plagală, ca un „amin”. <b>VII–i (D→Em)</b>: cadența deschisă din rock/prog, urcare de ton întreg, fără tensiune de dominantă.</p><p>Compozitorul alege cadența după poveste: final de piesă = V–i; final de secțiune care continuă = VII–i sau iv–i. Azi cânți rezolvările notă cu notă, ca să le auzi mecanismul.</p>",
+  hl:[[2,4,"show-third","D#4"],[1,0,"show-root","E4"],[3,2,"show-seventh","A3"],[3,0,"show-third","G3"],[2,1,"show-third","C4"],[2,0,"show-fifth","B3"],[4,4,"show-third","F#3"],[4,2,"show-root","E3"]],
+  prompts:[
+    P("Rezolvarea tare","D♯4 → E4: sensibila acasă",[N(2,4,"3 peste B7 — D♯4"),N(1,0,"1 — E4")]),
+    P("A doua rezolvare","A3 → G3: septima cade pe terță",[N(3,2,"♭7 peste B7 — A3"),N(3,0,"♭3 — G3")]),
+    P("Cadența moale iv–i","C4 → B3: terța lui Am spre cvinta lui Em",[N(2,1,"♭3 peste Am — C4"),N(2,0,"5 — B3")]),
+    P("Cadența deschisă VII–i","F♯3 → E3: terța lui D acasă",[N(4,4,"3 peste D — F♯3"),N(4,2,"1 — E3")]),
+    P("Linia sosirilor","E4 – E4 – E3: aceeași casă, trei drumuri",[N(1,0,"1 — E4, după V"),N(1,0,"1 — E4, din nou"),N(4,2,"1 — E3, jos")]),
+    P("Pregătirea dominantei","A3 – D♯4: septima și terța lui B7",[N(3,2,"♭7 — A3"),N(2,4,"3 — D♯4")])
+  ],
+  varRounds:[
+    { title:"Finalul tare, compus", why:"<b>D♯4 → E4</b> cu pauză înainte de E4 și vibrato târziu: cadența V–i ca final de piesă. Tensiunea ținută o bătaie face sosirea mare.",
+      seq:[N(2,4,"3 — D♯4"),N(1,0,"1 — E4")], maxExtra:3 },
+    { title:"Finalul care continuă", why:"<b>F♯3 → E3</b> fără oprire lungă: VII–i împinge spre următoarea secțiune. Același acasă, altă poveste.",
+      seq:[N(4,4,"3 — F♯3"),N(4,2,"1 — E3")], maxExtra:3 }
+  ],
+  idea:"O secțiune scurtă cu final ales conștient: tare (V–i), moale (iv–i) sau deschis (VII–i). Numește ideea după cadență.",
+  src:["Ted Greene, Chord Chemistry + Frank Gambale, Improvisation Made Easier","dominantă și ciclu, mișcarea acordurilor + legătura scală ↔ acord","cadențele ca rezolvări cântate notă cu notă, progresie originală"] },
+
+{ id:"u5-riff", unit:"U5", num:"U5 · Lecția 2", title:"Riff-ul — ritm, rădăcini, octave",
+  short:"Construiești un riff din ancore, palm mute și pauze. Prog-metal.",
+  palette:"metalprog", varPalette:"funkrock", bpm:104, style:"drive", minutes:15,
+  chords:[CH("Em",40,[52,55,59,64],[64,59]),CH("Em",40,[52,55,59,64],[59,64]),
+          CH("C",36,[48,52,55,60],[60,64]),CH("D",38,[50,54,57,62],[62,66])],
+  lede:"Riff-ul e motivul corzilor groase: <b>rădăcini, octave, palm mute, pauze</b>. Distortion-ul din backing e intenționat și etichetat (paleta Metal prog); chitara principală rămâne curată, ca să auzi construcția.",
+  hear:"Exemplul sare între <b>E2 și E3</b> (octava din U1) peste Em ținut două măsuri — riff-ul stă pe un acord și își face treaba din ritm. Când acordul se mișcă (C, D), rădăcina riff-ului îl urmează.",
+  conceptTitle:"Anatomia unui riff",
+  concept:"<p>Ingrediente: <b>pedală</b> (rădăcina repetată, palm mute), <b>salt de octavă</b> (semnătura), <b>o notă de culoare</b> (♭3, ♭7 sau approach cromatic), <b>pauză</b> înainte de reluare. Riff-ul bun se poate cânta încet și tot sună a riff — ritmul e compoziția, viteza e decor.</p><p>Construcție azi: scheletul E2–E2–E3–(pauză)–G2–E2 peste Em, apoi rădăcinile C3 și D3 când progresia se mișcă. La 7 corzi, B1 devine pedala de sub casă — extinderea naturală a riff-ului modern.</p>",
+  hl:[[6,0,"show-root","E2"],[4,2,"show-root","E3"],[6,3,"show-third","G2"],[6,2,"show-plain","F#2"],[5,3,"show-root","C3"],[5,5,"show-root","D3"],[5,2,"show-fifth","B2"]],
+  prompts:[
+    P("Scheletul riff-ului","E2 – E2 – E3: pedală și salt",[N(6,0,"1 — E2, palm mute"),N(6,0,"1 — E2, palm mute"),N(4,2,"1 — E3, saltul")]),
+    P("Culoarea riff-ului","G2 – F♯2 – E2: ♭3, 2, acasă",[N(6,3,"♭3 — G2"),N(6,2,"2 — F♯2"),N(6,0,"1 — E2")]),
+    P("Rădăcinile progresiei","E2 – C3 – D3 – E2",[N(6,0,"1 — E2"),N(5,3,"1 — C3"),N(5,5,"1 — D3"),N(6,0,"1 — E2")]),
+    P("Octava ca semnătură","E2 → E3 → B2",[N(6,0,"1 — E2"),N(4,2,"1 — E3"),N(5,2,"5 — B2")]),
+    P("Approach în riff","D♯2 → E2: cromatic spre casă",[N(6,0,"1 — E2"),N(5,6,"approach — D♯3"),N(4,2,"1 — E3")]),
+    P("Finalul riff-ului","B2 – G2 – E2, cu pauză înainte",[N(5,2,"5 — B2"),N(6,3,"♭3 — G2"),N(6,0,"1 — E2")])
+  ],
+  varRounds:[
+    { title:"Riff-ul tău, o măsură", why:"<b>E2 → E3</b> ca semnătură, maxim 3 note în plus (pedale palm mute sau culoare), pauză înainte de reluare. Riff-ul e ritmul, nu numărul de note.",
+      seq:[N(6,0,"1 — E2"),N(4,2,"1 — E3")], maxExtra:3 },
+    { title:"Riff-ul urmează acordurile", why:"<b>C3 → D3 → E2</b>: rădăcinile mișcării, cu saltul de octavă unde vrei tu. Așa un riff devine secțiune.",
+      seq:[N(5,3,"1 — C3"),N(5,5,"1 — D3"),N(6,0,"1 — E2")], maxExtra:3 }
+  ],
+  idea:"Riff-ul tău peste Em–Em–C–D: pedală, salt de octavă, o culoare, o pauză. Salvează-l cu ritmul în nume (ex. „riff sincopat”).",
+  src:["Guthrie Govan, Creative Guitar 1","backing tracks ca practică de compoziție + „Scales and Chords”","riff original construit din ancore și octave, nu riff copiat"] },
+
+{ id:"u5-melodie", unit:"U5", num:"U5 · Lecția 3", title:"Melodia peste progresie — contur și ținte",
+  short:"O linie care se poate fredona: vârf, coborâre, aterizări pe terțe.",
+  palette:"cinematic", varPalette:"cleanarp", bpm:84, style:"ambient", minutes:15,
+  chords:[CH("Em(add9)",40,[52,55,59,66],[66,64]),CH("Cmaj7",36,[48,52,55,59],[64,59]),
+          CH("G(add9)",43,[55,59,62,69],[69,67]),CH("D",38,[50,54,57,62],[66,62])],
+  lede:"Melodia bună se poate <b>fredona după o ascultare</b>: contur clar, un singur vârf, aterizări pe terțe. Cinematic peste progresia cu culori din U2.",
+  hear:"Exemplul urcă spre un <b>vârf unic (A4, culoarea 9 peste G)</b>, apoi coboară treptat acasă. Notele lungi sunt terțe și culori — melodia e construită din funcții, nu din alergare pe scală.",
+  conceptTitle:"Contur, vârf, note lungi cu funcție",
+  concept:"<p>Reguli de melodie: <b>un vârf</b> per frază (cea mai înaltă notă, o singură dată), <b>mișcare treptată</b> în coborâre, <b>salturi</b> doar spre note-țintă (terță, culoare 9), <b>notele lungi</b> sunt funcții numite. Dacă fredonezi fraza fără chitară și rămâne în cap, e melodie.</p><p>Portativul, treptat: melodia de azi folosește E, G, A, B — notele citite din U1/U3. Cânți ținta, o numești pe portativ: aceeași hartă, acum cu contur.</p>",
+  staffDemo:[57,59,64],
+  hl:[[3,0,"show-third","G3"],[3,2,"show-plain","A3"],[2,0,"show-fifth","B3"],[1,0,"show-root","E4"],[1,2,"show-color","F#4"],[1,5,"show-color","A4"],[2,3,"show-plain","D4"]],
+  prompts:[
+    P("Urcarea spre vârf","G3 – A3 – B3 – E4",[N(3,0,"♭3 — G3"),N(3,2,"4 — A3"),N(2,0,"5 — B3"),N(1,0,"1 — E4")]),
+    P("Vârful și coborârea","A4 – G4 – F♯4 – E4",[N(1,5,"9 — A4, vârful"),N(1,3,"5 — G4"),N(1,2,"9 — F♯4"),N(1,0,"1 — E4")]),
+    P("Terțele melodiei","G3 – E4 – B3 – F♯3",[N(3,0,"♭3 peste Em"),N(1,0,"3 peste C"),N(2,0,"3 peste G"),N(4,4,"3 peste D")]),
+    P("Citește nota","pe coarda 3 — treapta 4",[N(3,2,"4 — spațiul 2")],{ staff:57 }),
+    P("Citește nota","pe coarda 2 — cvinta",[N(2,0,"5 — linia 3")],{ staff:59 }),
+    P("Citește nota","pe coarda 1 — casa",[N(1,0,"1 — spațiul 4")],{ staff:64 }),
+    P("Finalul melodiei","D4 – B3 – E3: coborâre acasă",[N(2,3,"♭7 — D4"),N(2,0,"5 — B3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Vârful unic", why:"<b>B3 → E4</b> ca urcare spre vârf, ținut lung, apoi cobori cum vrei (maxim 3 note). Un singur vârf — dacă urci din nou la fel de sus, fraza își pierde forma.",
+      seq:[N(2,0,"5 — B3"),N(1,0,"1 — E4, vârful")], maxExtra:3 },
+    { title:"Coborârea fredonabilă", why:"<b>F♯4 → E4 → D4</b> treptat, cu pauze. Coborârea treptată e ce rămâne în cap după ascultare.",
+      seq:[N(1,2,"9 — F♯4"),N(1,0,"1 — E4"),N(2,3,"♭7 — D4")], maxExtra:3 }
+  ],
+  idea:"O melodie peste Em(add9)–Cmaj7–G(add9)–D cu un vârf unic și aterizări pe terțe. Fredoneaz-o înainte s-o salvezi.",
+  src:["Ted Greene, Chord Chemistry + Guthrie Govan, Creative Guitar II","chord melodies (domeniu) + „New Chordal Ideas”","melodie originală din terțe și culori, contur și vârf unic"] },
+
+{ id:"u5-sectiuni", unit:"U5", num:"U5 · Lecția 4", title:"Secțiuni și formă — contrastul compune",
+  short:"Vers jos și rar, refren sus și dens: aceeași progresie, altă energie.",
+  palette:"synthwave", varPalette:"prog", bpm:100, style:"arp", minutes:15,
+  chords:[CH("Em",40,[52,55,59,64],[59,64]),CH("C",36,[48,52,55,60],[60,64]),
+          CH("G",43,[55,59,62,67],[67,62]),CH("D",38,[50,54,57,62],[62,66])],
+  lede:"O piesă e <b>contrast organizat</b>: secțiuni care diferă prin registru, densitate și ritm, peste aceeași progresie. Synthwave: versul jos, refrenul sus.",
+  hear:"Exemplul stă jos și rar în prima jumătate (note lungi, registru mijlociu), apoi urcă și se îndesește. Progresia nu s-a schimbat — <b>energia</b> s-a schimbat. Asta e forma.",
+  conceptTitle:"Registru, densitate, motiv dezvoltat",
+  concept:"<p>Levele de contrast: <b>registru</b> (jos = intim, sus = deschis), <b>densitate</b> (note rare vs dese), <b>ritm</b> (lung vs sincopat), <b>paletă</b> (backing-ul se schimbă între secțiuni — în joc, variația schimbă paleta automat). Forma minimă: <b>A (vers) – A' (vers dezvoltat) – B (refren) – A (revenire)</b>.</p><p>Motivul din U4 devine material de secțiune: în vers îl cânți jos și rar, în refren sus, cu final schimbat. Dezvoltarea motivului + contrastul de registru = piesă, nu loop.</p>",
+  hl:[[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"],[1,0,"show-root","E4"],[1,3,"show-plain","G4"],[2,3,"show-plain","D4"]],
+  prompts:[
+    P("Versul: jos și rar","E3 – G3, note lungi",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3")]),
+    P("Refrenul: sus și deschis","B3 – E4 – G4",[N(2,0,"5 — B3"),N(1,0,"1 — E4"),N(1,3,"♭3 — G4")]),
+    P("Motivul în vers","E3 – G3 – B3",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3")]),
+    P("Motivul în refren","aceeași formă, o octavă sus: E4 – G4",[N(1,0,"1 — E4"),N(1,3,"♭3 — G4")]),
+    P("Tranziția","D4 ținut, apoi E4: urcarea spre refren",[N(2,3,"♭7 — D4"),N(1,0,"1 — E4")]),
+    P("Revenirea","G3 – E3: înapoi jos, acasă",[N(3,0,"♭3 — G3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Versul, cu spațiu", why:"<b>E3 → G3</b> rar, maxim 2 note în plus. Versul respiră; dacă îl umpli, refrenul nu mai are unde urca.",
+      seq:[N(4,2,"1 — E3"),N(3,0,"♭3 — G3")], maxExtra:2 },
+    { title:"Refrenul, deschis", why:"<b>B3 → E4 → G4</b> sus, cu paleta schimbată de joc. Același motiv, altă energie — contrastul e compoziția.",
+      seq:[N(2,0,"5 — B3"),N(1,0,"1 — E4"),N(1,3,"♭3 — G4")], maxExtra:3 }
+  ],
+  idea:"Două secțiuni peste aceeași progresie: vers jos/rar și refren sus/dens, din același motiv. Salvează-le ca idei separate, cu numele secțiunii.",
+  src:["Mick Goodrick, The Advancing Guitarist + Guthrie Govan, Creative Guitar 1","studiu și compoziție construite de tine + backing tracks","formă și contrast ca exercițiu original — cărțile nu acoperă sistematic forma"] },
+
+{ id:"u5-piesa", unit:"U5", num:"U5 · Lecția 5", title:"Piesa ta — asamblarea",
+  short:"Intro, riff, melodie, final: ideile salvate devin o piesă scurtă.",
+  palette:"ambient", varPalette:"cinematic", bpm:88, style:"ambient", minutes:15,
+  chords:[CH("Em(add9)",40,[52,55,59,66],[64,66]),CH("Cadd9",36,[48,52,55,62],[62,64]),
+          CH("G(add9)",43,[55,59,62,69],[67,69]),CH("B7",47,[54,57,59,63],[63,59])],
+  lede:"Tot ce ai salvat până acum — motiv, riff, melodie, cadență — se asamblează într-o <b>piesă scurtă cu formă</b>. Ambient: intro rar, creștere, final tare pe V–i.",
+  hear:"Exemplul deschide rar (intro), aduce motivul, urcă spre vârf și închide cu <b>B7→Em</b>. Nu e o piesă lungă; e o formă completă în miniatură — exact ce îți trebuie ca să compui consistent.",
+  conceptTitle:"Forma în miniatură și sesiunea ta de compus",
+  concept:"<p>Rețeta de asamblare: <b>intro</b> (motiv rar, registru jos) → <b>riff/secțiune A</b> (pedală + semnătură) → <b>melodie/refren</b> (vârf unic, terțe) → <b>final</b> (cadență aleasă). Fiecare parte o ai deja ca idee salvată din lecțiile trecute; azi le cânți în ordine, peste o singură progresie.</p><p>Sesiunea ta de compus, de acum înainte: 30 de minute = o progresie, un motiv, o variație, o idee salvată cu nume. Jocul ți-a dat mecanismul; <b>consistența</b> vine din repetarea lui, nu din inspirație.</p>",
+  hl:[[6,0,"show-root","E2"],[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"],[1,0,"show-root","E4"],[2,4,"show-third","D#4"]],
+  prompts:[
+    P("Intro-ul","E2 – E3: ancora și etajul, rar",[N(6,0,"1 — E2"),N(4,2,"1 — E3")]),
+    P("Motivul piesei","E3 – G3 – B3",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3")]),
+    P("Vârful melodiei","B3 – E4, ținut",[N(2,0,"5 — B3"),N(1,0,"1 — E4, vârful")]),
+    P("Finalul tare","D♯4 → E4: V–i",[N(2,4,"3 peste B7 — D♯4"),N(1,0,"1 — E4")]),
+    P("Forma întreagă, schelet","E2 – B3 – E4 – E3",[N(6,0,"intro — E2"),N(2,0,"motiv — B3"),N(1,0,"vârf — E4"),N(4,2,"final — E3")]),
+    P("Revenirea acasă","G3 – E3, încet",[N(3,0,"♭3 — G3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Deschiderea piesei", why:"<b>E2 → E3</b> rar, cu pauză mare: intro-ul promite, nu dezvăluie. Maxim 2 note în plus.",
+      seq:[N(6,0,"1 — E2"),N(4,2,"1 — E3")], maxExtra:2 },
+    { title:"Finalul piesei", why:"<b>D♯4 → E4</b> cu vibrato târziu și oprire: cadența tare închide forma. După E4, tăcere — piesa s-a terminat.",
+      seq:[N(2,4,"3 — D♯4"),N(1,0,"1 — E4, final")], maxExtra:2 }
+  ],
+  idea:"Piesa ta în miniatură peste Em(add9)–Cadd9–G(add9)–B7: intro, motiv, vârf, final V–i. Salveaz-o cu titlu de piesă, nu de exercițiu.",
+  src:["Mick Goodrick, The Advancing Guitarist + Guthrie Govan, Creative Guitar 1","autonomie în studiu/compus + backing tracks ca practică","asamblare originală din ideile tale salvate, formă în miniatură"] }
+);
+GEN_LESSONS.push(checkpointLesson("u5-checkpoint","U5","U5 · Checkpoint","Checkpoint U5 — compoziția, verificată",
+  "cinematic","prog",92,"arp",
+  [CH("Em(add9)",40,[52,55,59,66],[64,66]),CH("Cadd9",36,[48,52,55,62],[62,64]),
+   CH("G(add9)",43,[55,59,62,69],[69,67]),CH("B7",47,[54,57,59,63],[63,59])],
+  "Zece ținte amestecate din Unitatea 5: cadențe, riff, melodie, secțiuni, asamblare. Trecerea deblochează tehnicile în context (U6).",
+  "Backing cinematic cu progresia de asamblare. Testul verifică scheletul piesei: rădăcini, terțe, vârf, cadență.",
+  "<p>Recapitulare: <b>cadența</b> alege finalul (V–i tare, iv–i moale, VII–i deschis); <b>riff-ul</b> e pedală + octavă + culoare + pauză; <b>melodia</b> are vârf unic și aterizări pe terțe; <b>secțiunile</b> contrastează prin registru și densitate; <b>piesa</b> asamblează intro–motiv–vârf–final. De aici, U6 pune tehnica în slujba acestor idei.</p>",
+  ["u5-cadente","u5-riff","u5-melodie","u5-sectiuni","u5-piesa"],
+  [{ title:"Finalul unității 5", why:"<b>B3 → D♯4 → E4</b>: urcarea spre cadența tare, închisă sus. Forma, în trei note.",
+     seq:[N(2,0,"5 — B3"),N(2,4,"3 — D♯4"),N(1,0,"1 — E4")], maxExtra:3 },
+   { title:"Deschiderea spre tehnică", why:"<b>E2 → E3 → G3</b>: riff-ul care devine melodie. U6 îți dă uneltele să-l cânți cum îl auzi.",
+     seq:[N(6,0,"1 — E2"),N(4,2,"1 — E3"),N(3,0,"♭3 — G3")], maxExtra:3 }],
+  "Ideea de încheiere a Unității 5: o piesă în miniatură cu titlu, salvată complet.",
+  ["Unitatea 5 — recapitulare","cadențe, riff, melodie, secțiuni, asamblare","test amestecat regenerat; trecerea deblochează Unitatea 6"]));
+
+GEN_LESSONS.push(
+{ id:"u6-legato", unit:"U6", num:"U6 · Lecția 1", title:"Legato în frază — curgerea, nu viteza",
+  short:"Hammer-on și pull-off ca articulare melodică, peste backing.",
+  palette:"cleanarp", varPalette:"neosoul", bpm:90, style:"arp", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[64,62]),CH("Cmaj7",36,[48,52,55,59],[64,59]),
+          CH("G(add9)",43,[55,59,62,69],[69,67]),CH("D",38,[50,54,57,62],[66,62])],
+  lede:"Tehnica intră <b>în context</b>: legato-ul nu e exercițiu de viteză, e felul în care fraza curge fără atacuri. Arpegii clean, note legate ca o voce.",
+  hear:"Exemplul leagă notele între ele — puține atacuri de pană, restul hammer-on/pull-off. Sună a voce pentru că <b>atacul dispare</b> unde melodia vrea continuitate.",
+  conceptTitle:"Hammer-on, pull-off, economie de atac",
+  concept:"<p><b>Hammer-on</b>: ataci prima notă, următoarele sună din degetul care cade pe fret (E3→F♯3→G3 pe coarda 4). <b>Pull-off</b>: degetul trage ușor coarda la plecare (G3→F♯3→E3). Regula de frazare: <b>atacă notele-țintă</b> (aterizările), leagă notele de trecere.</p><p>Detecția verifică înălțimile în ordine; legato-ul îl verifici tu: dacă fiecare notă are atac de pană, nu e legato, chiar dacă notele sunt corecte. Lent și curat bate rapid și murdar — mai ales prin Scarlett clean, unde fiecare zgomot se aude.</p>",
+  hl:[[4,2,"show-root","E3"],[4,4,"show-plain","F#3"],[3,0,"show-third","G3"],[3,2,"show-plain","A3"],[2,0,"show-fifth","B3"],[2,3,"show-seventh","D4"],[1,0,"show-root","E4"]],
+  prompts:[
+    P("Hammer-on urcat","E3 – F♯3 – G3, un singur atac",[N(4,2,"1 — E3, atac"),N(4,4,"2 — F♯3, hammer"),N(3,0,"♭3 — G3, hammer")]),
+    P("Pull-off coborât","G3 – F♯3 – E3, un singur atac",[N(3,0,"♭3 — G3, atac"),N(4,4,"2 — F♯3, pull-off"),N(4,2,"1 — E3, pull-off")]),
+    P("Legato pe o coardă","A3 – B3 – D4 pe corzile 3-2",[N(3,2,"4 — A3, atac"),N(2,0,"5 — B3, hammer"),N(2,3,"♭7 — D4, hammer")]),
+    P("Ținta atacată, trecerea legată","E4 atacat, D4 – B3 legate",[N(1,0,"1 — E4, atac"),N(2,3,"♭7 — D4, pull-off"),N(2,0,"5 — B3, pull-off")]),
+    P("Fraza legată completă","E3 F♯3 G3 A3 B3, un atac",[N(4,2,"1 — E3, atac"),N(4,4,"2 — F♯3"),N(3,0,"♭3 — G3"),N(3,2,"4 — A3"),N(2,0,"5 — B3")]),
+    P("Coborârea legată acasă","B3 – A3 – G3 – E3",[N(2,0,"5 — B3, atac"),N(3,2,"4 — A3"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Curgerea spre țintă", why:"<b>E3 → F♯3 → G3</b> legat, cu G3 ținut. Un atac, trei note: fraza curge spre terță.",
+      seq:[N(4,2,"1 — E3, atac"),N(4,4,"2 — F♯3, hammer"),N(3,0,"♭3 — G3")], maxExtra:3 },
+    { title:"Coborârea ca voce", why:"<b>D4 → B3 → E3</b> cu pull-off-uri și pauză înainte de casă. Legato-ul coborât e semnătura frazei vocale.",
+      seq:[N(2,3,"♭7 — D4, atac"),N(2,0,"5 — B3, pull-off"),N(4,2,"1 — E3")], maxExtra:3 }
+  ],
+  idea:"O frază legato peste progresie: atacuri doar pe aterizări. Salveaz-o și compar-o cu aceeași frază cântată toată cu pană.",
+  src:["Guthrie Govan, Creative Guitar II","„Legato”","legato ca articulare de frază peste backing, exerciții originale lente"] },
+
+{ id:"u6-picking", unit:"U6", num:"U6 · Lecția 2", title:"Alternate și economy picking — linii curate",
+  short:"Schimbări de coardă eficiente, accente pe ținte, nu pe fiecare notă.",
+  palette:"funkrock", varPalette:"funk", bpm:100, style:"funk", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[64,62]),CH("A7",45,[52,55,57,61],[61,64]),
+          CH("Em7",40,[52,55,59,62],[62,59]),CH("B7",47,[54,57,59,63],[63,59])],
+  lede:"Alternate picking știi deja; azi îl pui în <b>linii muzicale</b>: accente pe ținte, economy unde coarda se schimbă în direcția penei. Funk-rock — overdrive-ul e în backing, etichetat; linia ta e curată.",
+  hear:"Exemplul cântă linii doriene cu <b>accent pe aterizări</b>, nu metronom de note egale. Viteza e moderată intenționat: curățenia prin Scarlett clean e testul adevărat.",
+  conceptTitle:"Accentul decide, pana urmează",
+  concept:"<p><b>Alternate</b>: jos-sus strict, eficient la schimbări de coardă în ambele direcții. <b>Economy</b>: când treci pe coarda următoare în direcția mișcării, pana continuă (sweep mic) în loc să sară înapoi. Regula practică: alege mișcarea după <b>accentul frazei</b>, nu după dogmă.</p><p>Liniile de azi sunt doriene (C♯ peste A7) și se termină pe ținte. Cântă-le la tempo-ul backing-ului, cu accent pe ultima notă a fiecărui grup. Dacă linia sună a exercițiu, accentul e greșit, nu viteza.</p>",
+  hl:[[4,2,"show-root","E3"],[4,4,"show-plain","F#3"],[3,0,"show-third","G3"],[3,2,"show-plain","A3"],[2,0,"show-fifth","B3"],[2,2,"show-color","C#4"],[2,3,"show-seventh","D4"],[1,0,"show-root","E4"]],
+  prompts:[
+    P("Linia doriană urcată","E3 F♯3 G3 A3 B3 C♯4, accent pe C♯",[N(4,2,"1 — E3"),N(4,4,"2 — F♯3"),N(3,0,"♭3 — G3"),N(3,2,"4 — A3"),N(2,0,"5 — B3"),N(2,2,"6 — C♯4, accent")]),
+    P("Linia coborâtă","D4 C♯4 B3 A3 G3 E3",[N(2,3,"♭7 — D4"),N(2,2,"6 — C♯4"),N(2,0,"5 — B3"),N(3,2,"4 — A3"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3, accent")]),
+    P("Grupuri de trei","E3 F♯3 G3 | A3 B3 C♯4",[N(4,2,"1 — E3"),N(4,4,"2 — F♯3"),N(3,0,"♭3 — G3"),N(3,2,"4 — A3"),N(2,0,"5 — B3"),N(2,2,"6 — C♯4")]),
+    P("Saltul de coardă curat","E3 – B3 – E4: economy spre corzile subțiri",[N(4,2,"1 — E3"),N(2,0,"5 — B3"),N(1,0,"1 — E4")]),
+    P("Aterizarea pe terță","A3 – B3 – C♯4 peste A7",[N(3,2,"1 — A3"),N(2,0,"2 — B3"),N(2,2,"3 — C♯4, accent")]),
+    P("Finalul liniei","D4 – B3 – G3 – E3, decrescendo",[N(2,3,"♭7 — D4"),N(2,0,"5 — B3"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Linia cu accent pe semnătură", why:"<b>B3 → C♯4 → E4</b>: urcarea doriană cu accent pe C♯ și E4. Notele în plus, dacă le folosești, rămân neaccentuate — ierarhia face fraza.",
+      seq:[N(2,0,"5 — B3"),N(2,2,"6 — C♯4, accent"),N(1,0,"1 — E4")], maxExtra:3 },
+    { title:"Coborârea controlată", why:"<b>D4 → C♯4 → B3</b> egal și curat, apoi pauză. Controlul la coborâre e unde se aude tehnica adevărată.",
+      seq:[N(2,3,"♭7 — D4"),N(2,2,"6 — C♯4"),N(2,0,"5 — B3")], maxExtra:3 }
+  ],
+  idea:"O linie doriană peste Em7–A7 cu accente pe ținte, la tempo-ul backing-ului. Salveaz-o; viteza vine după curățenie.",
+  src:["Guthrie Govan, Creative Guitar II + Frank Gambale, Technique Book","„Alternate Picking” / „Sweep-Economy” + tehnică aplicată","picking în linii muzicale cu accente pe ținte, exerciții originale"] },
+
+{ id:"u6-sweep", unit:"U6", num:"U6 · Lecția 3", title:"Sweep picking — arpegii care curg",
+  short:"Arpegii pe 3 corzi, lent și curat, ca fraze — nu ca demonstrație.",
+  palette:"prog", varPalette:"fusion", bpm:88, style:"arp", minutes:15,
+  chords:[CH("Em",40,[52,55,59,64],[64,59]),CH("C",36,[48,52,55,60],[64,60]),
+          CH("G",43,[55,59,62,67],[67,62]),CH("D",38,[50,54,57,62],[66,62])],
+  lede:"Sweep-ul, cum ai cerut: <b>arpegii pe 3 corzi, lent</b>, ca fraze peste progresie. Prog cu arpegii — pana alunecă într-o direcție, degetele sting nota anterioară.",
+  hear:"Exemplul desface acordurile în arpegii curgătoare, dar <b>aterizează și se oprește</b> — sweep-ul e frazare, nu perete de note. Tempo-ul e de învățare; curățenia e tot testul.",
+  conceptTitle:"O mișcare, note separate",
+  concept:"<p><b>Sweep</b>: pana traversează corzile într-o singură mișcare continuă (jos la urcare, sus la coborâre), iar mâna stângă <b>stinge fiecare notă</b> după ce sună — altfel arpegiul devine acord murdar. Începe pe 3 corzi (4-3-2), arpegii din U2: Em, G, Am, C.</p><p>Prin Scarlett clean se aude tot: note suprapuse, zgomot de coardă, ritm inegal. De asta tempo-ul e 88 și grupurile sunt scurte. Regula: <b>o notă o dată, egală ca durată</b>, aterizare ținută. Viteza e consecință, nu scop.</p>",
+  hl:[[4,2,"show-root","E3"],[3,0,"show-third","G3"],[2,0,"show-fifth","B3"],[1,0,"show-root","E4"],[4,5,"show-root","G3"],[3,4,"show-third","B3"],[2,3,"show-fifth","D4"],[3,2,"show-root","A3"],[2,1,"show-third","C4"]],
+  prompts:[
+    P("Sweep Em urcat","E3 – G3 – B3 – E4, o mișcare în jos",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3"),N(1,0,"1 — E4, aterizare")]),
+    P("Sweep Em coborât","E4 – B3 – G3 – E3, o mișcare în sus",[N(1,0,"1 — E4"),N(2,0,"5 — B3"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3, aterizare")]),
+    P("Sweep G urcat","G3 – B3 – D4",[N(4,5,"1 — G3"),N(3,4,"3 — B3"),N(2,3,"5 — D4, aterizare")]),
+    P("Sweep Am urcat","A3 – C4 – E4",[N(3,2,"1 — A3"),N(2,1,"♭3 — C4"),N(1,0,"5 — E4, aterizare")]),
+    P("Sweep C coborât","G4 – E4 – C4",[N(1,3,"5 — G4"),N(1,0,"3 — E4"),N(2,1,"1 — C4, aterizare")]),
+    P("Dus-întors","Em urcat și coborât, fără pauză între",[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3"),N(2,0,"5 — B3, întoarcerea"),N(3,0,"♭3 — G3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Arpegiul ca frază", why:"<b>E3 → G3 → B3</b> sweep lent, B3 ținut cu vibrato târziu. Dacă aterizarea cântă, sweep-ul e muzică.",
+      seq:[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3, aterizare")], maxExtra:2 },
+    { title:"Coborârea curată", why:"<b>E4 → B3 → G3</b> cu fiecare notă stinsă după ce sună. Curățenia la coborâre e tot sweep-ul.",
+      seq:[N(1,0,"1 — E4"),N(2,0,"5 — B3"),N(3,0,"♭3 — G3")], maxExtra:2 }
+  ],
+  idea:"Un arpegiu sweep peste fiecare acord al progresiei, lent și curat, cu aterizare ținută. Salvează-l; tempo-ul crește doar când curățenia rămâne.",
+  src:["Guthrie Govan, Creative Guitar II + Frank Gambale, Technique Book","„Sweep Picking / Economy” + tehnică de arpegiu","sweep pe arpegii cunoscute din U2, ca fraze lente peste backing"] },
+
+{ id:"u6-tapping", unit:"U6", num:"U6 · Lecția 4", title:"Tapping melodic — extensia frazei",
+  short:"Nota tap-ată ca vârf melodic și culoare, în stil modern original.",
+  palette:"synthwave", varPalette:"prog", bpm:96, style:"arp", minutes:15,
+  chords:[CH("Em(add9)",40,[52,55,59,66],[66,64]),CH("Cadd9",36,[48,52,55,62],[62,64]),
+          CH("G(add9)",43,[55,59,62,69],[69,67]),CH("Dsus4",38,[50,55,57,62],[62,57])],
+  lede:"Tapping-ul modern nu e viteză, e <b>extensie melodică</b>: nota tap-ată e vârful sau culoarea frazei, peste voicing-uri deschise. Synthwave, exemple originale în stilul prog/fusion actual.",
+  hear:"Exemplul atinge note înalte prin tap (<b>F♯, A</b> — culorile 9) peste arpegii deschise, apoi revine pe gât. Tap-ul e o notă din melodie, nu un efect separat.",
+  conceptTitle:"Tap pe țintă, pull-off spre frază",
+  concept:"<p>Mecanica: mâna dreaptă lovește fretul-țintă (tap), apoi trage ușor coarda la plecare (pull-off) spre nota ținută de mâna stângă. Fraza tipică: <b>notă pe gât → tap pe culoare → pull-off → rezolvare</b>. Țintele de azi: F♯4 (9 peste Em) și A4 (9 peste G) — culorile din U2, acum atinse prin tap.</p><p>Detecția verifică înălțimile; curățenia (stingerea corzilor vecine, volum egal între tap și notele normale) o verifici tu. Prin clean, tap-ul murdar se aude imediat — lent și egal.</p>",
+  hl:[[1,0,"show-root","E4"],[1,2,"show-color","F#4"],[2,0,"show-fifth","B3"],[1,5,"show-color","A4"],[1,3,"show-plain","G4"],[2,3,"show-plain","D4"],[3,0,"show-third","G3"]],
+  prompts:[
+    P("Tap pe culoare","E4 – tap F♯4 – E4",[N(1,0,"1 — E4"),N(1,2,"9 — F♯4, tap"),N(1,0,"1 — E4, pull-off")]),
+    P("Tap și coborâre","tap A4 – G4 – E4",[N(1,5,"9 — A4, tap"),N(1,3,"5 — G4, pull-off"),N(1,0,"1 — E4")]),
+    P("Fraza cu tap în vârf","B3 – E4 – tap F♯4 – E4",[N(2,0,"5 — B3"),N(1,0,"1 — E4"),N(1,2,"9 — F♯4, tap"),N(1,0,"1 — E4")]),
+    P("Tap pe coarda 2","B3 – tap D4 – B3",[N(2,0,"5 — B3"),N(2,3,"♭7 — D4, tap"),N(2,0,"5 — B3, pull-off")]),
+    P("Două culori tap-ate","tap F♯4, apoi tap A4",[N(1,2,"9 — F♯4, tap"),N(1,0,"1 — E4"),N(1,5,"9 — A4, tap"),N(1,3,"5 — G4")]),
+    P("Finalul fără tap","G3 – E3: fraza revine pe gât",[N(3,0,"♭3 — G3"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Vârful tap-at", why:"<b>E4 → tap F♯4 → E4</b> cu F♯-ul ca vârf ținut o clipă. Tap-ul e melodie, nu demonstrație.",
+      seq:[N(1,0,"1 — E4"),N(1,2,"9 — F♯4, tap"),N(1,0,"1 — E4")], maxExtra:3 },
+    { title:"Culoarea peste G", why:"<b>G4 → tap A4 → G4</b>: culoarea 9 atinsă și rezolvată. Volum egal între tap și notele normale.",
+      seq:[N(1,3,"5 — G4"),N(1,5,"9 — A4, tap"),N(1,3,"5 — G4")], maxExtra:3 }
+  ],
+  idea:"O frază cu un singur tap pe culoare, peste voicing-uri deschise. Salveaz-o: un tap bine plasat bate zece de umplutură.",
+  src:["Guthrie Govan, Creative Guitar II","„Tapping” / „Eight-Finger Tapping” (domeniu)","tapping melodic original pe culorile 9, în context de voicing deschis"] },
+
+{ id:"u6-hybrid", unit:"U6", num:"U6 · Lecția 5", title:"Hybrid și selective picking — bas și melodie",
+  short:"Pană pe bas, degete pe melodie: două voci, o chitară.",
+  palette:"neosoul", varPalette:"jazztrio", bpm:88, style:"comp", minutes:15,
+  chords:[CH("Em7",40,[52,55,59,62],[64,62]),CH("Cmaj7",36,[48,52,55,59],[64,59]),
+          CH("G(add9)",43,[55,59,62,69],[69,67]),CH("Am7",45,[52,55,57,60],[60,64])],
+  lede:"Ultima unealtă: <b>pană pe corzile groase, degete pe cele subțiri</b> — bas și melodie simultan, selective picking în frază. Neo-soul: două voci, o singură chitară.",
+  hear:"Exemplul ține basul cu pana și răspunde cu degetele sus — sună a doi muzicieni. Selective picking-ul alege nota următoare după <b>voce</b>, nu după poziție.",
+  conceptTitle:"Două voci, alegere selectivă",
+  concept:"<p><b>Hybrid picking</b>: pana atacă basul (corzile 6–4), degetele mijlociu/inelar atacă melodia (corzile 2–1). <b>Selective picking</b>: în linie, alegi pană sau deget după ce voce continuă — salturile mari de coardă devin ușoare și sună a dialog intern.</p><p>Țintele alternează bas–melodie: detecția le aude în ordine, tu le cânți ca două voci (basul pe timp, melodia răspunde). Asta e tehnica din spatele frazării moderne tip Ichika/Polyphia, redusă la esență: <b>vocea decide degetul</b>.</p>",
+  hl:[[6,0,"show-root","E2"],[1,0,"show-root","E4"],[5,3,"show-root","C3"],[2,0,"show-fifth","B3"],[6,3,"show-root","G2"],[1,3,"show-plain","G4"],[5,0,"show-root","A2"],[2,1,"show-third","C4"]],
+  prompts:[
+    P("Bas și răspuns","E2 cu pană, E4 cu degetul",[N(6,0,"bas — E2, pană"),N(1,0,"melodie — E4, deget")]),
+    P("Dialogul vocilor","E2 – B3 – E2 – G3",[N(6,0,"bas — E2"),N(2,0,"melodie — B3"),N(6,0,"bas — E2"),N(3,0,"melodie — G3")]),
+    P("Basul urmează acordurile","E2 – C3 – G2 – A2 cu pană",[N(6,0,"1 — E2"),N(5,3,"1 — C3"),N(6,3,"1 — G2"),N(5,0,"1 — A2")]),
+    P("Melodia cu degete","E4 – B3 – G4 – C4",[N(1,0,"melodie — E4"),N(2,0,"melodie — B3"),N(1,3,"melodie — G4"),N(2,1,"melodie — C4")]),
+    P("Selective în linie","E3 pană, B3 deget, E4 deget",[N(4,2,"1 — E3, pană"),N(2,0,"5 — B3, deget"),N(1,0,"1 — E4, deget")]),
+    P("Finalul cu două voci","A2 bas, C4 melodie, E3 acasă",[N(5,0,"bas — A2"),N(2,1,"melodie — C4"),N(4,2,"1 — E3")])
+  ],
+  varRounds:[
+    { title:"Dialogul intern", why:"<b>E2 → E4</b> bas și răspuns, cu pauză între voci. Două personaje, o chitară — spațiul le separă.",
+      seq:[N(6,0,"bas — E2, pană"),N(1,0,"melodie — E4, deget")], maxExtra:3 },
+    { title:"Bas care merge, melodie care răspunde", why:"<b>C3 → B3 → E3</b>: basul se mișcă, melodia răspunde, acasă. Selective picking în slujba vocilor.",
+      seq:[N(5,3,"bas — C3"),N(2,0,"melodie — B3"),N(4,2,"1 — E3")], maxExtra:3 }
+  ],
+  idea:"O frază cu două voci peste progresie: bas cu pană, melodie cu degete. Salveaz-o — e semnătura stilului modern pe care îl urmărești.",
+  src:["Guthrie Govan, Creative Guitar II + Ted Greene, Chord Chemistry","„Pick and Fingers” + chord melodies (domeniu)","hybrid/selective picking original ca dialog bas–melodie peste backing"] }
+);
+GEN_LESSONS.push(checkpointLesson("u6-checkpoint","U6","U6 · Checkpoint","Checkpoint U6 — tehnica în context, verificată",
+  "fusion","prog",96,"comp",
+  [CH("Em7",40,[52,55,59,62],[64,62]),CH("Cmaj7",36,[48,52,55,59],[64,59]),
+   CH("G(add9)",43,[55,59,62,69],[69,67]),CH("B7",47,[54,57,59,63],[63,59])],
+  "Zece ținte amestecate din Unitatea 6: legato, picking, sweep, tapping, hybrid. Checkpoint final — după el, jocul întreg e parcurs; rămâne practica ta de compus.",
+  "Backing fusion cu acordurile finale. Testul verifică notele în ordine; tehnica (curățenie, articulare, stingere) o verifici tu, cu urechea, prin clean.",
+  "<p>Recapitulare: <b>legato</b> leagă trecerile și atacă țintile; <b>alternate/economy</b> urmează accentul frazei; <b>sweep</b> e o mișcare cu note stinse, lent și curat; <b>tapping</b> atinge culoarea ca vârf melodic; <b>hybrid/selective</b> lasă vocea să aleagă degetul. Tehnica e în slujba ideilor din U5 — nu invers.</p>",
+  ["u6-legato","u6-picking","u6-sweep","u6-tapping","u6-hybrid"],
+  [{ title:"Fraza finală a jocului", why:"<b>E3 → G3 → B3</b>: arpegiul, legato sau sweep, aterizat sus cu vibrato târziu. Toate uneltele, o frază.",
+     seq:[N(4,2,"1 — E3"),N(3,0,"♭3 — G3"),N(2,0,"5 — B3")], maxExtra:3 },
+   { title:"Acasă, cu două voci", why:"<b>E2 → E4</b> bas și melodie: dialogul intern care închide jocul. De aici, compui tu.",
+     seq:[N(6,0,"bas — E2"),N(1,0,"melodie — E4")], maxExtra:3 }],
+  "Ideea finală: o frază care folosește o tehnică din U6 în slujba unei idei din U5. Salveaz-o cu titlu de piesă.",
+  ["Unitatea 6 — recapitulare","legato, alternate/economy, sweep, tapping, hybrid/selective","test amestecat regenerat; checkpoint final al jocului"]));
 
 /* 7 corzi: ținte reale pe coarda 7 (B jos, B1 liberă), adăugate lecțiilor
    unde au sens muzical; la 6 corzi nu apar niciodată. Checkpoint-urile le
@@ -4335,6 +4953,92 @@ var SEVEN_PROMPTS = {
     P("Rădăcina lui Em","de pe coarda 7",[N(7,5,"1 — E2"),N(7,10,"A2 — spre VI")])
   ]
 };
+
+/* 7 corzi pentru U3–U6: ținte reale pe coarda 7 (B1 jos), în sensul fiecărei
+   lecții; la 6 corzi nu apar niciodată, checkpoint-urile le moștenesc. */
+Object.assign(SEVEN_PROMPTS, {
+  "u3-eolian": [
+    P("B1 → E2","cvinta de jos spre casă, pe coarda 7",[N(7,0,"5 — B1"),N(7,5,"1 — E2")]),
+    P("C2 → D2 → E2","♭6 – ♭7 – 1 pe coarda 7",[N(7,1,"♭6 — C2"),N(7,3,"♭7 — D2"),N(7,5,"1 — E2")])
+  ],
+  "u3-dorian": [
+    P("C♯2 pe coarda 7","semnătura doriană, jos",[N(7,2,"6 — C♯2"),N(7,5,"1 — E2")]),
+    P("B1 → C♯2","5 – 6 pe coarda 7",[N(7,0,"5 — B1"),N(7,2,"6 — C♯2")])
+  ],
+  "u3-ionian": [
+    P("B1 → C2","3 – 4 în G major, pe coarda 7",[N(7,0,"3 — B1"),N(7,1,"4 — C2")]),
+    P("D2 → E2","5 – 6 pentatonic, jos",[N(7,3,"5 — D2"),N(7,5,"6 — E2")])
+  ],
+  "u3-culori": [
+    P("C2 peste D7","♭7-ul mixolidian, pe coarda 7",[N(7,1,"♭7 — C2"),N(7,3,"1 — D2")]),
+    P("F♯2 peste Cmaj7","♯4-ul lidian, jos",[N(7,7,"♯4 — F♯2"),N(7,5,"3 — E2")])
+  ],
+  "u3-arpegii": [
+    P("B1 → D♯2","rădăcina și terța lui B7, jos",[N(7,0,"1 — B1"),N(7,4,"3 — D♯2")]),
+    P("E2 → B1","casa și dominanta, pe coarda 7",[N(7,5,"1 — E2"),N(7,0,"5 — B1")])
+  ],
+  "u4-ritm": [
+    P("Pedala de jos","B1 – B1 – E2, cu pauze",[N(7,0,"5 — B1"),N(7,0,"5 — B1, după pauză"),N(7,5,"1 — E2")]),
+    P("Anticipația de jos","D2 anticipat, E2 pe acord",[N(7,3,"♭7 — D2, anticipat"),N(7,5,"1 — E2")])
+  ],
+  "u4-motiv": [
+    P("Motivul jos","B1 – D2 – E2",[N(7,0,"5 — B1"),N(7,3,"♭7 — D2"),N(7,5,"1 — E2")]),
+    P("Motivul cu alt final, jos","B1 – D2 – C2",[N(7,0,"5 — B1"),N(7,3,"♭7 — D2"),N(7,1,"♭6 — C2, final nou")])
+  ],
+  "u4-dialog": [
+    P("Întrebarea de jos","E2 – B1: final deschis",[N(7,5,"1 — E2"),N(7,0,"5 — B1, deschis")]),
+    P("Răspunsul de jos","B1 – E2: final închis",[N(7,0,"5 — B1"),N(7,5,"1 — E2, închis")])
+  ],
+  "u4-gresite": [
+    P("Approach de jos","D♯2 → E2 pe coarda 7",[N(7,4,"approach — D♯2"),N(7,5,"1 — E2")]),
+    P("Approach spre casă, de jos","A♯1 → B1",[N(7,0,"5 — B1"),N(6,1,"approach — F2"),N(6,0,"1 — E2")])
+  ],
+  "u4-articulare": [
+    P("Slide de jos","D2 slide spre E2",[N(7,3,"plecarea — D2"),N(7,5,"aterizarea — E2")]),
+    P("Nota lungă de jos","B1 ținut, vibrato târziu",[N(7,0,"5 — B1, ținut")])
+  ],
+  "u5-cadente": [
+    P("V–i de jos","B1 → E2: dominanta acasă",[N(7,0,"V — B1"),N(7,5,"1 — E2")]),
+    P("Sensibila de jos","D♯2 → E2",[N(7,4,"3 peste B7 — D♯2"),N(7,5,"1 — E2")])
+  ],
+  "u5-riff": [
+    P("Pedala pe coarda 7","B1 – B1 – E2: riff-ul modern",[N(7,0,"5 — B1, palm mute"),N(7,0,"5 — B1, palm mute"),N(7,5,"1 — E2")]),
+    P("Riff-ul de jos","B1 – D2 – E2",[N(7,0,"5 — B1"),N(7,3,"♭7 — D2"),N(7,5,"1 — E2")])
+  ],
+  "u5-melodie": [
+    P("Basul melodiei","E2 – C2 – D2 pe coarda 7",[N(7,5,"1 — E2"),N(7,1,"♭6 — C2"),N(7,3,"♭7 — D2")]),
+    P("Casa de jos","B1 → E2",[N(7,0,"5 — B1"),N(7,5,"1 — E2")])
+  ],
+  "u5-sectiuni": [
+    P("Versul cel mai jos","B1 – E2, rar",[N(7,0,"5 — B1"),N(7,5,"1 — E2")]),
+    P("Contrastul de registru","B1 jos, apoi E4 sus",[N(7,0,"5 — B1, vers"),N(1,0,"1 — E4, refren")])
+  ],
+  "u5-piesa": [
+    P("Intro-ul pe 7 corzi","B1 – E2: deschiderea joasă",[N(7,0,"5 — B1"),N(7,5,"1 — E2")]),
+    P("Finalul de jos","D♯2 → E2: V–i",[N(7,4,"3 — D♯2"),N(7,5,"1 — E2, final")])
+  ],
+  "u6-legato": [
+    P("Hammer de jos","B1 – C2 – D2 pe coarda 7, un atac",[N(7,0,"5 — B1, atac"),N(7,1,"♭6 — C2, hammer"),N(7,3,"♭7 — D2, hammer")]),
+    P("Pull-off de jos","E2 – D2 – B1",[N(7,5,"1 — E2, atac"),N(7,3,"♭7 — D2, pull-off"),N(7,0,"5 — B1, pull-off")])
+  ],
+  "u6-picking": [
+    P("Linia de jos","B1 C2 D2 E2, accent pe E2",[N(7,0,"5 — B1"),N(7,1,"♭6 — C2"),N(7,3,"♭7 — D2"),N(7,5,"1 — E2, accent")]),
+    P("Saltul de coardă, 7 corzi","B1 – E3 – B3",[N(7,0,"5 — B1"),N(4,2,"1 — E3"),N(2,0,"5 — B3")])
+  ],
+  "u6-sweep": [
+    P("Sweep din coarda 7","B1 – E2 – G2: arpegiul de jos",[N(7,0,"5 — B1"),N(7,5,"1 — E2"),N(6,3,"♭3 — G2, aterizare")]),
+    P("Sweep coborât spre 7","E3 – B2 – B1",[N(4,2,"1 — E3"),N(5,2,"5 — B2"),N(7,0,"5 — B1, aterizare")])
+  ],
+  "u6-tapping": [
+    P("Tap peste pedala joasă","B1, apoi tap F♯4",[N(7,0,"5 — B1"),N(1,2,"9 — F♯4, tap"),N(1,0,"1 — E4")]),
+    P("Casa de jos după tap","tap A4 – G4 – E2",[N(1,5,"9 — A4, tap"),N(1,3,"5 — G4"),N(7,5,"1 — E2")])
+  ],
+  "u6-hybrid": [
+    P("Bas pe 7, melodie sus","B1 cu pană, E4 cu degetul",[N(7,0,"bas — B1, pană"),N(1,0,"melodie — E4, deget")]),
+    P("Dialogul extins","B1 – B3 – E2 – E4",[N(7,0,"bas — B1"),N(2,0,"melodie — B3"),N(7,5,"bas — E2"),N(1,0,"melodie — E4")])
+  ]
+});
+
 function sevenExtras(lesson){
   if (state.strings !== 7) return [];
   if (SEVEN_PROMPTS[lesson.id]) return SEVEN_PROMPTS[lesson.id];
@@ -4444,7 +5148,7 @@ function renderCourseMap(){
       (!unlocked ? '<button type="button" class="rm-open" data-open-anyway="' + c.id +
         '">deschid oricum</button>' : "");
   }
-  [["U1","Harta gâtului"],["U2","Acorduri care sună a tine"]].forEach(function(u){
+  [["U1","Harta gâtului"],["U2","Acorduri care sună a tine"],["U3","Scale ca sunete"],["U4","Frazare anti-robot"],["U5","Compoziție ghidată"],["U6","Tehnici în context"]].forEach(function(u){
     html += '<div class="rm-unit"><span class="rm-full">' + u[0] + " · " + u[1] +
       '</span><span class="rm-short">' + u[0] + "</span></div>";
     var n = 0;
@@ -4452,10 +5156,10 @@ function renderCourseMap(){
       return item(c, c.checkpoint ? "★" : ++n);
     }).join("");
   });
-  html += '<div class="rm-unit"><span class="rm-full">Preview · U4/U5</span>' +
+  html += '<div class="rm-unit"><span class="rm-full">Bonus · gustare avansată</span>' +
     '<span class="rm-short">U4</span></div>' +
     '<button type="button" class="rm-item' + (state.lesson === "adv" ? " current" : "") +
-    '" data-course="adv" title="Preview avansat — Note-țintă și note greșite">' +
+    '" data-course="adv" title="Bonus — Note-țintă și note greșite (gustare avansată)">' +
     '<span class="rm-badge">◆</span><span class="rm-text">' +
     '<span class="rm-title">Note-țintă și note „greșite”</span>' +
     '<span class="rm-meta">Govan + Gambale · ~15 min</span></span></button>';
@@ -4730,8 +5434,9 @@ function genConcept(stage, lesson){
     hl["7:5"] = { cls:"show-e", label:"E2" };
     hl["7:10"] = { cls:"show-a", label:"A2" };
   }
-  var staffDemo = lesson.id === "u1-portativ"
-    ? '<div class="staff-row">' + [52,55,57,59].map(function(m){
+  var staffNotes = lesson.staffDemo || (lesson.id === "u1-portativ" ? [52,55,57,59] : null);
+  var staffDemo = staffNotes
+    ? '<div class="staff-row">' + staffNotes.map(function(m){
         return '<div class="staff-cell">' + staffHTML(m, true) +
           '<div class="staff-cap">' + midiName(m) + " sunat · scris " + midiName(m + 12) + "</div></div>";
       }).join("") + "</div>"
@@ -5147,7 +5852,7 @@ function lessonHead(id){
   var lesson = genLesson(id);
   if (lesson){
     return {
-      tag: lesson.num + " · " + (lesson.unit === "U1" ? "Harta gâtului" : "Acorduri care sună a tine") +
+      tag: lesson.num + " · " + ({U1:"Harta gâtului",U2:"Acorduri care sună a tine",U3:"Scale ca sunete",U4:"Frazare anti-robot",U5:"Compoziție ghidată",U6:"Tehnici în context"}[lesson.unit] || "") +
            (lesson.checkpoint ? " · Checkpoint" : ""),
       title: esc(lesson.title),
       lede: lesson.lede,
