@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Guitar Theory Lessons — Tranșa 1: U1 + U2</title>
+<title>Guitar Theory Lessons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -346,58 +346,172 @@
   .idea .tag.gen{background:rgba(45,212,191,.13);color:var(--teal)}
   @media (max-width:980px){ .course-grid{grid-template-columns:1fr} .session-bar{flex-direction:column;align-items:stretch} }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ---------- shell: roadmap stânga + exercițiu sus ---------- */
+  html{scroll-behavior:auto}
+  .shell{display:grid;grid-template-columns:276px minmax(0,1fr);align-items:start}
+  .shell.folded{grid-template-columns:62px minmax(0,1fr)}
+  .rail{position:sticky;top:0;height:100dvh;overflow-y:auto;background:#0e1117;
+    border-right:1px solid var(--line);padding:14px 12px 18px;z-index:50}
+  .rail-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .rail-toggle{flex:0 0 32px;width:32px;height:32px;min-height:32px;border-radius:8px;
+    border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font-size:16px;line-height:1}
+  .rail-toggle:hover{color:var(--ink);border-color:var(--amber-dim)}
+  .rail-title{font-weight:800;font-size:15px;letter-spacing:.02em}
+  .rail-progress{color:var(--faint);font-size:12.5px;margin:2px 0 8px 40px}
+  .rail-bar{height:5px;background:#232936;border-radius:3px;margin:0 0 12px 40px;overflow:hidden}
+  .rail-bar i{display:block;height:100%;background:var(--teal);width:0}
+  .continue-btn{width:100%;margin-bottom:14px;padding:9px 12px;font-size:14px}
+  .continue-btn .cb-icon{display:none}
+  .rm-unit{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--amber);margin:16px 2px 7px;white-space:nowrap;overflow:hidden}
+  .rm-unit .rm-short{display:none}
+  .rm-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+    background:transparent;border:1px solid transparent;border-radius:11px;
+    padding:8px 9px;color:var(--muted);margin-bottom:2px}
+  .rm-item:hover:not(:disabled){background:var(--panel)}
+  .rm-item.current{background:var(--panel2);border-color:var(--amber-dim);color:var(--ink)}
+  .rm-item.done{color:var(--muted)}
+  .rm-item.locked{opacity:.5;cursor:not-allowed}
+  .rm-item.checkpoint .rm-badge{border-style:dashed}
+  .rm-badge{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);
+    display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;
+    font-weight:700;color:var(--faint);margin-top:1px}
+  .rm-item.current .rm-badge{background:var(--amber);border-color:var(--amber);color:#171106}
+  .rm-item.done .rm-badge{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+  .rm-text{min-width:0}
+  .rm-title{display:block;font-weight:700;font-size:14px;line-height:1.3;color:var(--ink)}
+  .rm-item.locked .rm-title{color:var(--muted)}
+  .rm-meta{display:block;font-size:12px;color:var(--faint);margin-top:1px}
+  .rm-open{background:none;border:0;color:var(--faint);font-size:12px;padding:2px 9px 6px 45px;
+    min-height:0;text-decoration:underline;text-underline-offset:3px}
+  .rm-open:hover{color:var(--amber)}
+  .rail-foot{color:var(--faint);font-size:12px;line-height:1.5;margin:18px 2px 0;
+    border-top:1px solid var(--line);padding-top:12px}
+  .shell.folded .rail{padding:14px 8px}
+  .shell.folded .rail-title,.shell.folded .rail-progress,.shell.folded .rail-bar,
+  .shell.folded .rm-text,.shell.folded .rm-open,.shell.folded .rail-foot,
+  .shell.folded .continue-btn .cb-label,.shell.folded .rm-unit .rm-full{display:none}
+  .shell.folded .rm-unit{text-align:center}
+  .shell.folded .rm-unit .rm-short{display:inline}
+  .shell.folded .rm-item{justify-content:center;padding:7px 0}
+  .shell.folded .continue-btn{padding:9px 0}
+  .shell.folded .continue-btn .cb-icon{display:inline}
+  .shell.folded .rail-head{justify-content:center}
+  .rail-backdrop{display:none}
+  .main-col{min-width:0;width:100%;max-width:1280px;margin:0 auto;padding:8px 22px 36px}
+  .topbar{display:none}
+  .lesson-head{border-bottom:0;padding:10px 0 2px}
+  .lesson-head h1{font-size:28px;margin:2px 0}
+  .lesson-head .lede{font-size:14px;max-width:92ch}
+  .author-line{margin:6px 0 0;font-size:14px;color:var(--muted)}
+  .author-line b{color:var(--amber)}
+  .author-line i{color:var(--ink);font-style:normal}
+  .author-line .palette-line{color:var(--faint)}
+  .stepbar{position:sticky;top:0;z-index:30;background:var(--bg);
+    padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .stepbar-row{display:flex;gap:8px;align-items:stretch}
+  .stepbar .steps{flex:1;margin:0;min-width:0}
+  .stepbar .step-btn{align-items:center;padding:7px 12px;border-radius:11px}
+  .stepbar .step-btn .d{display:none}
+  .stepbar .step-btn{min-width:0}
+  .stepbar .step-btn .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stepbar .seg{align-self:center;flex:0 0 auto}
+  .step-progress{height:4px;background:#232936;border-radius:2px;margin-top:8px;overflow:hidden}
+  .step-progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+  .grid{margin-top:16px}
+  .side{top:86px}
+  .stage{min-height:420px;scroll-margin-top:86px}
+  .credits{color:var(--faint);font-size:11.5px;margin-top:26px;line-height:1.6}
+  .credits a{color:var(--muted)}
+  @media (max-width:1180px){ .grid{grid-template-columns:minmax(0,1fr) 300px} }
+  @media (max-width:980px){
+    .shell,.shell.folded{grid-template-columns:minmax(0,1fr)}
+    .rail{display:none;position:fixed;left:0;top:0;width:284px;max-width:86vw;height:100dvh;
+      box-shadow:0 0 40px rgba(0,0,0,.5)}
+    .shell.rail-open .rail{display:block}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .rail-backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45;
+      opacity:0;pointer-events:none;transition:opacity .22s}
+    .shell.rail-open .rail-backdrop{opacity:1;pointer-events:auto}
+    .shell.folded .rail-title,.shell.folded .rail-progress,.shell.folded .rail-bar,
+    .shell.folded .rm-text,.shell.folded .rm-open,.shell.folded .rail-foot,
+    .shell.folded .continue-btn .cb-label,.shell.folded .rm-unit .rm-full{display:block}
+    .shell.folded .rm-unit .rm-short{display:none}
+    .shell.folded .rm-item{justify-content:flex-start;padding:8px 9px}
+    .shell.folded .continue-btn .cb-icon{display:none}
+    .shell.folded .rail-head{justify-content:flex-start}
+    .main-col{padding:0 12px 40px}
+    .lesson-head{padding-top:8px}
+    .lesson-head h1{font-size:22px}
+    .lesson-head .lede{display:none}
+    .author-line{font-size:12.5px;margin-top:3px}
+    .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;
+      background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+    .topbar .menu-btn{flex:0 0 38px;width:38px;height:38px;min-height:38px;border-radius:9px;
+      border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:17px;line-height:1}
+    .topbar .tb-title{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stepbar{top:57px}
+    .stepbar .step-btn{padding:7px 6px;justify-content:center}
+    .stepbar .step-btn .t{display:none}
+    .stepbar .step-btn.on .t{display:inline;font-size:12px}
+    .stepbar .seg button{padding:7px 9px;font-size:13px}
+    .side{position:static}
+    .stage{scroll-margin-top:130px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div id="courseMap" aria-label="Harta cursului"></div>
-
-  <header class="lesson-head">
-    <div>
-      <div class="unit-tag" id="unitTag">Unitatea 1 · Harta gâtului · Lecția 1</div>
-      <h1 id="lessonTitle">Ancorele E și A <span class="thin">— fără tabel de memorat</span></h1>
-      <p class="lede" id="lessonLede">Ureche → chitară → nume. Auzi un riff în E minor, găsești unde locuiesc
-        <b>E (mi)</b> și <b>A (la)</b> pe corzile groase, le cânți pe ritm cu detecție reală prin Scarlett,
-        apoi termini riff-ul în felul tău. ~12 minute, o singură idee a ta la final.</p>
-      <div class="teacher-card" id="teacherCard" aria-live="polite">
-        <div class="teacher-avatar" id="teacherAvatar" style="background:#f0a832">I</div>
-        <div>
-          <div class="tname"><span id="teacherName">Ilinca</span> <span class="trole" id="teacherRole">— mentora fusion</span></div>
-          <div class="tline" id="teacherLine">„Întâi auzim unde locuiește nota, apoi îi dăm nume.”</div>
-          <div class="ttone" id="teacherTone">Rhodes cald · chitară caldă, puțin delay</div>
+<div class="shell" id="shell">
+  <aside class="rail" id="rail" aria-label="Roadmap lecții">
+    <div class="rail-head">
+      <button class="rail-toggle" id="railToggle" type="button" aria-label="Restrânge / extinde roadmap-ul">‹</button>
+      <div class="rail-title">Roadmap</div>
+    </div>
+    <nav id="courseMap"></nav>
+    <p class="rail-foot">Concepte din cărțile lui Guthrie Govan, Ted Greene, Frank Gambale,
+      Mick Goodrick și Al Di Meola. Sursa exactă e sub fiecare exercițiu.</p>
+  </aside>
+  <div class="rail-backdrop" id="railBackdrop"></div>
+  <div class="main-col">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Deschide roadmap-ul">☰</button>
+      <div class="tb-title" id="topbarTitle">Lecții</div>
+    </div>
+    <header class="lesson-head">
+      <div>
+        <div class="unit-tag" id="unitTag">Unitatea 1 · Harta gâtului · Lecția 1</div>
+        <h1 id="lessonTitle">Ancorele E și A</h1>
+        <p class="lede" id="lessonLede"></p>
+        <p class="author-line" id="authorLine"></p>
+      </div>
+    </header>
+    <div class="stepbar" id="stepbar">
+      <div class="stepbar-row">
+        <nav class="steps" id="stepsNav" aria-label="Pașii lecției"></nav>
+        <div class="seg" role="group" aria-label="Număr de corzi">
+          <button id="str6" class="on" type="button">6 corzi</button>
+          <button id="str7" type="button">7 corzi</button>
         </div>
       </div>
+      <div class="step-progress" aria-hidden="true"><i id="stepProgress"></i></div>
     </div>
-    <div class="head-meta">
-      <span class="meta-chip">Acordaj: <b>standard</b></span>
-      <div class="seg" role="group" aria-label="Număr de corzi">
-        <button id="str6" class="on" type="button">6 corzi</button>
-        <button id="str7" type="button">7 corzi</button>
-      </div>
-    </div>
-  </header>
-
-  <nav class="steps" id="stepsNav" aria-label="Pașii lecției"></nav>
 
   <div class="grid">
     <main class="stage" id="stage" aria-live="polite"></main>
 
     <aside class="side">
       <div class="card" id="mixCard">
-        <h3>Mixer — backing + chitară</h3>
-        <p class="hint" style="margin-bottom:4px"><b>Chitara principală</b> = riff-ul / exemplele jocului
-          (chitara ta o auzi prin Neural DSP / Ableton).</p>
+        <h3>Mixer</h3>
         <div class="mix-row" data-row="master"><label for="mixMaster">Master</label><span class="solo-spacer" aria-hidden="true"></span><input class="mix-slider" id="mixMaster" data-bus="master" type="range" min="0" max="100" value="90"><output>90</output></div>
         <div class="mix-row" data-row="guitar"><label for="mixGuitar"><b style="color:var(--ink)">Chitară principală</b></label><button type="button" class="solo-btn" data-solo="guitar" aria-pressed="false" title="Solo guitar — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo guitar">S</button><input class="mix-slider" id="mixGuitar" data-bus="guitar" type="range" min="0" max="100" value="90"><output>90</output></div>
         <div class="mix-row" data-row="keys"><label for="mixKeys">Pian / clape</label><button type="button" class="solo-btn" data-solo="keys" aria-pressed="false" title="Solo keys — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo keys">S</button><input class="mix-slider" id="mixKeys" data-bus="keys" type="range" min="0" max="100" value="85"><output>85</output></div>
         <div class="mix-row" data-row="pad"><label for="mixPad">Pad</label><button type="button" class="solo-btn" data-solo="pad" aria-pressed="false" title="Solo pad — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo pad">S</button><input class="mix-slider" id="mixPad" data-bus="pad" type="range" min="0" max="100" value="70"><output>70</output></div>
         <div class="mix-row" data-row="bass"><label for="mixBass">Bas</label><button type="button" class="solo-btn" data-solo="bass" aria-pressed="false" title="Solo bass — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo bass">S</button><input class="mix-slider" id="mixBass" data-bus="bass" type="range" min="0" max="100" value="90"><output>90</output></div>
         <div class="mix-row" data-row="drums"><label for="mixDrums">Tobe</label><button type="button" class="solo-btn" data-solo="drums" aria-pressed="false" title="Solo drums — auzi doar canalul acesta (poți apăsa mai multe)" aria-label="Solo drums">S</button><input class="mix-slider" id="mixDrums" data-bus="drums" type="range" min="0" max="100" value="85"><output>85</output></div>
-        <p class="hint" id="soloStatus" style="margin:4px 0 2px">Solo: niciunul — apasă <b>S</b> lângă un fader ca să auzi doar instrumentul acela (merge și în timpul redării, poți combina mai multe).</p>
+        <p class="hint" id="soloStatus" style="margin:4px 0 2px"><b>S</b> = solo, combinabil, merge în timpul redării.</p>
         <div class="row" style="margin-top:6px"><button class="btn ghost small" id="mixReset" type="button">Resetează mixajul</button></div>
-        <p class="hint" id="leadStatus" style="margin:10px 0 2px">Chitară principală: Emilyguitar (velocity layers + round-robin) și bas Darkblack — se încarcă la prima redare. Solo-ul curat e <b>monofonic și fără overdrive</b>: un singur take, drive redus, headroom verificat. Distortion-ul apare doar în paletele etichetate (Metal prog / Funk rock), pe backing.</p>
-        <p class="hint" style="margin:10px 0 4px"><b>Paletă backing</b> — fiecare lecție/exemplu are sunetul ei:</p>
+        <p class="hint" style="margin:10px 0 4px"><b>Sunet backing</b></p>
         <select id="paletteSelect" aria-label="Paletă backing">
           <option value="auto" selected>Auto — per lecție / exemplu</option>
           <option value="rhodes">Rhodes cald (Unitatea 1)</option>
@@ -414,22 +528,11 @@
           <option value="cleanarp">Arpegiu clean — nylon + pad halo</option>
           <option value="synthwave">Synthwave — polysynth + bas synth 2</option>
         </select>
-        <p class="hint" id="paletteStatus" style="margin:6px 0 2px">Paletă activă: Rhodes cald (Unitatea 1).</p>
-        <p class="hint" id="teacherStatus" style="margin:2px 0 2px">Profesor tonal: Ilinca — mentora fusion (Auto, după lecție).</p>
-        <p class="hint" id="sampleStatus" style="margin:8px 0 2px">Sunete: sample-uri reale (pian electric, bas, pad, chitară, tobe acustice) — se încarcă la prima redare.</p>
-        <p class="hint" style="margin:0;font-size:11.5px">Credite sample-uri: chitară principală — Karoryfer Emilyguitar și bas — Karoryfer
-          Black and Blue Basses (Darkblack), <a href="https://github.com/sfzinstruments/karoryfer.emilyguitar" target="_blank" rel="noopener" style="color:var(--muted)">CC0</a>,
-          copii tăiate/comprimate, înglobate în pagină (fișier unic, merg și offline); backing (piane, orgă, clavinet, pad-uri, comping) — FluidR3 GM de Frank Wen,
-          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" style="color:var(--muted)">CC BY 3.0</a>,
-          via <a href="https://github.com/gleitz/midi-js-soundfonts" target="_blank" rel="noopener" style="color:var(--muted)">midi-js-soundfonts</a>;
-          tobe — Virtuosity Drums (Versilian Studios / Karoryfer Samples, Austin McMahon),
-          <a href="https://github.com/sfzinstruments/virtuosity_drums" target="_blank" rel="noopener" style="color:var(--muted)">CC0</a>.
-          Fără rețea, backing-ul cade automat pe sinteza internă; chitara și basul Karoryfer sunt înglobate și merg offline. Fiecare sample folosit trece o verificare automată (peak/RMS/clipping/DC) la încărcare, cu normalizare de nivel per notă.</p>
+        <p class="hint" id="sampleStatus" style="margin:8px 0 0;font-size:12px"></p>
       </div>
       <div class="card" id="audioCard">
         <h3>Intrare chitară — Scarlett</h3>
-        <p class="hint" style="margin-bottom:8px">Semnal <b>clean / DI</b>. Detecția merge pe <b>linkul direct (GitHub Pages)</b> și local;
-          în Muse cadrul paginii blochează microfonul.</p>
+        <p class="hint" style="margin-bottom:8px">Semnal <b>clean / DI</b> prin Scarlett.</p>
         <div class="row">
           <button class="btn small" id="micBtn" type="button">Pornește intrarea</button>
           <span class="pill off" id="micState">oprită</span>
@@ -454,32 +557,10 @@
 
     </aside>
   </div>
-
-  <div class="card verify-strip">
-    <h3>Cum verifici lecția</h3>
-    <p class="hint" style="margin-bottom:0" id="sideVerify"></p>
+    <footer class="credits">Sample-uri: FluidR3 GM © Frank Wen,
+      <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> ·
+      Karoryfer Emilyguitar / Darkblack și Virtuosity Drums, CC0.</footer>
   </div>
-
-  <section class="block" id="strategy">
-    <h2>Harta întreagă: opt cărți, șase unități, un fir de portativ</h2>
-    <p class="sub">Cărțile dau harta: domeniile, ordinea și accentul. Exercițiile din joc sunt originale,
-      construite pe același concept și aceeași dificultate, dar în context muzical — peste loop-uri, cu detecție,
-      în tonalitățile în care cânți tu. Sub fiecare exercițiu găsești sursa mică, ca să poți verifica oricând
-      ce a fost preluat și ce a fost creat. Ordinea din cărți <b>nu</b> e ordinea din joc:
-      Gambale presupune modurile știute și începe cu Mixolydian — la tine intră întâi Aeolian, Dorian, Ionian.
-      Greene e dicționar, nu curs: îl folosim ca listă de verificare, nu ca shape-uri în masă.</p>
-    <div class="books" id="booksGrid"></div>
-    <div class="units" id="unitsGrid"></div>
-    <p class="sub" style="margin-top:16px">Ce nu acoperă niciuna dintre cele opt, construit original:
-      ritmul și subdiviziunea în frazare (de ce sună robotic deși e pe grid), urechea sistematică,
-      forma în compoziție, coarda B joasă de la 7 corzi și limbajul modern prog al artiștilor tăi
-      (voicing-uri deschise, tapping melodic, selective picking în frază).
-      Decizii fixate: <b>sweep picking intră</b> în unitatea de tehnică (U6), în context muzical;
-      <b>portativul intră treptat</b>, lipit de pozițiile deja învățate pe gât (începe în U1, lecția 5),
-      fără să devină accentul jocului; sesiunea țintă e <b>30 de minute în zilele lucrătoare</b>
-      (2 lecții × ~15 min). Tranșa 1 construită acum: <b>U1 + U2 complete</b>, cu checkpoint-uri.
-      U3–U6 urmează în tranșe mari, pe aceeași hartă.</p>
-  </section>
 </div>
 
 <script>
@@ -1157,115 +1238,56 @@ function rrPick(key, count){
   return i + 1;
 }
 
-/* ---- palete de backing + profesori tonali ----
-   Fiecare lecție/exemplu are o identitate tonală: un profesor-arhetip
-   (personaj original, inspirat de stiluri — nu imitarea unui artist real)
-   cu vocea lui, paleta de backing (clape, pad, bas, tobe) și tonul de
-   chitară (prezență, cabinet, reverb, delay). Auto = profesorul+paleta
-   cerute de lecția/exemplul curent (U1 Rhodes, avansat Fusion, variația
-   Funk, fraza Ambient, măsura goală Prog). Manual = forțează paleta (și
-   profesorul ei) peste tot. Lecțiile viitoare moștenesc același roster:
-   adaugi o paletă + un profesor și le legi prin câmpul teacher.
+/* ---- palete de backing: identitate tonală per lecție/exemplu ----
+   Fiecare lecție are sunetul ei (clape, pad, bas, tobe + ton de chitară),
+   ales Auto după lecție; manual din mixer. Profesorul lecției e autorul
+   cărții din care vine conceptul (vezi authorLineHTML), nu paleta.
    Sample-urile unei palete se încarcă leneș, doar când paleta devine activă. */
-var TEACHERS = {
-  ilinca: { name:"Ilinca", role:"mentora fusion", color:"#f0a832",
-    line:"„Întâi auzim unde locuiește nota, apoi îi dăm nume.”",
-    toneLabel:"chitară caldă, puțin delay",
-    tone:{ verb:0.13, delay:0.07, fb:0.30, delayGain:0.5, presence:2.4, cabLp:5400 } },
-  vlad: { name:"Vlad", role:"ghidul de fusion", color:"#a78bfa",
-    line:"„Aceeași notă, altă funcție — ascultă ce se schimbă sub ea.”",
-    toneLabel:"solo curat, o singură notă, spațiu discret",
-    tone:{ verb:0.11, delay:0.05, fb:0.24, delayGain:0.42, presence:2.8, cabLp:5800 } },
-  radu: { name:"Radu", role:"antrenorul de groove funk", color:"#2dd4bf",
-    line:"„Groove-ul e în pauze. Lasă loc și nota lovește mai tare.”",
-    toneLabel:"chitară uscată, atac în față",
-    tone:{ verb:0.05, delay:0.02, fb:0.16, delayGain:0.3, presence:3.2, cabLp:6200 } },
-  sofia: { name:"Sofia", role:"compozitoarea ambient", color:"#7dd3fc",
-    line:"„O frază bună respiră. Nu umple fiecare secundă.”",
-    toneLabel:"chitară spațioasă, reverb lung",
-    tone:{ verb:0.22, delay:0.12, fb:0.36, delayGain:0.55, presence:1.6, cabLp:4600 } },
-  teo: { name:"Teo", role:"arhitectul prog", color:"#f472b6",
-    line:"„Construim tensiunea, apoi o rezolvăm cromatic, cu intenție.”",
-    toneLabel:"chitară precisă, delay ritmic",
-    tone:{ verb:0.10, delay:0.10, fb:0.34, delayGain:0.5, presence:3.0, cabLp:6000 } },
-  ana: { name:"Ana", role:"grooverul neo-soul", color:"#fbbf24",
-    line:"„Întârzie nota un pic — acolo locuiește soul-ul.”",
-    toneLabel:"chitară rotundă, vibrato lent",
-    tone:{ verb:0.14, delay:0.06, fb:0.26, delayGain:0.45, presence:1.8, cabLp:4400 } },
-  mihai: { name:"Mihai", role:"arhitectul prog-metal", color:"#f26d6d",
-    line:"„Precizie întâi, viteză după. Fiecare notă își câștigă locul.”",
-    toneLabel:"chitară tăioasă, spațiu minim",
-    tone:{ verb:0.06, delay:0.04, fb:0.20, delayGain:0.35, presence:4.0, cabLp:6600 } },
-  luna: { name:"Luna", role:"producătoarea lo-fi", color:"#c4b5fd",
-    line:"„Perfectul e plictisitor. Păstrăm praful și respirația.”",
-    toneLabel:"chitară întunecată, ca pe bandă",
-    tone:{ verb:0.10, delay:0.03, fb:0.22, delayGain:0.35, presence:0.2, cabLp:3200 } },
-  emil: { name:"Emil", role:"ghidul de trio jazz", color:"#4ade80",
-    line:"„Ascultă basul. El îți spune unde e casa, tu alegi drumul.”",
-    toneLabel:"chitară de club mic, aproape uscată",
-    tone:{ verb:0.10, delay:0.02, fb:0.14, delayGain:0.28, presence:1.2, cabLp:4200 } },
-  clara: { name:"Clara", role:"compozitoarea de film", color:"#fda4af",
-    line:"„O singură notă, plasată bine, poate ține toată scena.”",
-    toneLabel:"chitară cinematografică, coadă lungă",
-    tone:{ verb:0.24, delay:0.10, fb:0.34, delayGain:0.52, presence:2.0, cabLp:5000 } },
-  bogdan: { name:"Bogdan", role:"antrenorul funk-rock", color:"#fb923c",
-    line:"„Lovește coarda ca pe o tobă, apoi las-o să cânte.”",
-    toneLabel:"chitară cu mușcătură, puțin spațiu",
-    tone:{ verb:0.07, delay:0.03, fb:0.18, delayGain:0.32, presence:3.4, cabLp:6400 } },
-  irina: { name:"Irina", role:"arpegii clean", color:"#67e8f9",
-    line:"„Desface acordul în note și auzi cum se leagă vocile.”",
-    toneLabel:"chitară cristalină, delay luminos",
-    tone:{ verb:0.20, delay:0.11, fb:0.36, delayGain:0.55, presence:2.6, cabLp:5600 } },
-  daria: { name:"Daria", role:"synthwave nocturn", color:"#e879f9",
-    line:"„Neonul e în delay. Repetă motivul și lasă-l să strălucească.”",
-    toneLabel:"chitară cu ecou neon",
-    tone:{ verb:0.16, delay:0.14, fb:0.40, delayGain:0.58, presence:2.8, cabLp:5800 } }
-};
 var PALETTES = {
-  rhodes:  { label:"Rhodes cald (Unitatea 1)", teacher:"ilinca", keys:"electric_piano_1", keysGain:10.5, keysLp:3400,
+  rhodes:  { label:"Rhodes cald (Unitatea 1)", tone:{ verb:0.13, delay:0.07, fb:0.30, delayGain:0.5, presence:2.4, cabLp:5400 }, keys:"electric_piano_1", keysGain:10.5, keysLp:3400,
              pad:"pad_2_warm", padGain:17, padAttack:0.5, bass:"finger",
              drumRate:1, drumLp:9500, drumGain:1, hatGain:1, tremolo:true },
-  fusion:  { label:"Fusion — pian acustic + orgă (avansat)", teacher:"vlad", keys:"acoustic_grand_piano", keysGain:13, keysLp:6200,
+  fusion:  { label:"Fusion — pian acustic + orgă (avansat)", tone:{ verb:0.11, delay:0.05, fb:0.24, delayGain:0.42, presence:2.8, cabLp:5800 }, keys:"acoustic_grand_piano", keysGain:13, keysLp:6200,
              pad:"drawbar_organ", padGain:9, padAttack:0.09, padLp:3400, bass:"finger",
              drumRate:1.012, drumLp:11000, drumGain:0.92, hatGain:0.85, tremolo:false },
-  funk:    { label:"Funk clean — comping + clavinet", teacher:"radu", keys:"clavinet", keysGain:11, keysLp:5600, comping:true,
+  funk:    { label:"Funk clean — comping + clavinet", tone:{ verb:0.05, delay:0.02, fb:0.16, delayGain:0.3, presence:3.2, cabLp:6200 }, keys:"clavinet", keysGain:11, keysLp:5600, comping:true,
              pad:"electric_guitar_muted", padGain:26, padAttack:0.004, bass:"pick",
              drumRate:1.02, drumLp:10500, drumGain:1.02, hatGain:1.25, tremolo:false },
-  ambient: { label:"Ambient — orgă + pad sweep", teacher:"sofia", keys:"electric_piano_2", keysGain:11, keysLp:3000,
+  ambient: { label:"Ambient — orgă + pad sweep", tone:{ verb:0.22, delay:0.12, fb:0.36, delayGain:0.55, presence:1.6, cabLp:4600 }, keys:"electric_piano_2", keysGain:11, keysLp:3000,
              pad:"pad_8_sweep", padGain:11, padAttack:0.85, bass:"finger",
              drumRate:0.985, drumLp:6200, drumGain:0.72, hatGain:0.55, tremolo:true },
-  prog:    { label:"Prog synth — e-piano 2 + bas synth", teacher:"teo", keys:"electric_piano_2", keysGain:12, keysLp:4800,
+  prog:    { label:"Prog synth — e-piano 2 + bas synth", tone:{ verb:0.10, delay:0.10, fb:0.34, delayGain:0.5, presence:3.0, cabLp:6000 }, keys:"electric_piano_2", keysGain:12, keysLp:4800,
              pad:"pad_8_sweep", padGain:13, padAttack:0.35, bass:"synth",
              drumRate:1.008, drumLp:10000, drumGain:1.08, hatGain:1.1, tremolo:false },
-  neosoul: { label:"Neo-soul — vibrafon + bas fretless", teacher:"ana", keys:"vibraphone", keysGain:12, keysLp:4200, keysVerb:0.24,
+  neosoul: { label:"Neo-soul — vibrafon + bas fretless", tone:{ verb:0.14, delay:0.06, fb:0.26, delayGain:0.45, presence:1.8, cabLp:4400 }, keys:"vibraphone", keysGain:12, keysLp:4200, keysVerb:0.24,
              pad:"pad_1_new_age", padGain:13, padAttack:0.6, padLp:2400, bass:"fretless",
              drumRate:0.98, drumLp:7200, drumGain:0.82, hatGain:0.6, tremolo:true, tremDepth:0.05 },
-  metalprog:{ label:"Metal prog — chitară distortion + orgă rock", teacher:"mihai",
+  metalprog:{ label:"Metal prog — chitară distortion + orgă rock", tone:{ verb:0.06, delay:0.04, fb:0.20, delayGain:0.35, presence:4.0, cabLp:6600 },
              keys:"distortion_guitar", keysGain:8.5, keysLp:5200, keysShort:0.5, comping:true,
              compingInst:"overdriven_guitar", compingGain:6.5,
              pad:"rock_organ", padGain:8, padAttack:0.06, padLp:3800, bass:"pick", synthPad:0,
              drumRate:1.03, drumLp:12500, drumGain:1.12, hatGain:1.2, kickGain:1.15, snareGain:1.1, tremolo:false },
-  lofi:    { label:"Lo-fi — e-piano întunecat, tobe moi", teacher:"luna", keys:"electric_piano_2", keysGain:11, keysLp:2100, keysVerb:0.22,
+  lofi:    { label:"Lo-fi — e-piano întunecat, tobe moi", tone:{ verb:0.10, delay:0.03, fb:0.22, delayGain:0.35, presence:0.2, cabLp:3200 }, keys:"electric_piano_2", keysGain:11, keysLp:2100, keysVerb:0.22,
              pad:"pad_2_warm", padGain:15, padAttack:0.7, padLp:1500, bass:"acoustic",
              drumRate:0.94, drumLp:3800, drumGain:0.8, hatGain:0.45, drumVerb:0.5, tremolo:true, tremDepth:0.07 },
-  jazztrio:{ label:"Jazz trio — pian + chitară jazz + bas acustic", teacher:"emil",
+  jazztrio:{ label:"Jazz trio — pian + chitară jazz + bas acustic", tone:{ verb:0.10, delay:0.02, fb:0.14, delayGain:0.28, presence:1.2, cabLp:4200 },
              keys:"acoustic_grand_piano", keysGain:11.5, keysLp:5200, keysVerb:0.14,
              pad:"electric_guitar_jazz", padGain:20, padAttack:0.01, padLp:3600,
              padStagger:0.07, padShort:1.1, bass:"acoustic", synthPad:0,
              drumRate:0.99, drumLp:6200, drumGain:0.78, hatGain:0.5, drumVerb:0.7, tremolo:false },
-  cinematic:{ label:"Cinematic — celesta + coarde + sub", teacher:"clara", keys:"celesta", keysGain:13, keysLp:6000, keysVerb:0.38,
+  cinematic:{ label:"Cinematic — celesta + coarde + sub", tone:{ verb:0.24, delay:0.10, fb:0.34, delayGain:0.52, presence:2.0, cabLp:5000 }, keys:"celesta", keysGain:13, keysLp:6000, keysVerb:0.38,
              pad:"string_ensemble_1", padGain:12, padAttack:0.9, padLp:3000, padVerb:0.45, bass:"synth2",
              drumRate:0.96, drumLp:5500, drumGain:0.74, hatGain:0.35, drumVerb:1.4, tremolo:false },
-  funkrock:{ label:"Funk rock — chitară overdrive + bas slap", teacher:"bogdan",
+  funkrock:{ label:"Funk rock — chitară overdrive + bas slap", tone:{ verb:0.07, delay:0.03, fb:0.18, delayGain:0.32, presence:3.4, cabLp:6400 },
              keys:"overdriven_guitar", keysGain:9, keysLp:5600, keysShort:0.45, comping:true,
              compingInst:"electric_guitar_muted", compingGain:16,
              pad:"percussive_organ", padGain:9, padAttack:0.02, padLp:4200, padShort:0.9, bass:"slap", synthPad:0,
              drumRate:1.025, drumLp:11500, drumGain:1.06, hatGain:1.3, snareGain:1.08, tremolo:false },
-  cleanarp:{ label:"Arpegiu clean — nylon + pad halo", teacher:"irina",
+  cleanarp:{ label:"Arpegiu clean — nylon + pad halo", tone:{ verb:0.20, delay:0.11, fb:0.36, delayGain:0.55, presence:2.6, cabLp:5600 },
              keys:"acoustic_guitar_nylon", keysGain:15, keysLp:4600, keysVerb:0.26, keysStagger:0.085,
              pad:"pad_7_halo", padGain:11, padAttack:0.8, padLp:2600, padVerb:0.4, bass:"fretless",
              drumRate:0.985, drumLp:6800, drumGain:0.7, hatGain:0.5, tremolo:false },
-  synthwave:{ label:"Synthwave — polysynth + bas synth 2", teacher:"daria",
+  synthwave:{ label:"Synthwave — polysynth + bas synth 2", tone:{ verb:0.16, delay:0.14, fb:0.40, delayGain:0.58, presence:2.8, cabLp:5800 },
              keys:"pad_3_polysynth", keysGain:10, keysLp:3800, keysShort:0.7, keysVerb:0.2,
              pad:"pad_8_sweep", padGain:12, padAttack:0.4, padLp:2800, bass:"synth2",
              drumRate:1.01, drumLp:9000, drumGain:1.1, hatGain:0.9, kickGain:1.12, tremolo:false }
@@ -1276,24 +1298,14 @@ var paletteLoaded = {};
 function activePalette(){
   return PALETTES[paletteChoice === "auto" ? paletteContext : paletteChoice] || PALETTES.rhodes;
 }
-function currentTeacher(){
-  return TEACHERS[activePalette().teacher] || TEACHERS.ilinca;
+function paletteShort(pal){
+  return pal.label.split(" — ")[0].replace(/\s*\([^)]*\)\s*$/, "");
 }
 function paletteStatus(){
-  var pal = activePalette(), tch = currentTeacher();
-  var node = document.getElementById("paletteStatus");
-  if (node) node.textContent = "Paletă activă: " + pal.label +
-    (paletteChoice === "auto" ? " (Auto, după lecție/exemplu)." : " (aleasă manual).");
-  var tnode = document.getElementById("teacherStatus");
-  if (tnode) tnode.textContent = "Profesor tonal: " + tch.name + " — " + tch.role +
-    (paletteChoice === "auto" ? " (Auto, după lecție/exemplu)." : " (paletă aleasă manual).");
-  var av = document.getElementById("teacherAvatar");
-  if (av){ av.textContent = tch.name.charAt(0); av.style.background = tch.color; }
-  var nm = document.getElementById("teacherName"); if (nm) nm.textContent = tch.name;
-  var rl = document.getElementById("teacherRole"); if (rl) rl.textContent = "— " + tch.role;
-  var ln = document.getElementById("teacherLine"); if (ln) ln.textContent = tch.line;
-  var tn = document.getElementById("teacherTone");
-  if (tn) tn.textContent = pal.label + " · " + tch.toneLabel;
+  var pal = activePalette();
+  var node = document.getElementById("paletteLine");
+  if (node) node.textContent = " · sunet: " + paletteShort(pal) +
+    (paletteChoice === "auto" ? "" : " (manual)");
   if (typeof applyLeadTone === "function") applyLeadTone();
 }
 function setPaletteContext(name){
@@ -1338,19 +1350,18 @@ function ensureSamples(){
     DRUM_FILES[k].forEach(function(f){ urls.push(DRUM_BASE + f); });
   });
   SAMPLE.total = urls.length;
-  sampleStatus("Sunete: se încarcă sample-urile reale… (până atunci cântă sinteza)");
+  sampleStatus("Se încarcă sunetele…");
   urls.forEach(function(url){
     loadSample(url).then(function(buf){
       if (buf) SAMPLE.loaded++; else SAMPLE.failed++;
       var done = SAMPLE.loaded + SAMPLE.failed;
       if (done >= SAMPLE.total){
         if (SAMPLE.failed === 0)
-          sampleStatus("Sunete: backing real activ — palete per lecție + tobe acustice (Virtuosity).");
+          sampleStatus("Sunete reale active.");
         else if (SAMPLE.loaded > 0)
-          sampleStatus("Sunete: backing parțial încărcat (" + SAMPLE.loaded + "/" + SAMPLE.total +
-                       "); restul rămâne pe sinteză. Verifică rețeaua și reîncarcă pagina.");
+          sampleStatus("Sunete parțiale (" + SAMPLE.loaded + "/" + SAMPLE.total + ").");
         else
-          sampleStatus("Sunete: backing-ul nu s-a putut încărca (offline?) — cântă sinteza internă.");
+          sampleStatus("Offline — cântă sinteza internă.");
       }
     });
   });
@@ -1462,12 +1473,12 @@ function dampVoices(list, t, amount, timeConst, strict){
     list.splice(i, 1);
   }
 }
-/* Tonul de chitară al profesorului curent (prezență, cabinet, reverb, delay).
+/* Tonul de chitară al paletei curente (prezență, cabinet, reverb, delay).
    În modul solo curat (lecția avansată) spațiul e plafonat jos: delay-ul cu
    feedback și reverb-ul lung făceau fiecare notă să sune ca două. */
 function applyLeadTone(){
   if (!AU || !AC) return;
-  var tone = currentTeacher().tone, t = AC.currentTime, clean = !!AU.leadClean;
+  var tone = activePalette().tone, t = AC.currentTime, clean = !!AU.leadClean;
   AU.leadVerb.gain.setTargetAtTime(clean ? Math.min(tone.verb, 0.07) : tone.verb, t, 0.08);
   AU.leadDelay.gain.setTargetAtTime(clean ? Math.min(tone.delay, 0.018) : tone.delay, t, 0.08);
   AU.fbGain.gain.setTargetAtTime(clean ? Math.min(tone.fb, 0.16) : tone.fb, t, 0.08);
@@ -3911,7 +3922,7 @@ var GEN_LESSONS = [
   palette:"cleanarp", varPalette:"funk", bpm:88, style:"arp", minutes:15,
   chords:[CH("Em",40,[52,55,59,64],[64,59]),CH("C",36,[48,52,55,60],[60,64]),
           CH("G",43,[55,59,62,67],[67,62]),CH("D",38,[50,54,57,62],[62,57])],
-  lede:"Ancora E de ieri are un etaj: <b>E3</b> peste <b>E2</b>. Azi forma de octavă devine reflex — sari o coardă, urci două freturi — peste o progresie Em–C–G–D cu arpegii clean (Irina).",
+  lede:"Ancora E de ieri are un etaj: <b>E3</b> peste <b>E2</b>. Azi forma de octavă devine reflex — sari o coardă, urci două freturi — peste o progresie Em–C–G–D cu arpegii clean.",
   hear:"Ascultă exemplul: fiecare măsură aterizează pe o notă și apoi pe octava ei. Nu e o notă nouă, e <b>aceeași casă, alt etaj</b> — de asta riff-urile sună „deschise” când sar octava în loc să urce treptat.",
   conceptTitle:"Forma de octavă și excepția corzii B",
   concept:"<p>Regula de bază: <b>sari o coardă spre corzile subțiri și urci 2 freturi</b>. E2 (coarda 6 liberă) → E3 (coarda 4, fretul 2). A2 (coarda 5 liberă) → A3 (coarda 3, fretul 2). G2 (coarda 6, fretul 3) → G3 (coarda 3 liberă) — aici forma se strânge pentru că ai pornit deja de pe un fret.</p><p><b>Excepția:</b> când forma trece peste coarda B (coarda 2), urci <b>3 freturi</b>, nu 2 — coarda B e acordată cu o terță mare față de G, nu cu o cvartă ca restul. D3 (coarda 4 liberă) → D4 (coarda 2, fretul 3). F3 (coarda 4, fretul 3) → F4 (coarda 1, fretul 1).</p><p>Apasă pe punctele de pe gât și auzi perechile. Detecția verifică octava exactă: E2 nu trece drept E3.</p>",
@@ -3940,7 +3951,7 @@ var GEN_LESSONS = [
   palette:"neosoul", varPalette:"lofi", bpm:82, style:"comp", minutes:15,
   chords:[CH("Am7",45,[52,55,57,60],[64,60]),CH("Fmaj7",41,[53,57,60,64],[65,64]),
           CH("Cmaj7",36,[48,52,55,59],[60,59]),CH("G",43,[55,59,62,67],[62,67])],
-  lede:"Din ancorele E și A numeri restul alfabetului: <b>C D E F G A B</b> pe corzile 6 și 5, peste un neo-soul cald cu Ana. Două perechi sunt lipite — E–F și B–C — restul au un fret între ele.",
+  lede:"Din ancorele E și A numeri restul alfabetului: <b>C D E F G A B</b> pe corzile 6 și 5, peste un neo-soul cald. Două perechi sunt lipite — E–F și B–C — restul au un fret între ele.",
   hear:"Progresia Am7–Fmaj7–Cmaj7–G folosește <b>doar note naturale</b> — niciun diez, niciun bemol. Asta e colecția de note a lui A minor natural (și a lui C major). Exemplul se plimbă prin ele; tu le găsești pe gât.",
   conceptTitle:"Alfabetul muzical pe corzile 6 și 5",
   concept:"<p>Pe <b>coarda 6</b>, de la ancora E: E2 (liberă), F2 (fretul 1), G2 (3), A2 (5), B2 (7), C3 (8), D3 (10), E3 (12). Pe <b>coarda 5</b>, de la ancora A: A2 (liberă), B2 (2), C3 (3), D3 (5), E3 (7), F3 (8), G3 (10), A3 (12).</p><p>Observă tiparul: între majoritatea notelor naturale sunt <b>2 freturi</b> (un ton), dar <b>E→F</b> și <b>B→C</b> sunt lipite (<b>1 fret</b>, un semiton). Asta nu e o regulă de memorat — e forma alfabetului, și o auzi: F e chiar lângă E, ca o notă care vrea să cadă înapoi acasă.</p><p>Cu ancorele + alfabetul, orice notă naturală de pe corzile groase e la cel mult 2 freturi de un reper știut.</p>",
@@ -3973,7 +3984,7 @@ var GEN_LESSONS = [
   palette:"jazztrio", varPalette:"funk", bpm:86, style:"comp", minutes:15,
   chords:[CH("Em7",40,[52,55,59,62],[62,59]),CH("Am7",45,[52,55,57,60],[60,64]),
           CH("Em7",40,[52,55,59,62],[59,62]),CH("B7",47,[54,57,59,63],[63,59])],
-  lede:"Un interval e o <b>distanță cu un gust</b>: terța minoră sună a minor, cvinta sună a tensiune stabilă, octava sună a casă. Cu Emil, în trio de jazz, le cânți de la rădăcină până le recunoști cu urechea.",
+  lede:"Un interval e o <b>distanță cu un gust</b>: terța minoră sună a minor, cvinta sună a tensiune stabilă, octava sună a casă. În trio de jazz le cânți de la rădăcină până le recunoști cu urechea.",
   hear:"Exemplul pleacă mereu de la rădăcină și sare la o distanță: <b>♭3</b> (G peste E — minorul), <b>5</b> (B peste E — scheletul), <b>octava</b>. Aceleași distanțe, alt acord sub ele, alt gust.",
   conceptTitle:"Patru distanțe care construiesc tot",
   concept:"<p>De la <b>E2</b> (coarda 6 liberă): <b>F♯2</b> e treapta a 2-a (fretul 2 — mișcare, vrea să continue), <b>G2</b> e terța minoră ♭3 (fretul 3 — spune „minor”), <b>G♯2</b> e terța majoră 3 (fretul 4 — spune „major”; un singur fret schimbă tot caracterul), <b>B2</b> e cvinta 5 (fretul 7 — stabilă, dar goală fără terță), <b>E3</b> e octava (coarda 4, fretul 2).</p><p>De la <b>A2</b> (coarda 5 liberă) aceleași gusturi: B2 (2), C3 (♭3), C♯3 (3), E3 (5), A3 (octava, coarda 3, fretul 2).</p><p>Regula de aur a unității: <b>terța decide major/minor, cvinta dă scheletul, octava dă casa</b>. Acordurile din Unitatea 2 sunt doar aceste distanțe puse împreună.</p>",
@@ -4002,7 +4013,7 @@ var GEN_LESSONS = [
   palette:"cinematic", varPalette:"ambient", bpm:76, style:"ambient", minutes:15,
   chords:[CH("Em(add9)",40,[52,55,59,66],[64,66]),CH("Cmaj7",36,[48,52,55,59],[60,59]),
           CH("G(add9)",43,[55,59,62,69],[67,69]),CH("D",38,[50,54,57,62],[62,66])],
-  lede:"Portativul intră <b>treptat și lipit de ce știi deja</b>: E și A din pozițiile de pe gât, recunoscute pe linii și spații, cu Clara, cinematic. Nu e o lecție de solfegiu — e aceeași hartă, desenată altfel.",
+  lede:"Portativul intră <b>treptat și lipit de ce știi deja</b>: E și A din pozițiile de pe gât, recunoscute pe linii și spații, cinematic. Nu e o lecție de solfegiu — e aceeași hartă, desenată altfel.",
   hear:"Exemplul cântă notele pe care le vei citi: <b>E3, G3, A3, B3</b> — ancorele și vecinii lor din registrul mijlociu. Fiecare are un loc fix pe portativ; azi le legi de locurile de pe gât pe care le știi deja.",
   conceptTitle:"Liniile și spațiile sunt pozițiile tale",
   concept:"<p>Chitara e instrument transpozitoriu: <b>sună o octavă mai jos decât e scris</b>. E3-ul tău (coarda 4, fretul 2) se scrie <b>E4 — prima linie</b> a portativului în cheia sol. G3 (coarda 3 liberă) se scrie pe <b>a doua linie</b>. A3 (coarda 3, fretul 2) stă în <b>al doilea spațiu</b>. B3 (coarda 2 liberă) e <b>a treia linie</b>.</p><p>Liniile, de jos în sus: <b>E–G–B–D–F</b>. Spațiile: <b>F–A–C–E</b>. Nu le memora ca pe o poezie: leagă fiecare de o poziție cântată — E pe linia 1 e E-ul tău de pe coarda 4, A în spațiul 2 e A-ul de pe coarda 3.</p><p>La pasul de cântat vezi nota pe portativ și numărul corzii; fretul îl găsești tu, din hartă. Ajutorul îți arată numele și poziția, dar întâi încearcă din citire.</p>",
@@ -4033,7 +4044,7 @@ GEN_LESSONS.push(
   palette:"funkrock", varPalette:"funk", bpm:94, style:"funk", minutes:15,
   chords:[CH("Em",40,[52,55,59,64],[64,59]),CH("G",43,[55,59,62,67],[67,62]),
           CH("Am",45,[57,60,64,69],[69,64]),CH("C",36,[48,52,55,60],[60,64])],
-  lede:"Intervalele din U1 se adună: <b>rădăcină + terță + cvintă = triadă</b>. Cu Bogdan, funk-rock, le arpegiezi pe seturi de corzi și auzi cum terța decide tot caracterul acordului.",
+  lede:"Intervalele din U1 se adună: <b>rădăcină + terță + cvintă = triadă</b>. Funk-rock: le arpegiezi pe seturi de corzi și auzi cum terța decide tot caracterul acordului.",
   hear:"Exemplul desface fiecare acord în cele trei note ale lui. <b>Em</b> și <b>Am</b> au terța minoră (♭3), <b>G</b> și <b>C</b> au terța majoră (3). Restul — rădăcina și cvinta — e scheletul comun.",
   conceptTitle:"Formula triadei și seturile de corzi",
   concept:"<p><b>Triadă majoră = 1–3–5</b> (G: G–B–D; C: C–E–G). <b>Triadă minoră = 1–♭3–5</b> (Em: E–G–B; Am: A–C–E). Un singur semiton la terță schimbă acordul din luminos în întunecat.</p><p>Pe gât, triadele trăiesc pe seturi de câte 3 corzi: Em pe corzile 4-3-2 (E3–G3–B3), G tot pe 4-3-2 mai sus (G3–B3–D4), Am pe 3-2-1 (A3–C4–E4), C pe 3-2-1 (C4–E4–G4). Nu memora desenele: numește funcția fiecărei note în timp ce o cânți — „rădăcină, terță, cvintă”.</p><p>Când arpegiezi, detecția verifică fiecare notă în ordine. Asta e și antrenamentul de aterizare din U3–U4: notele acordului sunt țintele sigure.</p>",
@@ -4060,7 +4071,7 @@ GEN_LESSONS.push(
   palette:"lofi", varPalette:"neosoul", bpm:80, style:"comp", minutes:15,
   chords:[CH("Em",40,[52,55,59,64],[64,59]),CH("Em/G",43,[52,55,59,64],[59,64]),
           CH("C",36,[48,52,55,60],[60,64]),CH("C/E",40,[52,55,60,64],[64,60])],
-  lede:"Același acord, altă notă în bas, altă senzație de mișcare. Cu Luna, lo-fi, auzi cum <b>Em → Em/G</b> urcă fără să schimbe acordul — trucul din spatele progresiilor care „curg”.",
+  lede:"Același acord, altă notă în bas, altă senzație de mișcare. Lo-fi: auzi cum <b>Em → Em/G</b> urcă fără să schimbe acordul — trucul din spatele progresiilor care „curg”.",
   hear:"Backing-ul cântă Em, apoi Em/G (basul pe G, terța), apoi C și C/E (basul pe E). Acordurile nu s-au schimbat; <b>linia de bas</b> s-a mișcat, și asta mișcă toată progresia.",
   conceptTitle:"Poziția fundamentală, inversiunea 1 și 2",
   concept:"<p><b>Poziție fundamentală:</b> rădăcina în bas (Em: E–G–B). <b>Inversiunea 1:</b> terța în bas (Em/G: G–B–E) — sună mai deschis, cere continuare. <b>Inversiunea 2:</b> cvinta în bas (Em/B: B–E–G) — instabilă, vrea să cadă înapoi.</p><p>Notația cu bară o spune direct: <b>C/E</b> = acordul C cu E în bas. Când vezi un slash chord în muzica artiștilor tăi, e aproape mereu o linie de bas compusă: E–F♯–G sau C–B–A, mișcare treptată sub acorduri simple.</p><p>Pe gât, inversiunile sunt aceleași trei note în altă ordine: Em (E3–G3–B3), Em/G (G3–B3–E4), Em/B (B3–E4–G4). Le cânți ca arpegii și numești basul.</p>",
@@ -4087,7 +4098,7 @@ GEN_LESSONS.push(
   palette:"ambient", varPalette:"cinematic", bpm:78, style:"ambient", minutes:15,
   chords:[CH("Em",40,[55,59,64,67],[64,67]),CH("C",36,[55,60,64,67],[64,67]),
           CH("G",43,[55,59,62,67],[62,67]),CH("D",38,[54,57,62,66],[62,66])],
-  lede:"Secretul acordurilor care curg: <b>fiecare voce se mișcă cât mai puțin</b>. Cu Sofia, ambient, urmărești vocea de sus prin Em–C–G–D și descoperi notele comune care leagă tot.",
+  lede:"Secretul acordurilor care curg: <b>fiecare voce se mișcă cât mai puțin</b>. Ambient: urmărești vocea de sus prin Em–C–G–D și descoperi notele comune care leagă tot.",
   hear:"Vocea de sus a exemplului: <b>E4 → E4 → D4 → D4</b>. La primele două acorduri nu se mișcă deloc — E e rădăcina lui Em și terța lui C. Asta e o <b>notă comună</b>, lipiciul progresiei.",
   conceptTitle:"Note comune și mișcare minimă",
   concept:"<p><b>Voice leading</b> = cum se mișcă fiecare notă a unui acord spre următorul. Regula practică: <b>păstrează notele comune, mișcă restul cu pași mici</b> (semiton sau ton).</p><p>Em (E–G–B) → C (C–E–G): E și G rămân, B urcă semiton la C. C → G (G–B–D): G rămâne, E coboară la D, C coboară la B. G → D (D–F♯–A): D rămâne, B coboară la A, G coboară semiton la F♯.</p><p>De asta voicing-urile bune nu sar pe gât: aceeași poziție, degete care se mișcă puțin. Când compui, întreabă întâi „ce rămâne?” și abia apoi „ce se mișcă?”.</p>",
@@ -4114,7 +4125,7 @@ GEN_LESSONS.push(
   palette:"synthwave", varPalette:"prog", bpm:90, style:"arp", minutes:15,
   chords:[CH("Em(add9)",40,[52,55,59,66],[66,64]),CH("Cadd9",36,[48,52,55,62],[62,64]),
           CH("G(add9)",43,[55,59,62,69],[69,67]),CH("Dsus4",38,[50,55,57,62],[62,57])],
-  lede:"Sunetul modern prog/fusion vine din <b>voicing-uri deschise și culori adăugate</b>: add9, sus4. Cu Daria, synthwave, le desprinzi notă cu notă și auzi diferența dintre „colorat” și „suspendat”.",
+  lede:"Sunetul modern prog/fusion vine din <b>voicing-uri deschise și culori adăugate</b>: add9, sus4. Synthwave: le desprinzi notă cu notă și auzi diferența dintre „colorat” și „suspendat”.",
   hear:"Em(add9) adaugă <b>F♯ (9)</b> peste triadă — terța rămâne, deci acordul e tot minor, doar mai deschis. Dsus4 înlocuiește terța cu <b>cvarta (G)</b> — acordul nu mai spune major sau minor și cere rezolvare spre F♯.",
   conceptTitle:"add9 vs sus: culoare sau suspensie",
   concept:"<p><b>add9</b> = triadă + treapta a 9-a (octava treptei a 2-a), fără septimă. Em(add9): E–G–B–<b>F♯</b>. Cadd9: C–E–G–<b>D</b>. G(add9): G–B–D–<b>A</b>. Terța rămâne, caracterul rămâne — culoarea se adaugă deasupra, ca o fereastră deschisă.</p><p><b>sus4</b> = cvarta înlocuiește terța. Dsus4: D–<b>G</b>–A. Fără terță, acordul plutește; rezolvarea G→F♯ (semiton în jos) e momentul muzical. <b>sus2</b> face același lucru cu treapta a 2-a.</p><p>Voicing-urile deschise lasă spațiu între note (rădăcina jos, culoarea sus) — de asta sună „mare” chiar și cu puține note, în stilul Ichika/Polyphia, fără să copiezi pe nimeni.</p>",
@@ -4141,7 +4152,7 @@ GEN_LESSONS.push(
   palette:"metalprog", varPalette:"prog", bpm:96, style:"drive", minutes:15,
   chords:[CH("Em",40,[52,55,59,64],[64,59]),CH("C",36,[48,52,55,60],[60,64]),
           CH("G",43,[55,59,62,67],[67,62]),CH("D",38,[50,54,57,62],[62,66])],
-  lede:"Em–C–G–D nu e o listă de acorduri, e o <b>poveste cu funcții</b>: acasă, lumină, respirație, împingere înapoi. Cu Mihai, prog-metal — distortion-ul din backing e intenționat și etichetat; chitara principală rămâne curată.",
+  lede:"Em–C–G–D nu e o listă de acorduri, e o <b>poveste cu funcții</b>: acasă, lumină, respirație, împingere înapoi. Prog-metal — distortion-ul din backing e intenționat și etichetat; chitara principală rămâne curată.",
   hear:"i–VI–III–VII în E minor: <b>Em</b> (acasă), <b>C</b> (lumina relativă), <b>G</b> (majorul relativ, respirația), <b>D</b> (împinge înapoi spre Em). Aceeași colecție de note naturale peste toate — funcția se schimbă, colecția nu.",
   conceptTitle:"Treptelor li se spune funcții",
   concept:"<p>În E minor natural, acordurile construite pe trepte sunt: <b>i</b> Em, <b>ii°</b> F♯dim, <b>III</b> G, <b>iv</b> Am, <b>v</b> Bm, <b>VI</b> C, <b>VII</b> D. Progresia i–VI–III–VII e scheletul a jumătate din muzica modernă melancolică — o auzi la artiștii tăi în zeci de variante ritmice.</p><p>Compoziția începe când alegi <b>unde aterizezi</b> la fiecare funcție: terța spune caracterul, rădăcina spune casa, culoarea (9, sus) spune stilul. Cu triadele, inversiunile, voice leading-ul și culorile din unitatea asta, ai toate piesele.</p><p>La variație compui finalul secțiunii: maxim 5 note pe măsură, pauză obligatorie, aterizare pe terță la schimbare.</p>",
@@ -4208,12 +4219,25 @@ GEN_LESSONS.push(checkpointLesson("u2-checkpoint","U2","U2 · Checkpoint","Check
 
 /* registrul cursului: lecția-prototip + lecțiile generice, în ordine;
    preview-ul avansat rămâne mereu deschis, în afara secvenței */
+/* autorul (autorii) din sursa lecției: "Ted Greene, Chord Chemistry + ..." */
+function srcAuthors(src0){
+  return String(src0 || "").split(" + ").map(function(part){
+    var i = part.indexOf(", ");
+    return i > 0 ? { name:part.slice(0, i), book:part.slice(i + 2) } : { name:part, book:"" };
+  });
+}
+function authorShort(src0){
+  var a = srcAuthors(src0)[0];
+  if (!a || !a.book) return "Recapitulare";
+  return a.name === "Al Di Meola" ? "Di Meola" : a.name.split(" ").pop();
+}
 var COURSE = [
   { id:"u1", unit:"U1", num:"U1 · Lecția 1", title:"Ancorele E și A", palette:"rhodes", minutes:15,
-    short:"Lecția-prototip: harta gâtului, cântată, nu memorată. Aici începi." }
+    author:"Govan", short:"Lecția-prototip: harta gâtului, cântată, nu memorată. Aici începi." }
 ].concat(GEN_LESSONS.map(function(l){
   return { id:l.id, unit:l.unit, num:l.num, title:l.title, palette:l.palette,
-           minutes:l.minutes, short:l.short, checkpoint:!!l.checkpoint };
+           minutes:l.minutes, short:l.short, checkpoint:!!l.checkpoint,
+           author:authorShort(l.src[0]) };
 }));
 function genLesson(id){
   return GEN_LESSONS.filter(function(l){ return l.id === id; })[0] || null;
@@ -4262,47 +4286,46 @@ function nextLessonId(){
     if (!progress.done[COURSE[i].id] && lessonUnlocked(COURSE[i].id)) return COURSE[i].id;
   return COURSE[COURSE.length - 1].id;
 }
-function teacherOfPalette(name){
-  var pal = PALETTES[name];
-  return pal ? (TEACHERS[pal.teacher] || TEACHERS.ilinca) : TEACHERS.ilinca;
-}
 function renderCourseMap(){
   var box = document.getElementById("courseMap");
   if (!box) return;
   var doneToday = (progress.today[todayKey()] || []).length;
   var totalDone = COURSE.filter(function(c){ return progress.done[c.id]; }).length;
-  var html = '<div class="session-bar"><div><b>Sesiunea de azi: 30 de minute</b> ' +
-    '<span class="muted">= 2 lecții × ~15 min, în zilele lucrătoare. Ai terminat azi ' +
-    doneToday + (doneToday === 1 ? " lecție" : " lecții") + " · progres total " +
-    totalDone + "/" + COURSE.length + ' lecții din tranșa 1 (U1+U2).</span></div>' +
-    '<button class="btn small" id="continueBtn" type="button">Continuă: ' +
-    esc(courseMeta(nextLessonId()).title) + " →</button></div>";
-  ["U1","U2"].forEach(function(unit){
-    html += '<div class="unit-head">' + (unit === "U1"
-      ? "Unitatea 1 · Harta gâtului — ancore, octave, note naturale, intervale, portativ treptat"
-      : "Unitatea 2 · Acorduri care sună a tine — triade, inversiuni, voice leading, culori, progresii") + "</div>";
-    html += '<div class="course-grid">' + COURSE.filter(function(c){ return c.unit === unit; }).map(function(c){
-      var tch = teacherOfPalette(c.palette);
-      var done = !!progress.done[c.id], unlocked = lessonUnlocked(c.id);
-      var current = state.lesson === c.id;
-      return '<div class="course-card' + (current ? " current" : "") + (done ? " done" : "") +
-        (!unlocked ? " locked" : "") + (c.checkpoint ? " checkpoint" : "") + '">' +
-        '<div class="cc-k">' + esc(c.num) + (done ? " · ✓ terminată" : (!unlocked ? " · 🔒 blocată" : "")) + "</div>" +
-        '<button type="button" class="cc-title" data-course="' + c.id + '"' + (unlocked ? "" : " disabled") + ">" +
-        esc(c.title) + "</button>" +
-        '<div class="cc-d">' + esc(c.short) + "</div>" +
-        '<div class="cc-meta"><span class="dot" style="background:' + tch.color + '"></span>' +
-        esc(tch.name) + " · " + esc(PALETTES[c.palette].label.split(" — ")[0]) + " · ~" + c.minutes + " min</div>" +
-        (!unlocked ? '<button type="button" class="cc-open" data-open-anyway="' + c.id + '">Deschid oricum</button>' : "") +
-        "</div>";
-    }).join("") + "</div>";
+  var next = courseMeta(nextLessonId());
+  var html = '<div class="rail-progress">' + totalDone + "/" + COURSE.length +
+    " lecții · azi " + doneToday + "/2</div>" +
+    '<div class="rail-bar"><i style="width:' + Math.round(totalDone / COURSE.length * 100) + '%"></i></div>' +
+    '<button class="btn continue-btn" id="continueBtn" type="button" title="Continuă: ' +
+    esc(next.title) + '"><span class="cb-icon">▶</span><span class="cb-label">Continuă: ' +
+    esc(next.title) + " →</span></button>";
+  function item(c, badge){
+    var done = !!progress.done[c.id], unlocked = lessonUnlocked(c.id);
+    var current = state.lesson === c.id;
+    return '<button type="button" class="rm-item' + (current ? " current" : "") +
+      (done ? " done" : "") + (!unlocked ? " locked" : "") +
+      (c.checkpoint ? " checkpoint" : "") + '" data-course="' + c.id + '"' +
+      (unlocked ? "" : " disabled") + ' title="' + esc(c.num + " — " + c.title) + '">' +
+      '<span class="rm-badge">' + (done ? "✓" : (!unlocked ? "🔒" : badge)) + "</span>" +
+      '<span class="rm-text"><span class="rm-title">' + esc(c.title) + "</span>" +
+      '<span class="rm-meta">' + esc(c.author) + " · ~" + c.minutes + " min</span></span></button>" +
+      (!unlocked ? '<button type="button" class="rm-open" data-open-anyway="' + c.id +
+        '">deschid oricum</button>' : "");
+  }
+  [["U1","Harta gâtului"],["U2","Acorduri care sună a tine"]].forEach(function(u){
+    html += '<div class="rm-unit"><span class="rm-full">' + u[0] + " · " + u[1] +
+      '</span><span class="rm-short">' + u[0] + "</span></div>";
+    var n = 0;
+    html += COURSE.filter(function(c){ return c.unit === u[0]; }).map(function(c){
+      return item(c, c.checkpoint ? "★" : ++n);
+    }).join("");
   });
-  html += '<div class="unit-head">Preview avansat · Unitatea 4/5 — mereu deschis, în afara secvenței</div>' +
-    '<div class="course-grid"><div class="course-card adv' + (state.lesson === "adv" ? " current" : "") + '">' +
-    '<div class="cc-k">Preview U4/U5 · frazare și compoziție</div>' +
-    '<button type="button" class="cc-title" data-course="adv">Note-țintă și note „greșite”</button>' +
-    '<div class="cc-d">Ținte peste acorduri care se schimbă, pauze obligatorii, final compus. Direcția jocului, de gustat oricând.</div>' +
-    '<div class="cc-meta"><span class="dot" style="background:' + TEACHERS.vlad.color + '"></span>Vlad · Fusion · ~15 min</div></div></div>';
+  html += '<div class="rm-unit"><span class="rm-full">Preview · U4/U5</span>' +
+    '<span class="rm-short">U4</span></div>' +
+    '<button type="button" class="rm-item' + (state.lesson === "adv" ? " current" : "") +
+    '" data-course="adv" title="Preview avansat — Note-țintă și note greșite">' +
+    '<span class="rm-badge">◆</span><span class="rm-text">' +
+    '<span class="rm-title">Note-țintă și note „greșite”</span>' +
+    '<span class="rm-meta">Govan + Gambale · ~15 min</span></span></button>';
   box.innerHTML = html;
   box.querySelectorAll("[data-course]").forEach(function(b){
     b.addEventListener("click", function(){ switchLesson(b.dataset.course); });
@@ -4965,9 +4988,7 @@ var LESSON_HEAD = {
       "<b>E (mi)</b> și <b>A (la)</b> pe corzile groase, le cânți pe ritm cu detecție reală prin Scarlett, " +
       "apoi termini riff-ul în felul tău. ~12 minute, o singură idee a ta la final.",
     docTitle: "Guitar Theory Lessons — Ancorele E și A",
-    verify: "La lecția asta verifici: <b>detecția</b> recunoaște notele " +
-      "(inclusiv coarda B joasă la 7 corzi, fără confuzii de octavă), <b>latența</b> se simte imediată " +
-      "și ai simțit că <b>ai cântat</b>, nu că ai dat un test. Sesiunea de azi: lecția asta + încă una = ~30 de minute."
+    authors: [["Guthrie Govan","Creative Guitar 1"],["Ted Greene","Chord Chemistry"],["Mick Goodrick","The Advancing Guitarist"],["Al Di Meola","A Guide to Chords, Scales & Arpeggios"]],
   },
   adv: {
     tag: "Preview avansat · Unitatea 4/5 · Frazare și compoziție",
@@ -4977,34 +4998,62 @@ var LESSON_HEAD = {
       "max 5 note pe măsură, pauze obligatorii și un final compus de tine cu o notă „greșită” rezolvată cromatic. " +
       "Progresul din U1 rămâne neatins.",
     docTitle: "Guitar Theory Lessons — Preview avansat U4/U5",
-    verify: "În preview verifici direcția, nu nivelul: <b>țintele</b> se aud ca muzică, " +
-      "<b>pauzele</b> te fac să spui mai mult cu mai puține note și nota „greșită” devine <b>intenție</b> " +
-      "când o rezolvi. Detecția verifică doar țintele la schimbarea acordului, nu fiecare notă rapidă."
+    authors: [["Guthrie Govan","Creative Guitar II"],["Frank Gambale","Improvisation Made Easier"],["Ted Greene","Chord Chemistry"],["Mick Goodrick","The Advancing Guitarist"]],
   }
 };
 function lessonHead(id){
   var lesson = genLesson(id);
   if (lesson){
-    var tch = teacherOfPalette(lesson.palette);
     return {
       tag: lesson.num + " · " + (lesson.unit === "U1" ? "Harta gâtului" : "Acorduri care sună a tine") +
            (lesson.checkpoint ? " · Checkpoint" : ""),
       title: esc(lesson.title),
       lede: lesson.lede,
-      docTitle: "Guitar Theory Lessons — " + lesson.title,
-      verify: "La lecția asta verifici: <b>țintele exacte</b> (octavă + coardă + fret) se găsesc fără numărat de la zero, " +
-        "<b>constrângerea anti-robot</b> te face să spui mai mult cu mai puține note și <b>ideea salvată</b> sună a ta. " +
-        "Profesorul lecției: <b>" + tch.name + "</b> (" + tch.role + "), paleta Auto din mixer."
+      docTitle: "Guitar Theory Lessons — " + lesson.title
     };
   }
   return LESSON_HEAD[id] || LESSON_HEAD.u1;
+}
+/* Profesorul lecției = autorul cărții din care vine conceptul; la lecțiile
+   din mai multe cărți îi listăm pe toți contribuitorii. Sursa exactă
+   (capitol + concept) rămâne sub fiecare exercițiu, în srcFooter. */
+function authorLineHTML(){
+  var lesson = genLesson(state.lesson);
+  var authors = lesson
+    ? srcAuthors(lesson.src[0]).map(function(a){ return [a.name, a.book]; })
+    : (LESSON_HEAD[state.lesson] || LESSON_HEAD.u1).authors;
+  var withBook = authors.filter(function(a){ return a[1]; });
+  var html;
+  if (!withBook.length){
+    html = "Recapitulare din lecțiile unității — sursele complete, sub fiecare pas.";
+  } else {
+    if (withBook.length > 2){
+      /* lecție din mai multe cărți: autorul principal + contribuțiile,
+         sursa exactă a fiecărui pas e sub exercițiu */
+      html = "Predă: <b>" + esc(withBook[0][0]) + "</b> — concept din <i>" +
+        esc(withBook[0][1]) + "</i> · contribuții: " +
+        withBook.slice(1).map(function(a){
+          return esc(a[0] === "Al Di Meola" ? "Di Meola" : a[0].split(" ").pop());
+        }).join(", ") + " (sursa exactă sub fiecare pas)";
+    } else {
+      html = "Predă: " + withBook.map(function(a, i){
+        return (i ? "cu " : "") + "<b>" + esc(a[0]) + "</b> — " +
+          (i ? "" : "concept din ") + "<i>" + esc(a[1]) + "</i>";
+      }).join(" · ");
+    }
+    var extra = authors.filter(function(a){ return !a[1]; });
+    if (extra.length) html += " · " + extra.map(function(a){ return esc(a[0]); }).join(" · ");
+  }
+  return html + '<span class="palette-line" id="paletteLine"></span>';
 }
 function renderHeader(){
   var head = lessonHead(state.lesson);
   document.getElementById("unitTag").textContent = head.tag;
   document.getElementById("lessonTitle").innerHTML = head.title;
   document.getElementById("lessonLede").innerHTML = head.lede;
-  document.getElementById("sideVerify").innerHTML = head.verify;
+  document.getElementById("authorLine").innerHTML = authorLineHTML();
+  var tb = document.getElementById("topbarTitle");
+  if (tb) tb.textContent = head.tag.split(" · ").slice(0, 2).join(" · ");
   document.title = head.docTitle;
 }
 function stopAllLoops(){
@@ -5033,11 +5082,20 @@ function savedStep(id){
   if (id === "adv") return adv.step;
   return gs(id).step;
 }
+function anchorStage(){
+  /* exercițiul sus, imediat sub bara de pași sticky — fără scroll înapoi */
+  var stage = document.getElementById("stage");
+  var bar = document.getElementById("stepbar");
+  var topbar = document.querySelector(".topbar");
+  var offset = (bar ? bar.offsetHeight : 0) +
+    (topbar && getComputedStyle(topbar).display !== "none" ? topbar.offsetHeight : 0) + 6;
+  var y = stage.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+}
+function closeRail(){ document.getElementById("shell").classList.remove("rail-open"); }
 function switchLesson(lesson){
-  if (state.lesson === lesson){
-    document.querySelector(".lesson-head").scrollIntoView({ behavior:"smooth" });
-    return;
-  }
+  closeRail();
+  if (state.lesson === lesson){ anchorStage(); return; }
   stopAllLoops();
   state.lesson = lesson;
   progress.last = lesson; saveProgress();
@@ -5063,6 +5121,9 @@ function renderStepsNav(){
   nav.querySelectorAll("[data-step]").forEach(function(b){
     b.addEventListener("click", function(){ goStep(+b.dataset.step); });
   });
+  var prog = document.getElementById("stepProgress");
+  if (prog) prog.style.width =
+    (done.filter(Boolean).length / meta.length * 100) + "%";
 }
 function renderStep(i, keepScroll){
   state.step = i;
@@ -5080,47 +5141,13 @@ function renderStep(i, keepScroll){
     });
   });
   renderStepsNav();
-  if (!keepScroll) window.scrollTo({ top:0, behavior:"smooth" });
+  if (!keepScroll) anchorStage();
 }
 function goStep(i){
   if (i < 0 || i > 4) return;
   stopAllLoops();
   renderStep(i, false);
 }
-
-/* ============================== strategia: cărți + unități ============================== */
-var BOOKS = [
-  { who:"Guthrie Govan", title:"Creative Guitar 1", unit:"Coloana U1–U3",
-    body:"Singura care pornește de la teoria de bază aplicată pe gât: „Theory Without Tears”, „Scales and Chords”, backing tracks. La noi numele vine după sunet, nu înainte." },
-  { who:"Guthrie Govan", title:"Creative Guitar II", unit:"Mai ales U6 · trei capitole mai devreme",
-    body:"Tehnică avansată în context. „The 'Wrong' Notes”, „New Chordal Ideas” și „Approaching New Scales” hrănesc teoria devreme; restul intră când tehnica servește fraza." },
-  { who:"Ted Greene", title:"Chord Chemistry", unit:"Referință U2, nu curs",
-    body:"Dicționar de acorduri și voice leading. Îl folosim ca listă de verificare „am acoperit tot?” — în joc intră întâi triadele și mișcarea vocilor, nu tabelele." },
-  { who:"Frank Gambale", title:"Improvisation Made Easier", unit:"U3, reordonat",
-    body:"Ideea valoroasă e legătura scală ↔ acordurile ei. Ordinea noastră: Aeolian, Dorian, Ionian întâi; Mixolydian, Lydian, Phrygian ca culori; exoticul târziu, doar dacă trage urechea." },
-  { who:"Frank Gambale", title:"Technique Book 1 + 2", unit:"U6, selectiv — sweep inclus",
-    body:"Economy picking și eficiența mișcării. Sweep-ul intră (decizie fixată), dar în context muzical: arpegii care aterizează pe ținte, nu viteză de dragul vitezei." },
-  { who:"Mick Goodrick", title:"The Advancing Guitarist", unit:"U1, U4, U5 — antidotul anti-robot",
-    body:"Gândire creativă și studiu construit de tine: o singură coardă, puține note, pauze obligatorii, aceeași idee în alt ritm sau alt final. Constrângerea care te face să spui ceva." },
-  { who:"Al Di Meola", title:"A Guide to Chords, Scales & Arpeggios", unit:"U2–U4, precizie",
-    body:"Ritm, acuratețe, arpegii curate. Intră ca disciplină a aterizării: nota-țintă la timp, articulată clar — diferența dintre „pe grid” și „cu intenție”." }
-];
-var UNITS = [
-  { u:"U1", t:"Harta gâtului", d:"Ancore, octave, note naturale, intervale ca sunete, portativ treptat lipit de poziții. Construită — tranșa 1.", now:true },
-  { u:"U2", t:"Acorduri care sună a tine", d:"Triade, inversiuni, voice leading, voicing-uri deschise add9/sus, funcții de progresie. Construită — tranșa 1.", now:true },
-  { u:"U3", t:"Scale ca sunete", d:"Moduri ca culori peste acorduri (Aeolian, Dorian, Ionian întâi), note-țintă la schimbare. Tranșa următoare." },
-  { u:"U4", t:"Frazare anti-robot", d:"Motive, pauze, ritm și subdiviziune, nota „greșită” rezolvată. Preview jucabil mai sus." },
-  { u:"U5", t:"Compoziție ghidată", d:"Riff + melodie, secțiuni, dezvoltare de motiv, forma piesei tale." },
-  { u:"U6", t:"Tehnici în context", d:"Sweep picking, tapping melodic, hybrid/selective/economy picking — toate în frază, pe ținte." }
-];
-document.getElementById("booksGrid").innerHTML = BOOKS.map(function(b){
-  return '<div class="book"><div class="who">' + esc(b.who) + "</div><h3>" + esc(b.title) +
-    "</h3><p>" + esc(b.body) + '</p><div class="unit">' + esc(b.unit) + "</div></div>";
-}).join("");
-document.getElementById("unitsGrid").innerHTML = UNITS.map(function(u, i){
-  return '<div class="unit-card' + (u.now ? " now" : "") + '"><div class="u">' + u.u +
-    (u.now ? " · construită" : "") + '</div><div class="t">' + esc(u.t) + "</div><p>" + esc(u.d) + "</p></div>";
-}).join("");
 
 /* ============================== controale globale ============================== */
 /* lecțiile se aleg din harta cursului (renderCourseMap leagă butoanele) */
@@ -5151,6 +5178,31 @@ document.getElementById("manualBtn").addEventListener("click", function(){
   updateManualUI();
   refreshStageMode();
 });
+/* roadmap pliabil (desktop) / drawer (mobil); starea rămâne pe dispozitiv */
+(function(){
+  var shell = document.getElementById("shell");
+  try {
+    if (localStorage.getItem("guitar-rail-folded") === "1") shell.classList.add("folded");
+  } catch(e){}
+  function syncToggle(){
+    document.getElementById("railToggle").textContent =
+      shell.classList.contains("folded") ? "›" : "‹";
+  }
+  syncToggle();
+  document.getElementById("railToggle").addEventListener("click", function(){
+    if (window.innerWidth <= 980){ closeRail(); return; }
+    shell.classList.toggle("folded");
+    try {
+      localStorage.setItem("guitar-rail-folded",
+        shell.classList.contains("folded") ? "1" : "0");
+    } catch(e){}
+    syncToggle();
+  });
+  document.getElementById("menuBtn").addEventListener("click", function(){
+    shell.classList.add("rail-open");
+  });
+  document.getElementById("railBackdrop").addEventListener("click", closeRail);
+})();
 /* pornire: reluăm lecția unde ai rămas (dacă e deblocată), altfel următoarea */
 state.lesson = (progress.last && lessonUnlocked(progress.last)) ? progress.last : nextLessonId();
 renderCourseMap();
