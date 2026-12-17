@@ -1,0 +1,2783 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Guitar Theory Lessons — Unitatea 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0e12; --panel:#14171e; --panel2:#191d26; --line:#262c38; --line2:#333b4b;
+    --ink:#eef1f6; --muted:#9aa5b5; --faint:#6b7688;
+    --amber:#f0a832; --amber-dim:#8a6420; --teal:#2dd4bf; --teal-dim:#14532d;
+    --red:#f26d6d; --green:#4ade80; --violet:#a78bfa;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button{font:inherit;cursor:pointer;min-height:2.25rem}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:1240px;margin:0 auto;padding:12px 20px 64px}
+
+  /* ---------- header ---------- */
+  .lesson-head{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between;
+    padding:6px 0 10px;border-bottom:1px solid var(--line)}
+  .unit-tag{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+  h1{margin:2px 0 4px;font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+  h1 .thin{color:var(--muted);font-weight:500}
+  .lede{margin:0;color:var(--muted);max-width:78ch;font-size:15px}
+  .lede b{color:var(--ink)}
+  .head-meta{display:flex;gap:10px;flex-wrap:wrap}
+  .meta-chip{border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .meta-chip b{color:var(--ink)}
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+  .seg button{background:transparent;border:0;color:var(--muted);padding:7px 16px;font-weight:600;font-size:14px}
+  .seg button.on{background:var(--amber);color:#171106}
+
+  /* ---------- steps nav ---------- */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+  .step-btn{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    color:var(--muted);padding:8px 12px;display:flex;gap:10px;align-items:flex-start}
+  .step-btn .n{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;width:24px;height:24px;flex:0 0 24px;
+    border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--faint)}
+  .step-btn .t{font-weight:700;color:var(--ink);font-size:15px;line-height:1.25}
+  .step-btn .d{font-size:12.5px;line-height:1.35}
+  .step-btn.on{border-color:var(--amber);background:var(--panel2)}
+  .step-btn.on .n{background:var(--amber);border-color:var(--amber);color:#171106}
+  .step-btn.done .n{background:var(--teal-dim);border-color:var(--teal);color:var(--teal)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:520px;min-width:0}
+  .side{min-width:0}
+  .step-btn{min-width:0}
+  .tabbox{max-width:100%}
+  .stage h2{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .stage .sub{color:var(--muted);margin:0 0 18px;max-width:68ch}
+  .stage .sub b{color:var(--ink)}
+  .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;align-self:start}
+  .side .card{padding:12px 14px}
+  .side .card .hint{font-size:12.5px;line-height:1.4}
+  .side .card h3{font-size:15px}
+  .tuner .note.held{opacity:.45}
+  .tuner{padding:4px 0 0}
+  .tuner .freq{margin-top:1px}
+  .cents{margin:8px 6px 2px}
+  .tuner .note{font-size:34px}
+  .tabbox.dim-hl .hl{color:#c9d3e4;font-weight:400}
+  .seq{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+  .seq-step{border:1px solid var(--line2);border-radius:12px;padding:10px 14px;min-width:128px;background:var(--panel)}
+  .seq-step .sn{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+  .seq-step .big{font-size:30px;font-weight:800;line-height:1.15}
+  .seq-step .where2{font-size:13px;color:var(--muted)}
+  .seq-step.now{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,168,50,.25)}
+  .seq-step.done{border-color:var(--teal)} .seq-step.done .big{color:var(--teal)}
+  .seq-arrow{align-self:center;color:var(--faint);font-size:20px}
+  .phase-label{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);text-align:center;margin-top:10px}
+  .verify-strip{margin-top:18px}
+  @media (max-width:980px){ .side{position:static} }
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .card h3{margin:0 0 4px;font-size:16px;font-weight:800}
+  .card .hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .src{margin-top:20px;padding-top:12px;border-top:1px dashed var(--line2);
+    font-size:12px;color:var(--faint);line-height:1.55}
+  .src b{color:var(--muted);font-weight:600}
+
+  .btn{background:var(--amber);color:#171106;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:15px}
+  .btn:hover{filter:brightness(1.07)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+  .btn.teal{background:var(--teal);color:#04231e}
+  .btn.small{padding:8px 14px;font-size:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row.between{justify-content:space-between}
+  .nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+
+  /* ---------- fretboard ---------- */
+  .fb-wrap{margin:16px 0 6px}
+  .fb{display:grid;gap:0;background:linear-gradient(180deg,#1d212b,#171b23);border:1px solid var(--line2);
+    border-radius:12px;padding:14px 10px 8px;overflow:hidden}
+  .fb-row{display:grid;align-items:center}
+  .fb-cell{position:relative;height:34px;display:grid;place-items:center;border-right:2px solid #3a4254;min-width:0}
+  .fb-cell.nut{border-right:4px solid #c8cfdb}
+  .fb-cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#4a5468;transform:translateY(-50%)}
+  .fb-cell.thick::before{height:3px;background:#5b677e}
+  .fb-note{position:relative;z-index:1;width:29px;height:27px;border-radius:50%;display:grid;place-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:transparent;background:transparent;border:0;padding:0;min-height:27px}
+  .fb-note.show-e{background:var(--amber);color:#171106}
+  .fb-note.show-a{background:var(--teal);color:#04231e}
+  .fb-note.show-target{background:var(--violet);color:#1c1033;box-shadow:0 0 0 3px rgba(167,139,250,.35)}
+  .fb-note.show-plain{background:#2a3140;color:var(--muted)}
+  .fb-note.clickable:hover{background:#39435a;color:var(--ink)}
+  .fb-label{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);text-align:right;padding-right:8px;white-space:nowrap}
+  .fb-frets{display:grid;margin-top:2px}
+  .fb-frets span{text-align:center;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);position:relative;padding-top:8px}
+  .fb-frets span.inlay::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:6px;height:6px;border-radius:50%;background:#4a5468}
+  .fb-frets span.inlay2::before{box-shadow:-9px 0 0 #4a5468,9px 0 0 #4a5468}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+
+  .tabbox{background:#0a0c10;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+  .tabbox pre{margin:0;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65;color:#c9d3e4;white-space:pre}
+  .tabbox .hl{color:var(--amber);font-weight:700}
+
+  /* ---------- loop / beat ---------- */
+  .beatbar{display:flex;gap:5px;margin:14px 0 4px}
+  .beatbar i{flex:1;height:8px;border-radius:4px;background:#232936}
+  .beatbar i.on{background:var(--amber)}
+  .beatbar i.bar-start{background:#39435a}
+  .beatbar i.bar-start.on{background:var(--teal)}
+  .big-note{font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1;letter-spacing:-.02em}
+  .prompt-card{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:22px;text-align:center}
+  .prompt-card .where{color:var(--muted);font-size:17px;margin-top:8px}
+  .prompt-card .where b{color:var(--ink)}
+  .feedback{min-height:30px;font-weight:700;font-size:17px;text-align:center;margin-top:14px}
+  .feedback.ok{color:var(--green)} .feedback.bad{color:var(--red)} .feedback.info{color:var(--muted)}
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{flex:1;min-width:120px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .v{font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:700}
+  .stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .progress-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 2px;flex-wrap:wrap}
+  .progress-dots i{width:26px;height:8px;border-radius:4px;background:#232936}
+  .progress-dots i.done{background:var(--teal)} .progress-dots i.now{background:var(--amber)}
+
+  /* ---------- audio panel ---------- */
+  select,input[type=text]{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line2);
+    border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;min-height:2.5rem}
+  .tuner{text-align:center;padding:14px 0 6px}
+  .tuner .note{font-size:52px;font-weight:800;line-height:1;font-family:"JetBrains Mono",monospace}
+  .tuner .note small{font-size:24px;color:var(--muted)}
+  .tuner .freq{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:13px;margin-top:4px}
+  .cents{position:relative;height:10px;background:#232936;border-radius:5px;margin:14px 6px 4px}
+  .cents::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--faint)}
+  .cents i{position:absolute;top:1px;width:8px;height:8px;border-radius:50%;background:var(--amber);left:50%;transform:translateX(-50%)}
+  .cents-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);font-family:"JetBrains Mono",monospace;padding:0 2px}
+  .level{height:8px;background:#232936;border-radius:4px;overflow:hidden;margin:10px 0 4px}
+  .level i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red));transition:width .05s linear}
+  .kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--muted)} .kv .v{font-family:"JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+  .pill.ok{background:rgba(74,222,128,.14);color:var(--green)}
+  .pill.warn{background:rgba(240,168,50,.15);color:var(--amber)}
+  .pill.off{background:#232936;color:var(--faint)}
+  .alert{border:1px solid var(--amber-dim);background:rgba(240,168,50,.08);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+  .alert b{color:var(--amber)}
+  .alert ol{margin:8px 0 4px;padding-left:20px}
+  .alert li{margin:4px 0}
+  .alert .errname{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--red);word-break:break-word}
+  .chan-seg{display:flex;width:100%}
+  .chan-seg button{flex:1;padding:7px 4px;font-size:13px}
+  .level-row{display:grid;grid-template-columns:64px 1fr 52px;gap:8px;align-items:center;margin:6px 0 0;
+    font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+  .level-row .level{margin:0}
+  .level-row output{text-align:right;color:var(--faint)}
+  .level-row.active{color:var(--teal)}
+  .diag{margin-top:12px;border-top:1px dashed var(--line2);padding-top:8px}
+  .diag h4{margin:0 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .diag .kv .v{white-space:normal;word-break:break-word;max-width:62%}
+  .diag .attempts{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);
+    margin:6px 0 0;padding-left:16px;line-height:1.6;word-break:break-word}
+
+  /* ---------- ideas / strategy ---------- */
+  .idea{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:var(--panel2)}
+  .idea .notes{font-family:"JetBrains Mono",monospace;font-size:14px;color:#c9d3e4;word-break:break-word;margin:6px 0}
+  .idea .when{font-size:12.5px;color:var(--faint)}
+  .capture-notes{font-family:"JetBrains Mono",monospace;font-size:16px;min-height:52px;background:#0a0c10;
+    border:1px dashed var(--line2);border-radius:12px;padding:14px;color:#c9d3e4;word-break:break-word}
+  .capture-notes .empty{color:var(--faint);font-family:"Archivo",sans-serif;font-size:14.5px}
+  section.block{margin-top:34px}
+  section.block>h2{font-size:24px;font-weight:800;margin:0 0 6px}
+  section.block>.sub{color:var(--muted);margin:0 0 16px;max-width:78ch}
+  .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .book{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .book .who{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  .book h3{margin:3px 0 6px;font-size:16.5px}
+  .book p{margin:0;color:var(--muted);font-size:14px}
+  .book .unit{margin-top:10px;font-size:12.5px;color:var(--teal);font-weight:700}
+  .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
+  .unit-card .u{font-family:"JetBrains Mono",monospace;color:var(--amber);font-size:12px;font-weight:700}
+  .unit-card .t{font-weight:700;margin:2px 0 4px}
+  .unit-card p{margin:0;font-size:13px;color:var(--muted)}
+  .unit-card.now{border-color:var(--amber)}
+  .criteria{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+  .crit{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .crit .q{font-weight:700;margin-bottom:10px;font-size:15px}
+  .crit .opts{display:flex;gap:6px}
+  .crit .opts button{flex:1;background:transparent;border:1px solid var(--line2);color:var(--muted);
+    border-radius:8px;padding:8px 4px;font-weight:600;font-size:13.5px}
+  .crit .opts button.on{background:var(--teal);border-color:var(--teal);color:#04231e}
+  .hidden{display:none!important}
+  .mix-row{display:grid;grid-template-columns:104px 1fr 34px;gap:10px;align-items:center;margin:4px 0;font-size:13px;color:var(--muted)}
+  .mix-row output{font-family:"JetBrains Mono",monospace;text-align:right;color:var(--ink);font-size:12px}
+  .mix-row input[type=range]{width:100%;accent-color:var(--amber);min-height:24px;cursor:pointer}
+
+  /* ---------- alegerea lecției + lecția avansată ---------- */
+  .lesson-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 8px}
+  .lesson-btn{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    color:var(--muted);padding:9px 14px}
+  .lesson-btn .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .lesson-btn .t{display:block;font-weight:800;color:var(--ink);font-size:16px;margin:1px 0}
+  .lesson-btn .d{display:none}
+  .lesson-btn.on{border-color:var(--amber);background:var(--panel2)}
+  .lesson-btn.on .k{color:var(--amber)}
+  .lesson-btn.adv.on{border-color:var(--violet)}
+  .lesson-btn.adv.on .k{color:var(--violet)}
+  .badge-adv{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;
+    background:rgba(167,139,250,.16);color:var(--violet);vertical-align:2px;margin-left:8px;white-space:nowrap}
+  .chord-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+  .chord-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;min-width:0}
+  .chord-card .rn{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.1em}
+  .chord-card .cn{font-weight:800;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+  .chord-card .fn{font-size:12.5px;color:var(--muted);line-height:1.35}
+  .chord-card.on{border-color:var(--violet);background:#201a33}
+  .chord-card.on .cn{color:var(--violet)}
+  .adv-progress{height:8px;background:#232936;border-radius:4px;overflow:hidden;margin:10px 0 4px}
+  .adv-progress i{display:block;height:100%;width:0;background:var(--violet);transition:width .12s linear}
+  .target-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .target-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center;min-width:0}
+  .target-card .ch{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+  .target-card .big{font-size:34px;font-weight:800;line-height:1.15}
+  .target-card .role{font-size:12.5px;color:var(--muted)}
+  .target-card .st{font-size:12.5px;font-weight:700;margin-top:6px;color:var(--faint)}
+  .target-card.now{border-color:var(--amber)}
+  .target-card.now .st{color:var(--amber)}
+  .target-card.hit{border-color:var(--teal)}
+  .target-card.hit .st{color:var(--teal)}
+  .target-card.missed{opacity:.55;border-color:var(--red)}
+  .target-card.missed .st{color:var(--red)}
+  .target-card.over .cnt{color:var(--red);font-weight:700}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .chip{border:1px solid var(--line2);border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .chip.ok{border-color:var(--teal);color:var(--teal)}
+  .chip.ok b{color:var(--teal)}
+  .chip.warn{border-color:var(--amber);color:var(--amber)}
+  .explain-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .explain-box p{margin:0;color:var(--muted)}
+  .explain-box p b{color:var(--ink)}
+  .func-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;font-size:14px}
+  .func-chip{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:7px 12px}
+  .func-chip b{color:var(--violet)}
+  .func-arrow{color:var(--faint)}
+  .fb-note.show-root{background:var(--amber);color:#171106}
+  .fb-note.show-third{background:var(--teal);color:#04231e}
+  .fb-note.show-seventh{background:var(--violet);color:#1c1033}
+  .fb-note.show-fifth{background:#334155;color:#cbd5e1}
+  .fb-note.show-color{background:transparent;border:2px solid #f472b6;color:#f9a8d4;font-size:10px}
+  .idea .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;margin-left:8px;vertical-align:2px}
+  .idea .tag.u1{background:rgba(240,168,50,.15);color:var(--amber)}
+  .idea .tag.adv{background:rgba(167,139,250,.16);color:var(--violet)}
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr}
+    .side{position:static;order:0}
+    .steps{grid-template-columns:repeat(5,1fr);gap:6px}
+    .step-btn{flex-direction:column;gap:6px;padding:8px}
+    .step-btn .t{font-size:12.5px;overflow-wrap:anywhere}
+    .step-btn .t{font-size:12.5px;overflow-wrap:anywhere}
+    .step-btn .d{display:none}
+    .lesson-switch{grid-template-columns:1fr}
+    .chord-row,.target-grid{grid-template-columns:repeat(2,1fr)}
+    .stage{padding:18px;min-height:0}
+    .wrap{padding:14px 12px 48px}
+    .tabbox{padding:10px 8px}
+    .tabbox pre{font-size:9.5px}
+    .fb-note{width:22px;height:22px;font-size:10px}
+    .fb-cell{height:30px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lesson-switch" role="group" aria-label="Alege lecția">
+    <button type="button" class="lesson-btn on" data-lesson="u1">
+      <span class="k">Drumul de la 0 · Unitatea 1</span>
+      <span class="t">Ancorele E și A</span>
+      <span class="d">Lecția-prototip de bază: harta gâtului, cântată, nu memorată. Aici începi.</span>
+    </button>
+    <button type="button" class="lesson-btn adv" data-lesson="adv">
+      <span class="k">Preview avansat · Unitatea 4/5</span>
+      <span class="t">Note-țintă și note „greșite”</span>
+      <span class="d">Cum va arăta mai târziu: ținte peste acorduri care se schimbă, pauze obligatorii, fraza ta. Doar de gustat acum.</span>
+    </button>
+  </div>
+
+  <header class="lesson-head">
+    <div>
+      <div class="unit-tag" id="unitTag">Unitatea 1 · Harta gâtului · Lecția-prototip</div>
+      <h1 id="lessonTitle">Ancorele E și A <span class="thin">— fără tabel de memorat</span></h1>
+      <p class="lede" id="lessonLede">Ureche → chitară → nume. Auzi un riff în E minor, găsești unde locuiesc
+        <b>E (mi)</b> și <b>A (la)</b> pe corzile groase, le cânți pe ritm cu detecție reală prin Scarlett,
+        apoi termini riff-ul în felul tău. ~12 minute, o singură idee a ta la final.</p>
+    </div>
+    <div class="head-meta">
+      <span class="meta-chip">Acordaj: <b>standard</b></span>
+      <div class="seg" role="group" aria-label="Număr de corzi">
+        <button id="str6" class="on" type="button">6 corzi</button>
+        <button id="str7" type="button">7 corzi</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="steps" id="stepsNav" aria-label="Pașii lecției"></nav>
+
+  <div class="grid">
+    <main class="stage" id="stage" aria-live="polite"></main>
+
+    <aside class="side">
+      <div class="card" id="mixCard">
+        <h3>Mixer — backing + chitară</h3>
+        <p class="hint" style="margin-bottom:4px"><b>Chitara principală</b> = riff-ul / exemplele jocului
+          (chitara ta o auzi prin Neural DSP / Ableton).</p>
+        <div class="mix-row"><label for="mixMaster">Master</label><input class="mix-slider" id="mixMaster" data-bus="master" type="range" min="0" max="100" value="90"><output>90</output></div>
+        <div class="mix-row"><label for="mixGuitar"><b style="color:var(--ink)">Chitară principală</b></label><input class="mix-slider" id="mixGuitar" data-bus="guitar" type="range" min="0" max="100" value="90"><output>90</output></div>
+        <div class="mix-row"><label for="mixKeys">Pian electric</label><input class="mix-slider" id="mixKeys" data-bus="keys" type="range" min="0" max="100" value="85"><output>85</output></div>
+        <div class="mix-row"><label for="mixPad">Pad</label><input class="mix-slider" id="mixPad" data-bus="pad" type="range" min="0" max="100" value="70"><output>70</output></div>
+        <div class="mix-row"><label for="mixBass">Bas</label><input class="mix-slider" id="mixBass" data-bus="bass" type="range" min="0" max="100" value="90"><output>90</output></div>
+        <div class="mix-row"><label for="mixDrums">Tobe</label><input class="mix-slider" id="mixDrums" data-bus="drums" type="range" min="0" max="100" value="85"><output>85</output></div>
+        <div class="row" style="margin-top:6px"><button class="btn ghost small" id="mixReset" type="button">Resetează mixajul</button></div>
+      </div>
+      <div class="card" id="audioCard">
+        <h3>Intrare chitară — Scarlett</h3>
+        <p class="hint" style="margin-bottom:8px">Semnal <b>clean / DI</b>. Detecția merge <b>local (localhost)</b>;
+          în Muse / pe linkul public microfonul e blocat de cadru.</p>
+        <div class="row">
+          <button class="btn small" id="micBtn" type="button">Pornește intrarea</button>
+          <span class="pill off" id="micState">oprită</span>
+          <button class="btn ghost small" id="manualBtn" type="button">Mod manual</button>
+        </div>
+        <div style="margin-top:10px">
+          <div class="seg chan-seg" role="group" aria-label="Canal de intrare">
+            <button type="button" data-chan="auto" class="on">Auto</button>
+            <button type="button" data-chan="0">Input 1</button>
+            <button type="button" data-chan="1">Input 2</button>
+          </div>
+        </div>
+        <div class="level" aria-hidden="true"><i id="levelBar"></i></div>
+        <div class="tuner">
+          <div class="note" id="tunerNote">—</div>
+          <div class="freq" id="tunerFreq">pornește intrarea, apoi cântă o notă singură, clean</div>
+          <div class="cents"><i id="centsDot"></i></div>
+          <div class="cents-labels"><span>−50¢</span><span>0</span><span>+50¢</span></div>
+        </div>
+        <div class="alert hidden" id="micError"></div>
+      </div>
+
+    </aside>
+  </div>
+
+  <div class="card verify-strip">
+    <h3>Cum verifici prototipul</h3>
+    <p class="hint" style="margin-bottom:0" id="sideVerify"></p>
+  </div>
+
+  <section class="block" id="strategy">
+    <h2>Strategia, regândită pe toate cele opt cărți</h2>
+    <p class="sub">Cărțile dau harta: domeniile, ordinea și accentul. Exercițiile din joc sunt originale,
+      construite pe același concept și aceeași dificultate, dar în context muzical — peste loop-uri, cu detecție,
+      în tonalitățile în care cânți tu. Sub fiecare exercițiu găsești sursa mică, ca să poți verifica oricând
+      ce a fost preluat și ce a fost creat. Ordinea din cărți <b>nu</b> e ordinea din joc:
+      Gambale presupune modurile știute și începe cu Mixolydian — la tine intră întâi Aeolian, Dorian, Ionian.
+      Greene e dicționar, nu curs: îl folosim ca listă de verificare, nu ca shape-uri în masă.</p>
+    <div class="books" id="booksGrid"></div>
+    <div class="units" id="unitsGrid"></div>
+    <p class="sub" style="margin-top:16px">Ce nu acoperă niciuna dintre cele opt, construit original:
+      ritmul și subdiviziunea în frazare (de ce sună robotic deși e pe grid), urechea sistematică,
+      forma în compoziție, coarda B joasă de la 7 corzi și limbajul modern prog al artiștilor tăi
+      (voicing-uri deschise, tapping melodic, selective picking în frază).</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* ============================== date de bază ============================== */
+var NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var SOLFEGE = {C:"do","D":"re","E":"mi","F":"fa","G":"sol","A":"la","B":"si"};
+function midiName(m){ return NOTE_NAMES[m % 12] + (Math.floor(m/12) - 1); }
+function midiFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function shuffle(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j;
+    if (window.crypto && crypto.getRandomValues){
+      var buf = new Uint32Array(1); crypto.getRandomValues(buf); j = buf[0] % (i + 1);
+    } else j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function el(html){ var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* corzi: număr coardă -> midi coardă liberă (acordaj standard) */
+var STRING_MIDI = {1:64, 2:59, 3:55, 4:50, 5:45, 6:40, 7:35};
+var STRING_LABEL = {1:"e",2:"B",3:"G",4:"D",5:"A",6:"E",7:"B"};
+var state = {
+  strings: 6,
+  lesson: "u1",
+  step: 0,
+  u1Step: 0,
+  done: [false,false,false,false,false],
+  manual: false,
+  micOn: false,
+  conceptFilter: "both",
+  play: null,        /* starea pasului 3 */
+  variation: null,   /* starea pasului 4 */
+  capture: null,     /* starea pasului 5 */
+  stats: { correct:0, wrong:0, times:[] },
+  criteria: {}
+};
+function stringNumbers(){ return state.strings === 7 ? [1,2,3,4,5,6,7] : [1,2,3,4,5,6]; }
+
+/* ============================== audio: context + loop ============================== */
+var AC = null, AU = null;
+var MIX_DEFAULTS = { master:90, guitar:90, keys:85, pad:70, bass:90, drums:85 };
+var mixVals = { master:90, guitar:90, keys:85, pad:70, bass:90, drums:85 };
+function audioCtx(){
+  if (!AC){
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    buildAudioGraph();
+  }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+/* Lanț de mixaj: bus-uri pe straturi -> ducking (pian+pad respiră sub tobă mare)
+   -> master -> compresie -> ieșire. Reverb cu impuls generat + delay pe send-uri.
+   Totul e sinteză WebAudio, fără sample-uri și fără audio din cărți. */
+function buildAudioGraph(){
+  var ctx = AC;
+  var comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -18; comp.knee.value = 18; comp.ratio.value = 3;
+  comp.attack.value = 0.004; comp.release.value = 0.18;
+  var master = ctx.createGain();
+  var glue = ctx.createBiquadFilter(); glue.type = "highshelf";
+  glue.frequency.value = 6500; glue.gain.value = 1.5;
+  master.connect(glue); glue.connect(comp); comp.connect(ctx.destination);
+
+  /* reverb: impuls stereo generat (zgomot cu decay exponențial, întunecat progresiv) */
+  var irLen = Math.floor(ctx.sampleRate * 2.6);
+  var ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
+  for (var ch = 0; ch < 2; ch++){
+    var d = ir.getChannelData(ch), lp = 0;
+    for (var i = 0; i < irLen; i++){
+      var env = Math.pow(1 - i / irLen, 2.6);
+      lp += 0.32 * ((Math.random() * 2 - 1) - lp);
+      d[i] = lp * env * 0.9;
+    }
+  }
+  var verb = ctx.createConvolver(); verb.buffer = ir;
+  var verbGain = ctx.createGain(); verbGain.gain.value = 0.55;
+  var verbIn = ctx.createGain(); verbIn.gain.value = 1;
+  verbIn.connect(verb); verb.connect(verbGain); verbGain.connect(master);
+
+  /* delay cu feedback filtrat, pentru notele de chitară din față */
+  var delay = ctx.createDelay(1.2); delay.delayTime.value = 0.42;
+  var fb = ctx.createGain(); fb.gain.value = 0.30;
+  var fbFilter = ctx.createBiquadFilter(); fbFilter.type = "lowpass"; fbFilter.frequency.value = 2100;
+  var delayGain = ctx.createGain(); delayGain.gain.value = 0.5;
+  var delayIn = ctx.createGain();
+  delayIn.connect(delay); delay.connect(fbFilter); fbFilter.connect(fb); fb.connect(delay);
+  delay.connect(delayGain); delayGain.connect(master); delayGain.connect(verbIn);
+
+  var duck = ctx.createGain(); duck.gain.value = 1; duck.connect(master);
+  function bus(to){ var g = ctx.createGain(); g.connect(to || master); return g; }
+
+  /* chitara din față: saturație ușoară de amplificator (waveshaper) */
+  var shaper = ctx.createWaveShaper();
+  var curve = new Float32Array(512);
+  for (var k = 0; k < 512; k++){
+    var x = k / 255.5 - 1;
+    curve[k] = Math.tanh(1.7 * x) / Math.tanh(1.7);
+  }
+  shaper.curve = curve; shaper.oversample = "2x";
+  var leadIn = ctx.createGain(); leadIn.gain.value = 0.9;
+  var leadOut = ctx.createGain(); leadOut.gain.value = 1; /* faderul „Chitară principală” */
+  leadIn.connect(shaper); shaper.connect(leadOut); leadOut.connect(master);
+  /* send-uri post-fader: când dai chitara jos, coboară și reverb-ul/delay-ul ei */
+  var leadVerb = ctx.createGain(); leadVerb.gain.value = 0.13;
+  leadOut.connect(leadVerb); leadVerb.connect(verbIn);
+  var leadDelay = ctx.createGain(); leadDelay.gain.value = 0.07;
+  leadOut.connect(leadDelay); leadDelay.connect(delayIn);
+
+  AU = {
+    master: master, duck: duck, verbIn: verbIn, delayIn: delayIn, leadIn: leadIn, guitar: leadOut,
+    keys: bus(duck), pad: bus(duck), bass: bus(), drums: bus(),
+    noiseBuf: null, stringCache: {}
+  };
+  applyMix();
+}
+function applyMix(){
+  if (!AU) return;
+  var t = AC.currentTime;
+  AU.master.gain.setTargetAtTime(Math.pow(mixVals.master / 100, 1.4) * 1.05, t, 0.03);
+  if (AU.guitar) AU.guitar.gain.setTargetAtTime(Math.pow(mixVals.guitar / 100, 1.4) * 1.12, t, 0.03);
+  AU.keys.gain.setTargetAtTime(Math.pow(mixVals.keys / 100, 1.4), t, 0.03);
+  AU.pad.gain.setTargetAtTime(Math.pow(mixVals.pad / 100, 1.4), t, 0.03);
+  AU.bass.gain.setTargetAtTime(Math.pow(mixVals.bass / 100, 1.4), t, 0.03);
+  AU.drums.gain.setTargetAtTime(Math.pow(mixVals.drums / 100, 1.4), t, 0.03);
+}
+document.querySelectorAll(".mix-slider").forEach(function(sl){
+  sl.addEventListener("input", function(){
+    mixVals[sl.dataset.bus] = +sl.value;
+    sl.nextElementSibling.textContent = sl.value;
+    applyMix();
+  });
+});
+var mixResetBtn = document.getElementById("mixReset");
+if (mixResetBtn) mixResetBtn.addEventListener("click", function(){
+  document.querySelectorAll(".mix-slider").forEach(function(sl){
+    sl.value = MIX_DEFAULTS[sl.dataset.bus];
+    mixVals[sl.dataset.bus] = MIX_DEFAULTS[sl.dataset.bus];
+    sl.nextElementSibling.textContent = sl.value;
+  });
+  applyMix();
+});
+function noiseBuffer(){
+  var ctx = audioCtx();
+  if (!AU.noiseBuf){
+    var len = ctx.sampleRate * 2;
+    AU.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = AU.noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return AU.noiseBuf;
+}
+function panNode(pan){
+  var ctx = audioCtx();
+  if (ctx.createStereoPanner){
+    var p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan || 0));
+    return p;
+  }
+  return ctx.createGain();
+}
+function sendTo(node, dest, amount){
+  var g = audioCtx().createGain(); g.gain.value = amount;
+  node.connect(g); g.connect(dest);
+}
+/* variație umană deterministă (aceeași la fiecare trecere prin același pas,
+   diferită de la un ciclu la altul) — fără să strice grila de tempo */
+function hum(seed, amt){
+  var x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return ((x - Math.floor(x)) - 0.5) * 2 * amt;
+}
+function duckMusic(t, depth){
+  if (!AU) return;
+  AU.duck.gain.setValueAtTime(depth == null ? 0.74 : depth, t);
+  AU.duck.gain.exponentialRampToValueAtTime(1, t + 0.20);
+}
+
+/* ---- chitară: coardă ciupită simulată fizic (Karplus–Strong) ----
+   Același API ca înainte: pluck(midi, when, dur, gain, bright).
+   Notele și țintele nu se schimbă — doar timbrul: atac de pană, decay de
+   coardă, saturație ușoară, vibrato pe notele lungi. */
+function stringBuffer(midi){
+  var ctx = audioCtx();
+  /* 3 variante de ciupitură per notă, rotite — aceeași notă repetată nu mai
+     sună ca un sample identic lipit pe grid (principalul motiv de „robotic”) */
+  var variants = AU.stringCache[midi];
+  if (variants && variants.length >= 3){
+    AU.stringCache[midi + ":i"] = ((AU.stringCache[midi + ":i"] || 0) + 1) % 3;
+    return variants[AU.stringCache[midi + ":i"]];
+  }
+  if (!variants) variants = AU.stringCache[midi] = [];
+  var variant = variants.length;
+  var freq = midiFreq(midi), sr = ctx.sampleRate;
+  var dur = 2.4, len = Math.floor(sr * dur);
+  var buf = ctx.createBuffer(1, len, sr);
+  var out = buf.getChannelData(0);
+  var size = Math.max(2, Math.round(sr / freq));
+  var ring = new Float32Array(size);
+  var i, lp = 0;
+  var pickPos = [0.16, 0.22, 0.11][variant];       /* unde lovește pana */
+  var brightExc = [0.55, 0.42, 0.68][variant];     /* cât de ascuțit e atacul */
+  for (i = 0; i < size; i++){ /* ciupitura: zgomot filtrat, cu notch de poziție a penei */
+    lp += brightExc * ((Math.random() * 2 - 1) - lp);
+    ring[i] = lp * 1.6;
+  }
+  var shift = Math.max(1, Math.round(size * pickPos));
+  for (i = size - 1; i >= 0; i--) ring[i] -= 0.55 * ring[(i + shift) % size];
+  var tau = (freq < 160 ? 2.1 : (freq < 400 ? 1.7 : 1.25)) * [1, 0.92, 1.08][variant];
+  var damp = Math.exp(-1 / (freq * tau));
+  var idx = 0, peak = 0.0001;
+  for (i = 0; i < len; i++){
+    var v = ring[idx];
+    out[i] = v;
+    if (Math.abs(v) > peak) peak = Math.abs(v);
+    ring[idx] = 0.5 * (v + ring[(idx + 1) % size]) * damp;
+    idx = (idx + 1) % size;
+  }
+  var norm = 0.85 / peak;
+  for (i = 0; i < len; i++) out[i] *= norm;
+  variants.push(buf);
+  return buf;
+}
+function pluck(midi, when, dur, gain, bright, opts){
+  var ctx = audioCtx(), t = when || ctx.currentTime;
+  dur = dur || 0.5; gain = gain || 0.22;
+  var src = ctx.createBufferSource();
+  src.buffer = stringBuffer(midi);
+  var body = ctx.createBiquadFilter(); body.type = "peaking";
+  body.frequency.value = 190; body.Q.value = 0.8; body.gain.value = 2.5;
+  var tone = ctx.createBiquadFilter(); tone.type = "lowpass";
+  tone.frequency.setValueAtTime(bright ? 5200 : 3400, t);
+  tone.frequency.exponentialRampToValueAtTime(bright ? 2400 : 1500, t + Math.min(dur, 0.9));
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain * 1.25, t + 0.006);
+  g.gain.setValueAtTime(gain * 1.25, t + Math.max(0.01, dur - 0.09));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.04);
+  if (opts && opts.mute){ /* palm mute: mai scurt, mai întunecat, mai percusiv */
+    tone.frequency.setValueAtTime(1500, t);
+    tone.frequency.exponentialRampToValueAtTime(700, t + 0.12);
+  }
+  src.connect(body); body.connect(tone); tone.connect(g);
+  g.connect(AU.leadIn);
+  /* vibrato care intră treptat pe notele susținute */
+  if (dur >= 0.8){
+    var lfo = ctx.createOscillator(); lfo.frequency.value = 5.3;
+    var lfoGain = ctx.createGain();
+    lfoGain.gain.setValueAtTime(0, t);
+    lfoGain.gain.linearRampToValueAtTime(0.0045, t + 0.55);
+    lfo.connect(lfoGain); lfoGain.connect(src.playbackRate);
+    lfo.start(t); lfo.stop(t + dur + 0.1);
+  }
+  /* atac de pană: tranzient scurt de zgomot, în față */
+  var pick = ctx.createBufferSource(); pick.buffer = noiseBuffer();
+  var pickF = ctx.createBiquadFilter(); pickF.type = "bandpass";
+  pickF.frequency.value = (bright ? 3200 : 2300) * (0.88 + Math.random() * 0.28); pickF.Q.value = 0.9;
+  var pickG = ctx.createGain();
+  pickG.gain.setValueAtTime(gain * 0.20, t);
+  pickG.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+  pick.connect(pickF); pickF.connect(pickG); pickG.connect(AU.leadIn);
+  src.start(t); src.stop(t + dur + 0.12);
+  pick.start(t, Math.random() * 1.5); pick.stop(t + 0.04);
+}
+
+/* ---- pian electric: armonice cu decay diferențiat + ciocănel ---- */
+function pianoNote(midi, t, vel, dur){
+  var ctx = audioCtx(), freq = midiFreq(midi);
+  dur = dur || 1.6; vel = vel || 0.11;
+  var pan = panNode(Math.max(-0.38, Math.min(0.38, (midi - 60) / 42)));
+  var lp = ctx.createBiquadFilter(); lp.type = "lowpass";
+  lp.frequency.value = 950 + vel * 15000;
+  var out = ctx.createGain(); out.gain.value = 1;
+  lp.connect(out); out.connect(pan); pan.connect(AU.keys);
+  sendTo(out, AU.verbIn, 0.22);
+  var ratios = [1, 2, 3.01, 4.02, 5.04];
+  var amps   = [1, 0.52, 0.26, 0.13, 0.055];
+  var decays = [1, 0.55, 0.34, 0.21, 0.13];
+  ratios.forEach(function(r, i){
+    var o = ctx.createOscillator(); o.type = "sine";
+    o.frequency.value = freq * r;
+    o.detune.value = hum(midi * 7 + i * 13, 2.5) + (Math.random() - 0.5) * 2.2;
+    var g = ctx.createGain();
+    var peak = vel * amps[i];
+    var d = Math.max(0.12, dur * decays[i]);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * 0.20), t + Math.min(0.42, d * 0.5));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(lp);
+    o.start(t); o.stop(t + d + 0.05);
+  });
+  /* ciocănelul / tina pianului electric */
+  var ham = ctx.createBufferSource(); ham.buffer = noiseBuffer();
+  var hamF = ctx.createBiquadFilter(); hamF.type = "bandpass";
+  hamF.frequency.value = Math.min(5200, freq * 6); hamF.Q.value = 1.1;
+  var hamG = ctx.createGain();
+  hamG.gain.setValueAtTime(vel * (0.26 + Math.random() * 0.2), t);
+  hamG.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  ham.connect(hamF); hamF.connect(hamG); hamG.connect(lp);
+  ham.start(t, Math.random() * 1.5); ham.stop(t + 0.06);
+}
+function pianoChord(voicing, t, vel, dur, seed){
+  voicing.forEach(function(m, i){
+    pianoNote(m, t + i * 0.016 + hum(seed + i * 3.1, 0.004),
+              vel * (1 - i * 0.10) * (1 + hum(seed + i * 5.7, 0.10)), dur);
+  });
+}
+
+/* ---- pad cald: perechi detunate, atac lent, lățime stereo ---- */
+function padChord(voicing, t, dur, vel){
+  var ctx = audioCtx();
+  vel = vel || 0.030;
+  var lp = ctx.createBiquadFilter(); lp.type = "lowpass";
+  lp.frequency.setValueAtTime(750, t);
+  lp.frequency.linearRampToValueAtTime(1250, t + dur * 0.5);
+  lp.frequency.linearRampToValueAtTime(800, t + dur);
+  var out = ctx.createGain(); out.gain.value = 1;
+  lp.connect(out); out.connect(AU.pad);
+  sendTo(out, AU.verbIn, 0.35);
+  voicing.forEach(function(m, i){
+    [-7, 7].forEach(function(det){
+      var o = ctx.createOscillator(); o.type = "sawtooth";
+      o.frequency.value = midiFreq(m); o.detune.value = det;
+      var g = ctx.createGain();
+      var peak = vel / voicing.length * 2.2;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(peak, t + Math.min(0.7, dur * 0.3));
+      g.gain.setValueAtTime(peak, t + Math.max(0.1, dur - 0.55));
+      g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.25);
+      var pan = panNode(voicing.length > 1 ? -0.45 + 0.9 * i / (voicing.length - 1) : 0);
+      o.connect(g); g.connect(pan); pan.connect(lp);
+      if (det > 0){ /* respirație lentă de chorus, nu pad static */
+        var lfo = ctx.createOscillator(); lfo.frequency.value = 0.13 + i * 0.045;
+        var lg = ctx.createGain(); lg.gain.value = 3.2;
+        lfo.connect(lg); lg.connect(o.detune);
+        lfo.start(t); lfo.stop(t + dur + 0.35);
+      }
+      o.start(t); o.stop(t + dur + 0.35);
+    });
+  });
+}
+
+/* ---- bas rotund: fundamentală + armonică, atac de deget ---- */
+function bassNote(midi, t, dur, vel){
+  var ctx = audioCtx(), freq = midiFreq(midi);
+  dur = dur || 0.5; vel = vel || 0.34;
+  var lp = ctx.createBiquadFilter(); lp.type = "lowpass";
+  lp.frequency.setValueAtTime(820, t);
+  lp.frequency.exponentialRampToValueAtTime(380, t + dur);
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vel, t + 0.010);
+  g.gain.exponentialRampToValueAtTime(vel * 0.55, t + Math.min(0.30, dur * 0.6));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  lp.connect(g); g.connect(AU.bass);
+  var o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.setValueAtTime(freq * 1.012, t); o1.frequency.exponentialRampToValueAtTime(freq, t + 0.045);
+  var o2 = ctx.createOscillator(); o2.type = "triangle"; o2.frequency.value = freq * 2;
+  var g2 = ctx.createGain(); g2.gain.value = 0.32;
+  o1.connect(lp); o2.connect(g2); g2.connect(lp);
+  o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  var click = ctx.createBufferSource(); click.buffer = noiseBuffer();
+  var cf = ctx.createBiquadFilter(); cf.type = "lowpass"; cf.frequency.value = 900;
+  var cg = ctx.createGain();
+  cg.gain.setValueAtTime(vel * 0.16, t);
+  cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+  click.connect(cf); cf.connect(cg); cg.connect(AU.bass);
+  click.start(t, Math.random() * 1.5); click.stop(t + 0.03);
+}
+
+/* ---- tobe sintetizate: corp + zgomot filtrat, nu bipuri ---- */
+function kick(when, vel){
+  var ctx = audioCtx(), t = when;
+  vel = vel || 0.55;
+  var o = ctx.createOscillator(); o.type = "sine";
+  o.frequency.setValueAtTime(148 * (0.97 + Math.random() * 0.06), t);
+  o.frequency.exponentialRampToValueAtTime(44, t + 0.11);
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(vel, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+  o.connect(g); g.connect(AU.drums);
+  o.start(t); o.stop(t + 0.28);
+  var click = ctx.createBufferSource(); click.buffer = noiseBuffer();
+  var cf = ctx.createBiquadFilter(); cf.type = "highpass"; cf.frequency.value = 1400;
+  var cg = ctx.createGain();
+  cg.gain.setValueAtTime(vel * 0.22, t);
+  cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.016);
+  click.connect(cf); cf.connect(cg); cg.connect(AU.drums);
+  click.start(t, Math.random() * 1.5); click.stop(t + 0.03);
+  duckMusic(t);
+}
+function snare(t, vel){
+  var ctx = audioCtx();
+  vel = vel || 0.30;
+  var noise = ctx.createBufferSource(); noise.buffer = noiseBuffer();
+  var bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+  bp.frequency.value = 1850 * (0.94 + Math.random() * 0.12); bp.Q.value = 0.75;
+  var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 950;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(vel, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+  noise.connect(bp); bp.connect(hp); hp.connect(g); g.connect(AU.drums);
+  sendTo(g, AU.verbIn, 0.18);
+  noise.start(t, Math.random() * 1.5); noise.stop(t + 0.2);
+  var body = ctx.createOscillator(); body.type = "triangle";
+  body.frequency.setValueAtTime(196 * (0.97 + Math.random() * 0.06), t);
+  body.frequency.exponentialRampToValueAtTime(164, t + 0.07);
+  var bg = ctx.createGain();
+  bg.gain.setValueAtTime(vel * 0.55, t);
+  bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+  body.connect(bg); bg.connect(AU.drums);
+  body.start(t); body.stop(t + 0.1);
+}
+function hat(t, vel, open){
+  var ctx = audioCtx();
+  var noise = ctx.createBufferSource(); noise.buffer = noiseBuffer();
+  var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7600;
+  var bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+  bp.frequency.value = 10200; bp.Q.value = 0.8;
+  var g = ctx.createGain();
+  var dur = open ? 0.34 : 0.055;
+  g.gain.setValueAtTime(vel, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  var pan = panNode(0.18);
+  noise.connect(hp); hp.connect(bp); bp.connect(g); g.connect(pan); pan.connect(AU.drums);
+  noise.start(t, Math.random() * 1.5); noise.stop(t + dur + 0.03);
+}
+function noiseHit(when, dur, gain, hp){
+  var ctx = audioCtx(), t = when;
+  var src = ctx.createBufferSource(); src.buffer = noiseBuffer();
+  var f = ctx.createBiquadFilter(); f.type = hp ? "highpass" : "lowpass";
+  f.frequency.value = hp ? 6500 : 900;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(AU.drums);
+  src.start(t, Math.random() * 1.5); src.stop(t + dur + 0.03);
+}
+
+/* Riff original în E minor, 2 măsuri, 92 BPM. 32 de șaisprezecimi.
+   null = pauză. Notele E sunt ancorele evidențiate. */
+var BPM = 92, STEPS = 32;
+var RIFF = [
+  40,null,null,40, null,null,43,null, 45,null,null,47, null,null,50,null,
+  40,null,null,40, null,null,43,null, 45,null,47,null, 52,null,null,null
+];
+var loop = { playing:false, timer:null, step:0, nextTime:0, onStep:null, barsLeft:Infinity, highlightE:true, cycle:0, riffOffCycles:null };
+function loopStart(onStep, bars, opts){
+  var ctx = audioCtx();
+  loopStop();
+  loop.riffOffCycles = (opts && opts.riffOffCycles) || null;
+  loop.playing = true; loop.step = 0; loop.cycle = 0; loop.onStep = onStep || null;
+  loop.barsLeft = (bars == null ? Infinity : bars);
+  loop.nextTime = ctx.currentTime + 0.08;
+  var spb = 60 / BPM / 4;
+  loop.timer = setInterval(function(){
+    while (loop.nextTime < ctx.currentTime + 0.14){
+      scheduleStep(loop.step, loop.nextTime);
+      var s = loop.step, t = loop.nextTime;
+      if (loop.onStep){
+        (function(s2, t2){
+          var delay = Math.max(0, (t2 - ctx.currentTime) * 1000);
+          setTimeout(function(){ if (loop.playing && loop.onStep) loop.onStep(s2); }, delay);
+        })(s, t);
+      }
+      loop.step++;
+      if (loop.step >= STEPS){
+        loop.step = 0; loop.cycle++; loop.barsLeft--;
+        if (loop.barsLeft <= 0){
+          var endDelay = Math.max(0, (loop.nextTime + spb - ctx.currentTime) * 1000);
+          setTimeout(function(){ loopStop(); if (loop.onEnd) loop.onEnd(); }, endDelay);
+          clearInterval(loop.timer); loop.timer = null;
+          break;
+        }
+      }
+      loop.nextTime += spb;
+    }
+  }, 27);
+}
+function scheduleStep(s, t){
+  var bar = Math.floor(s / 16), st = s % 16;
+  var seed = loop.cycle * 64 + s;
+  var cyc = loop.cycle;
+  var swing = (st % 2 === 1) ? 0.013 : 0; /* șaisprezecimile impare, ușor în urmă */
+  function jit(amt){ return (Math.random() - 0.5) * 2 * amt; }
+  /* tobe: groove cu micro-variații de timp și velocity, nu metronom */
+  if (st === 0 || st === 8) kick(t + jit(0.002), 0.56 * (1 + jit(0.05)));
+  if (st === 10) kick(t + jit(0.003), 0.40 * (1 + jit(0.08)));
+  if (bar === 1 && st === 7) kick(t + swing + jit(0.003), 0.30);
+  if (st === 4 || st === 12) snare(t + jit(0.0025), 0.30 * (1 + hum(seed, 0.06) + jit(0.05)));
+  if (bar === 1 && st === 15) snare(t + swing, 0.075); /* ghost note */
+  if (bar === 0 && st === 14 && cyc % 2 === 1) snare(t + swing, 0.055); /* ghost care apare la 2 cicluri */
+  if (st % 2 === 0) hat(t + jit(0.002), (st % 4 === 0 ? 0.075 : 0.052) * (1 + jit(0.14)), bar === 1 && st === 14);
+  else hat(t + swing + jit(0.002), 0.020 * (1 + hum(seed + 1, 0.25)), false);
+  /* pad: Em(add9) în prima măsură, Em7 în a doua — mișcare fără agitație */
+  if (st === 0){
+    var barDur = 60 / BPM * 4;
+    padChord(bar === 0 ? [52, 55, 59, 66] : [52, 55, 59, 62], t, barDur + 0.3, 0.034);
+  }
+  /* pian electric: comping sincopat; voicing-ul și locul loviturilor se rotesc
+     ușor de la un ciclu la altul, ca un pianist care nu repetă identic */
+  var voicings = [[55, 59, 62, 66], [59, 62, 66, 71], [55, 59, 64, 66]];
+  var voicing = voicings[cyc % voicings.length];
+  if (st === 6) pianoChord(voicing, t + swing + jit(0.003), 0.085 * (1 + jit(0.1)), 1.5, seed);
+  if (st === 11 && cyc % 3 !== 2) pianoChord(voicing.slice(1), t + swing + jit(0.003), 0.062, 1.1, seed + 9);
+  if (st === 9 && cyc % 3 === 2) pianoChord([62, 66, 71], t + swing, 0.055, 1.0, seed + 13);
+  if (bar === 1 && st === 14) pianoChord([55, 59, 64], t + jit(0.002), 0.070, 1.3, seed + 17);
+  /* bas rotund, lipit de tobă, cu ghost ocazional */
+  var bassLine = {0:[40,0.62,0.36], 7:[40,0.20,0.20], 8:[40,0.40,0.32],
+                  10:[43,0.24,0.26], 11:[45,0.24,0.27], 14:[47,0.30,0.28]};
+  if (bar === 1) bassLine[14] = [50, 0.34, 0.28];
+  if (bassLine[st]) bassNote(bassLine[st][0], t + (st % 2 ? swing : 0) + jit(0.002),
+                             bassLine[st][1] * (1 + jit(0.12)), bassLine[st][2] * (1 + jit(0.08)));
+  if (bar === 1 && st === 13 && cyc % 2 === 1) bassNote(40, t + swing, 0.14, 0.13);
+  /* riff-ul de chitară, în față; în ciclurile de răspuns (ex. 4) riff-ul tace
+     și rămâne doar backing-ul, ca să cânți tu peste el */
+  var riffOn = !(loop.riffOffCycles && loop.riffOffCycles.indexOf(cyc) >= 0);
+  var note = RIFF[s];
+  if (riffOn && note != null){
+    var isE = (note % 12 === 4);
+    var accent = isE && loop.highlightE;
+    /* E-urile joase repetate: palm mute ușor, ca într-un riff real;
+       accentul de evidențiere le deschide și le ridică peste mix */
+    var palm = note <= 43 && !accent;
+    pluck(note, t + jit(0.0035), accent ? 0.68 : (palm ? 0.26 : 0.42),
+          (accent ? 0.37 : 0.23) * (1 + jit(0.09)), accent, palm ? { mute:true } : null);
+  }
+}
+function loopStop(){
+  if (loop.timer) clearInterval(loop.timer);
+  loop.timer = null; loop.playing = false;
+}
+
+/* ============================== detecție pitch ============================== */
+var mic = { stream:null, analysers:[null,null], bufs:[null,null], raf:null, lastNote:null, stableCount:0,
+            lastStableMidi:null, listeners:[], settings:null, deviceLabel:"",
+            channel:"auto", activeChannel:0, rms:[0,0],
+            displayMidi:null, displayCents:0, lastSeenAt:0, silenceFrames:0,
+            diag:{ permission:"neverificată", devices:[], attempts:[], lastError:null, trackState:"—" } };
+function onDetectedNote(fn){ mic.listeners.push(fn); }
+function emitNote(midi, cents, freq){
+  mic.listeners.forEach(function(fn){ try { fn(midi, cents, freq); } catch(e){} });
+}
+/* autocorelație cu interpolare parabolică; robustă pe note singulare, inclusiv B1 (61.7 Hz) */
+function autoCorrelate(buf, sampleRate){
+  var SIZE = buf.length, rms = 0, i;
+  for (i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / SIZE);
+  if (rms < 0.0035) return { freq:-1, rms:rms, clarity:0 };
+  var r1 = 0, r2 = SIZE - 1, th = 0.2;
+  for (i = 0; i < SIZE / 2; i++) if (Math.abs(buf[i]) < th) { r1 = i; break; }
+  for (i = 1; i < SIZE / 2; i++) if (Math.abs(buf[SIZE - i]) < th) { r2 = SIZE - i; break; }
+  var b = buf.slice(r1, r2), n = b.length;
+  var c = new Float32Array(n);
+  for (var lag = 0; lag < n; lag++){
+    var sum = 0;
+    for (i = 0; i < n - lag; i++) sum += b[i] * b[i + lag];
+    c[lag] = sum;
+  }
+  var d = 0;
+  while (d < n - 1 && c[d] > c[d + 1]) d++;
+  var maxVal = -1, maxPos = -1;
+  for (i = d; i < n; i++) if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; }
+  if (maxPos <= 0 || c[0] === 0) return { freq:-1, rms:rms, clarity:0 };
+  /* primul vârf aproape la fel de bun câștigă — împotriva erorilor de octavă în jos */
+  var threshold = maxVal * 0.92;
+  for (i = d; i < maxPos; i++){
+    if (c[i] >= threshold && c[i] >= c[i-1] && c[i] >= c[i+1]) { maxPos = i; maxVal = c[i]; break; }
+  }
+  var T0 = maxPos;
+  if (T0 > 0 && T0 < n - 1){
+    var x1 = c[T0-1], x2 = c[T0], x3 = c[T0+1];
+    var a = (x1 + x3 - 2*x2) / 2, bb = (x3 - x1) / 2;
+    if (a) T0 = T0 - bb / (2*a);
+  }
+  var freq = sampleRate / T0;
+  var clarity = maxVal / c[0];
+  if (freq < 55 || freq > 1400 || clarity < 0.50) return { freq:-1, rms:rms, clarity:clarity };
+  return { freq:freq, rms:rms, clarity:clarity };
+}
+function rmsOf(buf){
+  var sum = 0;
+  for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+  return Math.sqrt(sum / buf.length);
+}
+function dbfs(rms){ return rms > 0.00001 ? Math.round(20 * Math.log10(rms)) + " dB" : "−∞ dB"; }
+function pitchLoop(){
+  if (!mic.analysers[0]) return;
+  var ch;
+  for (ch = 0; ch < 2; ch++){
+    if (mic.analysers[ch]){
+      mic.analysers[ch].getFloatTimeDomainData(mic.bufs[ch]);
+      mic.rms[ch] = rmsOf(mic.bufs[ch]);
+    } else mic.rms[ch] = 0;
+  }
+  if (mic.channel !== "auto") mic.activeChannel = mic.channel;
+  else {
+    var other = 1 - mic.activeChannel;
+    if (mic.rms[other] > mic.rms[mic.activeChannel] * 1.8 && mic.rms[other] > 0.005)
+      mic.activeChannel = other;
+  }
+  var levelBar = document.getElementById("levelBar");
+  if (levelBar) levelBar.style.width = Math.min(100, mic.rms[mic.activeChannel] * 320) + "%";
+  var res = autoCorrelate(mic.bufs[mic.activeChannel], audioCtx().sampleRate);
+  var noteEl = document.getElementById("tunerNote");
+  var freqEl = document.getElementById("tunerFreq");
+  var dot = document.getElementById("centsDot");
+  var chanLabel = "Input " + (mic.activeChannel + 1);
+  var now = performance.now();
+  if (res.freq > 0){
+    var exact = 69 + 12 * Math.log2(res.freq / 440);
+    var midi = Math.round(exact);
+    var cents = Math.round((exact - midi) * 100);
+    /* netezire ușoară a cents, ca acul să nu tremure */
+    if (mic.displayMidi === midi) cents = Math.round(mic.displayCents * 0.45 + cents * 0.55);
+    mic.displayMidi = midi; mic.displayCents = cents; mic.lastSeenAt = now;
+    mic.silenceFrames = 0;
+    var name = NOTE_NAMES[midi % 12], oct = Math.floor(midi/12) - 1;
+    noteEl.innerHTML = esc(name) + "<small>" + oct + "</small>";
+    noteEl.classList.remove("held");
+    freqEl.textContent = chanLabel + " · " + res.freq.toFixed(1) + " Hz · " +
+      (cents >= 0 ? "+" : "") + cents + "¢";
+    dot.style.left = (50 + Math.max(-50, Math.min(50, cents))) + "%";
+    dot.style.background = Math.abs(cents) <= 25 ? "var(--green)" : "var(--amber)";
+    if (mic.lastNote === midi && Math.abs(cents) <= 45){
+      mic.stableCount++;
+      /* 2 cadre stabile ajung: răspuns rapid, inclusiv la notă nouă */
+      if (mic.stableCount >= 2 && mic.lastStableMidi !== midi){
+        mic.lastStableMidi = midi;
+        emitNote(midi, cents, res.freq);
+      }
+    } else { mic.lastNote = midi; mic.stableCount = 1; }
+  } else {
+    mic.silenceFrames++;
+    mic.stableCount = 0; mic.lastNote = null;
+    /* re-armare rapidă: aceeași notă recântată după o pauză scurtă se emite din nou */
+    if (mic.silenceFrames >= 3) mic.lastStableMidi = null;
+    var heldMs = now - mic.lastSeenAt;
+    if (mic.displayMidi != null && heldMs < 1100){
+      /* nota rămâne lizibilă ~1s după ce sunetul a căzut, dar marcată ca
+         „ultima notă” și estompată — nu se preface că încă sună, și o notă
+         nouă o înlocuiește imediat (ramura de mai sus) */
+      noteEl.classList.add("held");
+      freqEl.textContent = "ultima notă: " + midiName(mic.displayMidi) + " · cântă alta când ești gata";
+    } else {
+      mic.displayMidi = null;
+      noteEl.textContent = "—";
+      noteEl.classList.remove("held");
+      var loudest = Math.max(mic.rms[0], mic.rms[1]);
+      freqEl.textContent = !state.micOn ? "intrarea e oprită"
+        : loudest < 0.0035
+          ? "tăcere pe " + chanLabel + " — verifică gain-ul, INST și canalul chitarei"
+          : "semnal pe " + chanLabel + ", fără notă clară — o notă singură, clean";
+      dot.style.left = "50%"; dot.style.background = "var(--amber)";
+    }
+  }
+  mic.raf = requestAnimationFrame(pitchLoop);
+}
+function micErrorHelp(err){
+  var name = err && err.name ? err.name : "Eroare necunoscută";
+  var hint;
+  if (name === "NotAllowedError" || name === "SecurityError")
+    hint = "Cel mai probabil ești în Muse / pe linkul public, unde cadrul paginii blochează microfonul. " +
+      "Deschide varianta <b>locală (localhost)</b> din pachetul zip și permite microfonul acolo. " +
+      "Dacă ești deja local: lacăt lângă adresă → Setări site → Microfon → Permite, apoi reîncarcă.";
+  else if (name === "NotReadableError" || name === "AbortError")
+    hint = "Scarlett-ul e probabil ocupat exclusiv de Neural DSP / Ableton (ASIO). Închide-le temporar sau " +
+      "verifică sample rate-ul identic în Focusrite Control și Windows, apoi reîncearcă.";
+  else if (name === "NotFoundError" || name === "OverconstrainedError")
+    hint = "Browserul nu găsește intrarea. Verifică USB-ul și că Scarlett e ales în " +
+      "Windows → Setări → Sistem → Sunet → Intrare.";
+  else
+    hint = "Verifică Scarlett-ul în Windows → Sunet → Intrare și reîncearcă.";
+  return "<b>Intrarea nu a pornit.</b> " +
+    '<span class="errname">' + esc(name) + "</span><br>" + hint +
+    '<div class="row" style="margin-top:8px">' +
+    '<button class="btn small" id="micRetryBtn" type="button">Reîncearcă intrarea</button></div>' +
+    '<p style="margin:8px 0 0">Poți continua în <b>modul manual</b> (pornit automat ca rezervă), fără verificare.</p>';
+}
+async function queryMicPermission(){
+  try{
+    if (navigator.permissions && navigator.permissions.query){
+      var st = await navigator.permissions.query({ name: "microphone" });
+      mic.diag.permission = st.state === "granted" ? "permisă"
+        : st.state === "denied" ? "REFUZATĂ în browser" : "neîntrebată încă (prompt)";
+      st.onchange = function(){ queryMicPermission(); };
+    } else mic.diag.permission = "nereportată de browser";
+  }catch(e){ mic.diag.permission = "nereportată de browser"; }
+}
+async function startMic(){
+  var errBox = document.getElementById("micError");
+  errBox.classList.add("hidden");
+  var btn = document.getElementById("micBtn");
+  btn.disabled = true; btn.textContent = "Se pornește…";
+  document.getElementById("micState").className = "pill warn";
+  document.getElementById("micState").textContent = "pornește…";
+  mic.diag.attempts = []; mic.diag.lastError = null;
+  try{
+    if (!window.isSecureContext)
+      throw Object.assign(new Error("pagina nu e în context sigur (HTTPS)"), { name: "SecurityError" });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+      throw Object.assign(new Error("navigator.mediaDevices.getUserMedia lipsește"), { name: "NotSupportedError" });
+    await queryMicPermission();
+    /* Încercări în cascadă: dispozitivul ales exact → același, ca preferință →
+       intrarea implicită din Windows → cerere minimă. Stereo ideal, ca să nu
+       pierdem Input 2; procesările de apel vocal oprite. */
+    var base = { echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+                 channelCount: { ideal: 2 } };
+    var tries = [];
+    tries.push({ label: "intrarea implicită din Windows + stereo", audio: Object.assign({}, base) });
+    tries.push({ label: "cerere minimă {audio:true}", audio: true });
+    var stream = null, lastErr = null;
+    for (var i = 0; i < tries.length; i++){
+      try{
+        stream = await navigator.mediaDevices.getUserMedia({ audio: tries[i].audio });
+        mic.diag.attempts.push(tries[i].label + " → OK");
+        break;
+      }catch(err){
+        lastErr = err;
+        mic.diag.attempts.push(tries[i].label + " → " +
+          (err && err.name ? err.name : "eroare"));
+        /* permisiune refuzată: celelalte încercări ar eșua identic, fără prompt nou */
+        if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) break;
+      }
+    }
+    if (!stream) throw lastErr || new Error("getUserMedia a eșuat fără eroare raportată");
+    stopMic(true);
+    mic.stream = stream;
+    var track = stream.getAudioTracks()[0];
+    mic.settings = track.getSettings ? track.getSettings() : {};
+    mic.deviceLabel = track.label || "";
+    mic.diag.trackState = track.readyState + (track.muted ? " · muted" : "");
+    track.addEventListener("ended", function(){
+      mic.diag.trackState = "ended";
+    });
+    track.addEventListener("mute", function(){
+      mic.diag.trackState = "muted";
+    });
+    track.addEventListener("unmute", function(){
+      mic.diag.trackState = track.readyState;
+    });
+    var ctx = audioCtx();
+    if (ctx.state === "suspended") await ctx.resume();
+    var src = ctx.createMediaStreamSource(stream);
+    /* stereo real: splitter pe canale, câte un analyser pentru Input 1 și 2 */
+    var splitter = ctx.createChannelSplitter(2);
+    src.connect(splitter);
+    for (var ch = 0; ch < 2; ch++){
+      mic.analysers[ch] = ctx.createAnalyser();
+      mic.analysers[ch].fftSize = 4096;
+      mic.bufs[ch] = new Float32Array(mic.analysers[ch].fftSize);
+      splitter.connect(mic.analysers[ch], ch);
+    }
+    state.micOn = true; state.manual = false;
+    document.getElementById("micState").className = "pill ok";
+    document.getElementById("micState").textContent = "activă";
+    btn.textContent = "Oprește intrarea";
+    updateManualUI();
+    cancelAnimationFrame(mic.raf);
+    pitchLoop();
+    refreshStageMode();
+  }catch(err){
+    state.micOn = false;
+    mic.diag.lastError = (err && err.name ? err.name : "Eroare") +
+      (err && err.message ? ": " + err.message : "");
+    mic.diag.trackState = "—";
+    document.getElementById("micState").className = "pill warn";
+    document.getElementById("micState").textContent = "indisponibilă";
+    btn.textContent = "Reîncearcă intrarea";
+    errBox.innerHTML = micErrorHelp(err);
+    errBox.classList.remove("hidden");
+    var retry = document.getElementById("micRetryBtn");
+    if (retry) retry.addEventListener("click", function(){
+      startMic();
+    });
+    state.manual = true;
+    updateManualUI();
+    refreshStageMode();
+  }finally{
+    btn.disabled = false;
+  }
+}
+function stopMic(keepUi){
+  if (mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); });
+  mic.stream = null; mic.analysers = [null, null]; mic.settings = null;
+  mic.rms = [0, 0]; mic.displayMidi = null; mic.lastStableMidi = null;
+  cancelAnimationFrame(mic.raf);
+  if (!keepUi){
+    state.micOn = false;
+    document.getElementById("micState").className = "pill off";
+    document.getElementById("micState").textContent = "oprită";
+    document.getElementById("micBtn").textContent = "Pornește intrarea";
+    var lb = document.getElementById("levelBar");
+    if (lb) lb.style.width = "0";
+    var tn = document.getElementById("tunerNote");
+    tn.textContent = "—"; tn.classList.remove("held");
+    document.getElementById("tunerFreq").textContent = "pornește intrarea, apoi cântă o notă singură, clean";
+  }
+}
+function updateManualUI(){
+  var b = document.getElementById("manualBtn");
+  b.textContent = state.manual ? "Mod manual: PORNIT" : "Mod manual";
+  b.className = "btn small " + (state.manual ? "" : "ghost");
+}
+function refreshStageMode(){ renderStep(state.step, true); }
+
+/* ============================== fretboard ============================== */
+function fretboardHTML(highlights, clickable, range){
+  /* highlights: { "coardă:fret": {cls:"show-e", label:"E"} } · range opțional {from,to} */
+  var from = range ? range.from : 0, to = range ? range.to : 12;
+  var strs = stringNumbers(), frets = to - from + 1;
+  var cols = "34px repeat(" + frets + ", minmax(0,1fr))";
+  var html = '<div class="fb">';
+  strs.forEach(function(sn){
+    html += '<div class="fb-row" style="grid-template-columns:' + cols + '">';
+    html += '<div class="fb-label">' + sn + " · " + STRING_LABEL[sn] + "</div>";
+    for (var f = from; f <= to; f++){
+      var key = sn + ":" + f;
+      var h = highlights && highlights[key];
+      var midi = STRING_MIDI[sn] + f;
+      html += '<div class="fb-cell' + (f === 0 ? " nut" : "") + (sn >= 5 ? " thick" : "") + '">' +
+        '<button type="button" class="fb-note' + (h ? " " + h.cls : "") + (clickable ? " clickable" : "") +
+        '" data-string="' + sn + '" data-fret="' + f + '" data-midi="' + midi +
+        '" aria-label="Coarda ' + sn + ", fretul " + f + ", nota " + midiName(midi) + '">' +
+        (h ? esc(h.label) : NOTE_NAMES[midi % 12]) + "</button></div>";
+    }
+    html += "</div>";
+  });
+  html += '<div class="fb-frets" style="display:grid;grid-template-columns:' + cols + '"><span></span>';
+  for (var f2 = from; f2 <= to; f2++){
+    var inlay = [3,5,7,9].indexOf(f2) >= 0 ? " inlay" : (f2 === 12 ? " inlay inlay2" : "");
+    html += '<span class="' + inlay.trim() + '">' + f2 + "</span>";
+  }
+  html += "</div></div>";
+  return html;
+}
+function bindFretboardClicks(root, handler){
+  root.querySelectorAll(".fb-note").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var midi = +btn.dataset.midi;
+      pluck(midi, null, 0.9, 0.25, true);
+      if (handler) handler(midi, +btn.dataset.string, +btn.dataset.fret, btn);
+    });
+  });
+}
+function anchorHighlights(filter){
+  var h = {};
+  stringNumbers().forEach(function(sn){
+    for (var f = 0; f <= 12; f++){
+      var pc = (STRING_MIDI[sn] + f) % 12;
+      if (pc === 4 && (filter === "both" || filter === "E"))
+        h[sn + ":" + f] = { cls:"show-e", label:midiName(STRING_MIDI[sn] + f) };
+      if (pc === 9 && (filter === "both" || filter === "A"))
+        h[sn + ":" + f] = { cls:"show-a", label:midiName(STRING_MIDI[sn] + f) };
+    }
+  });
+  return h;
+}
+
+/* ============================== pașii lecției ============================== */
+var STEPS_META = [
+  { t:"Auzi", d:"riff-ul în E minor, ancora evidențiată" },
+  { t:"Conceptul, pe gât", d:"unde locuiesc E și A" },
+  { t:"Cânți, cu detecție", d:"note-țintă în ordine aleatorie" },
+  { t:"Variația ta", d:"răspunzi riff-ului peste backing" },
+  { t:"Ideea salvată", d:"fraza ta rămâne în joc" }
+];
+function srcFooter(book, topic, concept){
+  return '<div class="src"><b>Sursă:</b> ' + esc(book) + " — " + esc(topic) +
+    ". <b>Concept preluat:</b> " + esc(concept) +
+    ". Exercițiu original pe același concept; fraza și tab-ul nu sunt copiate din carte.</div>";
+}
+function navRow(prevLabel, nextLabel){
+  return '<div class="nav-row">' +
+    (prevLabel ? '<button class="btn ghost" data-nav="prev" type="button">← ' + esc(prevLabel) + "</button>" : "<span></span>") +
+    (nextLabel ? '<button class="btn" data-nav="next" type="button">' + esc(nextLabel) + " →</button>" : "<span></span>") +
+    "</div>";
+}
+function beatbarHTML(){
+  var h = '<div class="beatbar" id="beatbar">';
+  for (var i = 0; i < STEPS; i++) h += '<i class="' + (i % 16 === 0 ? "bar-start" : "") + '"></i>';
+  return h + "</div>";
+}
+function paintBeat(s){
+  var bar = document.getElementById("beatbar");
+  if (!bar) return;
+  Array.prototype.forEach.call(bar.children, function(cell, i){
+    cell.classList.toggle("on", i === s);
+  });
+}
+
+/* ---- Pasul 1: Auzi ---- */
+function stepHear(stage){
+  stage.innerHTML =
+    "<h2>1 · Auzi ancora</h2>" +
+    '<p class="sub">Un riff scurt în <b>E minor</b>, 92 BPM, peste backing (mixerul e lipit în dreapta). ' +
+    "Cu <b>evidențierea pornită</b>, notele <b>E</b> sunt marcate cu galben în tab și sună mai tare și mai luminos decât restul riff-ului; " +
+    "cu ea oprită, marcajul dispare și E-urile sună ca orice altă notă. Apasă butonul în timp ce riff-ul cântă și auzi diferența. " +
+    "Ancora de jos e <b>E2</b> (coarda 6 liberă); finalul urcă la <b>E3</b> (coarda 6, fretul 12) — același nume, altă octavă.</p>" +
+    '<div class="row"><button class="btn" id="loopBtn" type="button">▶ Pornește riff-ul</button>' +
+    '<button class="btn ghost" id="hlToggle" type="button" aria-pressed="true">Evidențiază notele E: PORNIT</button></div>' +
+    beatbarHTML() +
+    '<div class="tabbox" id="riffTab" style="margin-top:16px"><pre>' +
+    "e|------------------|------------------|\n" +
+    "B|------------------|------------------|\n" +
+    "G|------------------|------------------|\n" +
+    "D|--------------0---|------------------|\n" +
+    "A|--------0--2------|--------0--2------|\n" +
+    'E|-<span class="hl">0</span>--<span class="hl">0</span>--3----------|-<span class="hl">0</span>--<span class="hl">0</span>--3-------<span class="hl">12</span>-|\n' +
+    '   <span class="hl">0</span> = E2 (coarda 6 liberă) · <span class="hl">12</span> = E3 (o octavă mai sus)' +
+    "</pre></div>" +
+    '<p class="sub" style="margin-top:14px">Observă finalul: riff-ul urcă și aterizează pe <b>E3 — coarda 6, fretul 12</b>. ' +
+    "Nu e același sunet cu <b>E2</b> de la început (coarda 6 liberă): e o octavă mai sus. De azi înainte, fiecare țintă din joc " +
+    "îți spune <b>nota cu octavă, coarda și fretul</b> — „E pe coarda 6” singur nu ajunge, pentru că pe coarda 6 sunt două E-uri în riff-ul ăsta. " +
+    "Regula rămâne: <b>fretul 12 = coarda liberă + 1 octavă</b>, pe orice coardă.</p>" +
+    srcFooter("Guthrie Govan, Creative Guitar 1", "cap. „On the CD” (backing tracks) + „Theory Without Tears”",
+      "ideea se învață peste o progresie reală, nu din definiție; ancora se aude înainte să primească nume") +
+    navRow(null, "Conceptul, pe gât");
+  var btn = stage.querySelector("#loopBtn");
+  var hlBtn = stage.querySelector("#hlToggle");
+  function paintHl(){
+    hlBtn.textContent = "Evidențiază notele E: " + (loop.highlightE ? "PORNIT" : "OPRIT");
+    hlBtn.setAttribute("aria-pressed", loop.highlightE ? "true" : "false");
+    hlBtn.className = "btn " + (loop.highlightE ? "" : "ghost");
+    var tab = stage.querySelector("#riffTab");
+    if (tab) tab.classList.toggle("dim-hl", !loop.highlightE);
+  }
+  paintHl();
+  hlBtn.addEventListener("click", function(){
+    loop.highlightE = !loop.highlightE;
+    paintHl();
+    /* dacă riff-ul nu cântă, auzi imediat diferența pe E2 + E3 */
+    if (!loop.playing){
+      var ctx = audioCtx(), t = ctx.currentTime + 0.05;
+      var acc = loop.highlightE;
+      pluck(40, t, acc ? 0.68 : 0.26, acc ? 0.37 : 0.23, acc, acc ? null : { mute:true });
+      pluck(52, t + 0.55, acc ? 0.68 : 0.42, acc ? 0.37 : 0.23, acc);
+    }
+  });
+  btn.addEventListener("click", function(){
+    if (loop.playing){ loopStop(); btn.textContent = "▶ Pornește riff-ul"; paintBeat(-1); }
+    else {
+      loopStart(paintBeat);
+      btn.textContent = "■ Oprește riff-ul";
+      state.done[0] = true; renderStepsNav();
+    }
+  });
+}
+
+/* ---- Pasul 2: Conceptul ---- */
+function stepConcept(stage){
+  stage.innerHTML =
+    "<h2>2 · Unde locuiesc E și A</h2>" +
+    '<p class="sub">Pe corzile groase, două ancore îți dau harta întregului gât: <b>E</b> și <b>A</b>. ' +
+    "Fiecare fret = un semiton. De la E liber (coarda 6) la fretul 5 ajungi la A; de la A liber (coarda 5) " +
+    "la fretul 7 ajungi la E. Apasă pe orice punct de pe gât ca să-l auzi" +
+    (state.strings === 7 ? " — inclusiv coarda 7, B jos: E e la fretul 5, A la fretul 10." : ".") + "</p>" +
+    '<div class="row"><div class="seg" role="group" aria-label="Filtru ancore">' +
+    '<button type="button" data-f="both"' + (state.conceptFilter === "both" ? ' class="on"' : "") + ">E + A</button>" +
+    '<button type="button" data-f="E"' + (state.conceptFilter === "E" ? ' class="on"' : "") + ">doar E</button>" +
+    '<button type="button" data-f="A"' + (state.conceptFilter === "A" ? ' class="on"' : "") + ">doar A</button>" +
+    '</div><span id="fbReadout" class="mono" style="color:var(--muted);font-size:14px"></span></div>' +
+    '<div class="fb-wrap" id="fbBox">' + fretboardHTML(anchorHighlights(state.conceptFilter), true) + "</div>" +
+    '<div class="legend"><span><span class="dot" style="background:var(--amber)"></span>E (mi) — tonica riff-ului</span>' +
+    '<span><span class="dot" style="background:var(--teal)"></span>A (la) — a doua ancoră</span>' +
+    "<span>numărul de lângă literă e octava: E2 ≠ E3 · 0 = coardă liberă</span></div>" +
+    '<p class="sub" style="margin-top:16px">Regula care leagă ancorele, fără memorat: <b>coarda 6, fretul 5 = A2</b> ' +
+    "(aceeași înălțime cu coarda 5 liberă, tot A2) și <b>coarda 5, fretul 7 = E3</b> (aceeași înălțime cu coarda 6, fretul 12). " +
+    "Dacă știi E și A pe corzile 6 și 5, știi unde ești oriunde pe gât — restul notelor se numără de la ancore.</p>" +
+    srcFooter("Ted Greene, Chord Chemistry + Guthrie Govan, Creative Guitar 1",
+      "„Fingerboard chart / string relationships” + „Theory Without Tears”",
+      "relațiile dintre corzi și octavele, dar cântate pe gât, nu citite dintr-un tabel") +
+    navRow("Auzi", "Cânți, cu detecție");
+  function bind(){
+    bindFretboardClicks(stage.querySelector("#fbBox"), function(midi, sn, fret){
+      var pc = NOTE_NAMES[midi % 12];
+      stage.querySelector("#fbReadout").textContent =
+        "coarda " + sn + " · fretul " + fret + " = " + midiName(midi) +
+        (SOLFEGE[pc] ? " (" + SOLFEGE[pc] + ")" : "");
+      state.done[1] = true; renderStepsNav();
+    });
+  }
+  bind();
+  stage.querySelectorAll("[data-f]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.conceptFilter = b.dataset.f;
+      stage.querySelectorAll("[data-f]").forEach(function(x){ x.classList.toggle("on", x === b); });
+      stage.querySelector("#fbBox").innerHTML = fretboardHTML(anchorHighlights(state.conceptFilter), true);
+      bind();
+    });
+  });
+}
+
+/* ---- Pasul 3: Cânți cu detecție ---- */
+function promptPool(){
+  var pool = [
+    { note:"E", string:6, fret:0 }, { note:"A", string:6, fret:5 },
+    { note:"E", string:6, fret:12 }, { note:"A", string:5, fret:0 },
+    { note:"E", string:5, fret:7 }, { note:"A", string:5, fret:12 },
+    { note:"E", string:4, fret:2 }, { note:"A", string:4, fret:7 },
+    { note:"E", string:3, fret:9 }, { note:"A", string:3, fret:2 }
+  ];
+  if (state.strings === 7){
+    pool.push({ note:"E", string:7, fret:5 }, { note:"A", string:7, fret:10 });
+  }
+  return pool.map(function(p){
+    p.midi = STRING_MIDI[p.string] + p.fret;
+    p.full = midiName(p.midi); /* ex. E2, A2, E3 — octava face parte din țintă */
+    return p;
+  });
+}
+function stepPlay(stage){
+  if (!state.play){
+    state.play = { queue: shuffle(promptPool()).slice(0, 8), idx:0, hint:false,
+                   startedAt:null, finished:false, wrongThis:0 };
+  }
+  var P = state.play;
+  var cur = P.queue[P.idx];
+  var modeNote = state.manual
+    ? '<div class="alert"><b>Mod manual (rezervă).</b> Detecția e oprită, deci confirmi tu fiecare notă. ' +
+      'Apasă „Pornește intrarea” în panoul din dreapta ca jocul să verifice singur.</div>'
+    : (!state.micOn
+      ? '<div class="alert"><b>Intrarea audio nu e pornită.</b> Apasă „Pornește intrarea” în panoul din dreapta ' +
+        '(varianta locală). Fără ea, jocul nu te poate auzi.</div>'
+      : "");
+  if (P.finished || !cur){
+    var avg = state.stats.times.length
+      ? (state.stats.times.reduce(function(a,b){return a+b;},0) / state.stats.times.length / 1000).toFixed(1) : "—";
+    stage.innerHTML =
+      "<h2>3 · Gata runda</h2>" +
+      '<p class="sub">Ai găsit toate cele 8 ancore, în ordine aleatorie. Asta e harta gâtului în forma ei utilă: ' +
+      "nu un tabel, ci <b>E și A oriunde ai nevoie de ele</b>, sub presiune ușoară de timp.</p>" +
+      '<div class="stat-row">' +
+      '<div class="stat"><div class="v">' + state.stats.correct + '</div><div class="k">note corecte</div></div>' +
+      '<div class="stat"><div class="v">' + state.stats.wrong + '</div><div class="k">note greșite auzite</div></div>' +
+      '<div class="stat"><div class="v">' + avg + ' s</div><div class="k">timp mediu / ancoră</div></div></div>' +
+      '<div class="row" style="margin-top:18px"><button class="btn ghost" id="againBtn" type="button">↻ Încă o rundă (ordine nouă)</button></div>' +
+      srcFooter("Mick Goodrick, The Advancing Guitarist + Al Di Meola, A Guide to Chords, Scales & Arpeggios",
+        "exerciții deschise cu constrângeri + precizie și acuratețe",
+        "o singură sarcină clară, repetată în contexte diferite, până devine reflex muzical") +
+      navRow("Conceptul", "Variația ta");
+    stage.querySelector("#againBtn").addEventListener("click", function(){
+      state.play = null; renderStep(2, true);
+    });
+    return;
+  }
+  var highlights = {};
+  if (P.hint) highlights[cur.string + ":" + cur.fret] = { cls:"show-target", label:cur.full };
+  stage.innerHTML =
+    "<h2>3 · Cânți ancora cerută</h2>" +
+    '<p class="sub">Fiecare țintă e spusă complet: <b>notă + octavă, coardă, fret</b>. Detecția verifică octava exactă — ' +
+    "<b>E2</b> (coarda 6 liberă) nu trece drept <b>E3</b> (coarda 6, fretul 12), deși ambele sunt „E pe coarda 6”. " +
+    "Cânți o singură notă, clean; ordinea e aleatorie reală. Detecția aude înălțimea, nu coarda: aceeași înălțime " +
+    "cântată în alt loc sună identic, dar caut-o unde ți se cere — acolo e antrenamentul de hartă.</p>" +
+    modeNote +
+    '<div class="progress-dots">' + P.queue.map(function(_, i){
+        return '<i class="' + (i < P.idx ? "done" : i === P.idx ? "now" : "") + '"></i>';
+      }).join("") + "</div>" +
+    '<div class="prompt-card"><div class="big-note">' + cur.full +
+      ' <span style="font-size:.42em;color:var(--muted);font-weight:600">(' + SOLFEGE[cur.note] + ")</span></div>" +
+      '<div class="where"><b>' + cur.full + "</b> · coarda <b>" + cur.string + "</b> (" + STRING_LABEL[cur.string] + ") · " +
+      (cur.fret === 0 ? "<b>liberă</b> (fretul 0)" : "<b>fretul " + cur.fret + "</b>") + "</div>" +
+      '<div class="feedback info" id="playFeedback">' +
+      (state.manual ? "Cânt-o, apoi confirmă mai jos." : "Te ascult… cântă nota.") + "</div>" +
+      '<div class="row" style="justify-content:center;margin-top:8px">' +
+      (P.hint ? "" : '<button class="btn ghost small" id="hintBtn" type="button">Arată-mi-o pe gât</button>') +
+      '<button class="btn ghost small" id="hearBtn" type="button">♪ Auzi nota-țintă</button>' +
+      (state.manual ? '<button class="btn teal small" id="confirmBtn" type="button">Am cântat-o corect</button>' : "") +
+      "</div></div>" +
+    '<div class="fb-wrap">' + fretboardHTML(highlights, false) + "</div>" +
+    srcFooter("Mick Goodrick, The Advancing Guitarist + Al Di Meola, A Guide to Chords, Scales & Arpeggios",
+      "exerciții deschise cu constrângeri + precizie și acuratețe",
+      "o singură sarcină clară, repetată în contexte diferite, până devine reflex muzical") +
+    navRow("Conceptul", "Variația ta");
+  P.startedAt = Date.now();
+  var hintBtn = stage.querySelector("#hintBtn");
+  if (hintBtn) hintBtn.addEventListener("click", function(){ P.hint = true; renderStep(2, true); });
+  stage.querySelector("#hearBtn").addEventListener("click", function(){ pluck(cur.midi, null, 1.1, 0.28, true); });
+  var confirmBtn = stage.querySelector("#confirmBtn");
+  if (confirmBtn) confirmBtn.addEventListener("click", function(){ playSuccess(stage, true); });
+}
+function playFeedback(stage, text, cls){
+  var f = stage.querySelector("#playFeedback");
+  if (f){ f.textContent = text; f.className = "feedback " + cls; }
+}
+function playSuccess(stage, manual){
+  var P = state.play;
+  if (!P || P.finished) return;
+  state.stats.correct++;
+  if (P.startedAt) state.stats.times.push(Date.now() - P.startedAt);
+  playFeedback(stage, manual ? "Notat. Următoarea ancoră…" : "Exact. Următoarea ancoră…", "ok");
+  P.idx++; P.hint = false; P.wrongThis = 0;
+  if (P.idx >= P.queue.length){ P.finished = true; state.done[2] = true; renderStepsNav(); }
+  setTimeout(function(){ if (state.lesson === "u1" && state.step === 2) renderStep(2, true); }, 650);
+}
+onDetectedNote(function(midi){
+  if (state.lesson !== "u1" || state.step !== 2 || state.manual) return;
+  var P = state.play;
+  if (!P || P.finished) return;
+  var cur = P.queue[P.idx];
+  if (!cur) return;
+  var stage = document.getElementById("stage");
+  if (midi === cur.midi){ playSuccess(stage, false); return; }
+  state.stats.wrong++; P.wrongThis++;
+  var heard = midiName(midi);
+  if (midi % 12 === cur.midi % 12)
+    playFeedback(stage, "Ai cântat " + heard + " — nota e bună, octava nu. Ținta e " + cur.full +
+      ": coarda " + cur.string + ", " + (cur.fret === 0 ? "liberă." : "fretul " + cur.fret + "."), "bad");
+  else
+    playFeedback(stage, "Am auzit " + heard + ". Ținta e " + cur.full + " — coarda " + cur.string +
+      ", " + (cur.fret === 0 ? "liberă" : "fretul " + cur.fret) +
+      (P.wrongThis >= 2 && !P.hint ? ". Apasă „Arată-mi-o pe gât” dacă vrei ajutorul." : "."), "bad");
+});
+
+/* ---- Pasul 4: Variația — întrebare–răspuns peste backing ----
+   Riff-ul întreabă (2 măsuri, cu chitara jocului), backing-ul continuă singur
+   (2 măsuri, fără riff) și tu răspunzi cu o secvență scurtă de ținte, în
+   ordine, pe groove. Nu e „detectează E, apoi G” la întâmplare: fiecare
+   secvență are un sens — culoare minoră → acasă, respectiv urcare → acasă. */
+var VAR_ROUNDS = [
+  {
+    title: "Răspunsul care închide",
+    why: "<b>G3</b> e terța minoră — nota care spune „suntem în minor”. <b>E3</b> e tonica, acasă. " +
+      "Coborârea G3 → E3 peste backing sună ca o frază încheiată, nu ca două note izolate: prima colorează, a doua rezolvă.",
+    seq: [
+      { midi:55, full:"G3", where:"coarda 3 (G) · liberă, fretul 0", role:"terța minoră — culoarea" },
+      { midi:52, full:"E3", where:"coarda 4 (D) · fretul 2", role:"tonica — acasă" }
+    ]
+  },
+  {
+    title: "Răspunsul care urcă și aterizează",
+    why: "<b>A2</b> e ancora a doua, <b>B2</b> e cvinta — tensiune care cere continuare, <b>E3</b> închide. " +
+      "Urcarea A2 → B2 → E3 e scheletul a jumătate din riff-urile în E minor: pleci de pe ancoră, creezi tensiune, aterizezi acasă, pe timp.",
+    seq: [
+      { midi:45, full:"A2", where:"coarda 5 (A) · liberă, fretul 0", role:"ancora a doua" },
+      { midi:47, full:"B2", where:"coarda 5 (A) · fretul 2", role:"cvinta — tensiunea" },
+      { midi:52, full:"E3", where:"coarda 4 (D) · fretul 2", role:"tonica — acasă" }
+    ]
+  }
+];
+function stepVariation(stage){
+  if (!state.variation)
+    state.variation = { round:0, phase:"ready", idx:0, extra:0 };
+  var V = state.variation;
+  if (V.round >= VAR_ROUNDS.length){
+    stage.innerHTML =
+      "<h2>4 · Ai răspuns riff-ului, de două ori</h2>" +
+      '<p class="sub">Același riff, două răspunsuri cu sens diferit: <b>G3 → E3</b> închide, ' +
+      "<b>A2 → B2 → E3</b> urcă și aterizează. Asta e diferența dintre shape și frază: nu notele în sine, " +
+      "ci <b>ordinea lor peste groove și nota pe care termini</b>. În unitățile următoare, răspunsurile " +
+      "devin terțe și septime peste acorduri care se schimbă.</p>" +
+      '<div class="row"><button class="btn ghost" id="varAgain" type="button">↻ Reia cele două răspunsuri</button></div>' +
+      srcFooter("Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist",
+        "„The 'Wrong' Notes” + variație sub constrângere",
+        "întrebare–răspuns peste backing: țintele și ordinea sunt date, ritmul și drumul dintre ele sunt ale tale") +
+      navRow("Cânți", "Ideea salvată");
+    stage.querySelector("#varAgain").addEventListener("click", function(){
+      state.variation = null; renderStep(3, true);
+    });
+    return;
+  }
+  var R = VAR_ROUNDS[V.round];
+  var modeNote = state.manual
+    ? '<div class="alert"><b>Mod manual (rezervă).</b> Confirmi tu răspunsul, fără verificare.</div>'
+    : (!state.micOn ? '<div class="alert"><b>Intrarea audio nu e pornită.</b> Pornește-o din panoul din dreapta ca răspunsul să fie verificat.</div>' : "");
+  var phaseLabel = V.phase === "riff" ? "① Ascultă riff-ul — nu cânta încă"
+    : V.phase === "window" ? "② Acum tu — răspunde peste backing"
+    : V.phase === "done" ? "✓ Răspuns complet"
+    : "Pregătit când ești tu";
+  var feedback = V.feedback ||
+    (V.phase === "riff" ? "Riff-ul întreabă. Pregătește prima notă: " + R.seq[0].full + " (" + R.seq[0].where + ")."
+    : V.phase === "window" ? "Backing-ul continuă fără riff — cântă secvența în ordine: " +
+        R.seq.map(function(n){ return n.full; }).join(" → ") + "."
+    : "Apasă start: riff-ul cântă 2 măsuri, apoi backing-ul rămâne singur 2 măsuri pentru răspunsul tău.");
+  stage.innerHTML =
+    "<h2>4 · Răspunde riff-ului</h2>" +
+    '<p class="sub">Runda ' + (V.round + 1) + " din 2 · <b>" + esc(R.title) + "</b>. Cum funcționează, pas cu pas:</p>" +
+    '<div class="explain-box" style="margin:0 0 14px"><p>' +
+    "<b>1.</b> Riff-ul cântă 2 măsuri peste backing (chitara jocului). Tu doar asculți și te pregătești.<br>" +
+    "<b>2.</b> Riff-ul tace, dar <b>backing-ul continuă</b> încă 2 măsuri — pian, pad, bas, tobe. Acolo răspunzi tu, pe groove.<br>" +
+    "<b>3.</b> Cânți secvența de mai jos <b>în ordine</b>. Poți adăuga note între ele sau lăsa pauze — ritmul e al tău. " +
+    "Doar țintele, în ordine, trebuie auzite înainte să se termine fereastra.</p>" +
+    '<p style="margin-top:8px">' + R.why + "</p></div>" + modeNote +
+    '<div class="prompt-card"><div class="phase-label" id="varPhase">' + esc(phaseLabel) + "</div>" +
+    '<div class="seq" id="varSeq">' + R.seq.map(function(n, i){
+        var cls = "seq-step" + (V.phase === "window" && i === V.idx ? " now" : "") +
+                  ((V.phase === "done" || i < V.idx) ? " done" : "");
+        return (i ? '<span class="seq-arrow">→</span>' : "") +
+          '<div class="' + cls + '"><div class="sn">nota ' + (i + 1) + (i < V.idx || V.phase === "done" ? " ✓" : "") + '</div>' +
+          '<div class="big">' + n.full + '</div><div class="where2">' + esc(n.where) + "</div>" +
+          '<div class="where2">' + esc(n.role) + "</div></div>";
+      }).join("") + "</div>" +
+    '<div class="feedback info" id="varFeedback">' + esc(feedback) + "</div>" +
+    '<div class="row" style="justify-content:center;margin-top:8px">' +
+    '<button class="btn" id="varPlay" type="button">' +
+      (V.phase === "riff" || V.phase === "window" ? "↻ Reia runda" : "▶ Start — riff, apoi răspunsul tău") + "</button>" +
+    '<button class="btn ghost small" id="varHear" type="button">♪ Auzi secvența</button>' +
+    (state.manual && V.phase === "window" ? '<button class="btn teal small" id="varConfirm" type="button">Am cântat secvența</button>' : "") +
+    "</div></div>" +
+    beatbarHTML() +
+    '<p class="hint" style="color:var(--faint);font-size:13px;margin:8px 0 0">Bara de mai sus: primele 2 măsuri = riff-ul, ' +
+    "următoarele 2 = fereastra ta de răspuns. Dacă fereastra se termină înainte să termini secvența, runda se reia — fără penalizare.</p>" +
+    srcFooter("Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist",
+      "„The 'Wrong' Notes” + variație sub constrângere",
+      "întrebare–răspuns peste backing: țintele și ordinea sunt date, ritmul și drumul dintre ele sunt ale tale") +
+    navRow("Cânți", "Ideea salvată");
+  stage.querySelector("#varHear").addEventListener("click", function(){
+    var ctx = audioCtx(), t = ctx.currentTime + 0.05;
+    R.seq.forEach(function(n, i){ pluck(n.midi, t + i * 0.55, 0.9, 0.30, true); });
+  });
+  stage.querySelector("#varPlay").addEventListener("click", function(){
+    V.phase = "riff"; V.idx = 0; V.extra = 0; V.feedback = null;
+    loop.highlightE = true;
+    var stepsSeen = 0;
+    loop.onEnd = function(){
+      if (V.phase === "done") return;
+      V.phase = "ready"; V.idx = 0;
+      V.feedback = "Fereastra s-a terminat înainte de ultima notă. Reia runda — aceeași secvență, mai simplu: " +
+        R.seq.map(function(n){ return n.full; }).join(" → ") + ", fără note în plus.";
+      if (state.lesson === "u1" && state.step === 3) renderStep(3, true);
+    };
+    /* 2 cicluri: primul cu riff, al doilea doar backing (fereastra de răspuns) */
+    loopStart(function(s){
+      paintBeat(s);
+      stepsSeen++;
+      /* fereastra se deschide exact după cele 32 de pași ai riff-ului */
+      if (stepsSeen === STEPS + 1 && V.phase === "riff"){
+        V.phase = "window";
+        if (state.lesson === "u1" && state.step === 3) renderStep(3, true);
+      }
+    }, 2, { riffOffCycles:[1] });
+    renderStep(3, true);
+  });
+  var vc = stage.querySelector("#varConfirm");
+  if (vc) vc.addEventListener("click", function(){ variationSuccess(stage); });
+}
+function variationSuccess(stage){
+  var V = state.variation;
+  if (!V || V.phase !== "window") return;
+  V.phase = "done"; V.feedback = null;
+  loopStop(); loop.onEnd = null;
+  var R = VAR_ROUNDS[V.round];
+  var f = stage.querySelector("#varFeedback");
+  if (f){
+    f.textContent = "Răspuns complet: " + R.seq.map(function(n){ return n.full; }).join(" → ") +
+      (V.extra ? " (cu " + V.extra + (V.extra === 1 ? " notă" : " note") + " în plus, ale tale)." : ". Curat, fără note în plus.");
+    f.className = "feedback ok";
+  }
+  var ph = stage.querySelector("#varPhase");
+  if (ph) ph.textContent = "✓ Răspuns complet";
+  V.round++;
+  if (V.round >= VAR_ROUNDS.length){ state.done[3] = true; renderStepsNav(); }
+  else { V.phase = "ready"; V.idx = 0; }
+  setTimeout(function(){ if (state.lesson === "u1" && state.step === 3) renderStep(3, true); }, 1400);
+}
+onDetectedNote(function(midi){
+  if (state.lesson !== "u1" || state.step !== 3 || state.manual) return;
+  var V = state.variation;
+  if (!V || V.phase !== "window" || V.round >= VAR_ROUNDS.length) return;
+  var R = VAR_ROUNDS[V.round];
+  var target = R.seq[V.idx];
+  var stage = document.getElementById("stage");
+  if (midi === target.midi){
+    V.idx++;
+    if (V.idx >= R.seq.length){ variationSuccess(stage); return; }
+    V.feedback = "✓ " + target.full + ". Următoarea: " + R.seq[V.idx].full + " (" + R.seq[V.idx].where + ").";
+    renderStep(3, true);
+    return;
+  }
+  /* notă în plus între ținte: permisă, e frazarea ta — dar o notă-țintă
+     cântată prea devreme nu sare peste ordine */
+  var later = R.seq.slice(V.idx + 1).some(function(n){ return n.midi === midi; });
+  if (later){
+    V.feedback = "Am auzit " + midiName(midi) + " — e în secvență, dar mai târziu. Întâi " +
+      target.full + " (" + target.where + "), apoi restul, în ordine.";
+  } else if (midi % 12 === target.midi % 12){
+    V.feedback = "Am auzit " + midiName(midi) + " — nota bună, octava greșită. Ținta e " +
+      target.full + " (" + target.where + ").";
+  } else {
+    V.extra++;
+    V.feedback = "Notă în plus (" + midiName(midi) + ") — e voie, e frazarea ta. Ținta următoare rămâne " +
+      target.full + ".";
+  }
+  var f = stage.querySelector("#varFeedback");
+  if (f){ f.textContent = V.feedback; f.className = "feedback info"; }
+});
+
+/* ---- Pasul 5: Ideea salvată ---- */
+var IDEAS_KEY = "guitar-theory-lessons-ideas-v1";
+function loadIdeas(){
+  try { return JSON.parse(localStorage.getItem(IDEAS_KEY) || "[]"); } catch(e){ return []; }
+}
+function saveIdeas(list){
+  try { localStorage.setItem(IDEAS_KEY, JSON.stringify(list)); } catch(e){}
+}
+function stepIdea(stage){
+  if (!state.capture) state.capture = { notes:[], recording:false, lastAt:0 };
+  var C = state.capture;
+  var avg = state.stats.times.length
+    ? (state.stats.times.reduce(function(a,b){return a+b;},0) / state.stats.times.length / 1000).toFixed(1) : null;
+  var ideas = loadIdeas();
+  stage.innerHTML =
+    "<h2>5 · Ideea ta, salvată</h2>" +
+    '<p class="sub">Ultimul minut e al tău: riff-ul cântă în buclă, tu improvizezi peste el cu ancorele de azi — ' +
+    "<b>E și A ca puncte de sprijin</b>, pauze între fraze. Jocul notează notele auzite și le salvează ca primă idee, " +
+    "reluabilă data viitoare. " + (state.manual || !state.micOn
+      ? "Fără detecție, construiești fraza apăsând pe gâtul de mai jos."
+      : "Dacă vrei, poți adăuga note și apăsând pe gât.") + "</p>" +
+    (avg ? '<div class="stat-row" style="margin:0 0 16px">' +
+      '<div class="stat"><div class="v">' + state.stats.correct + '</div><div class="k">ancore corecte</div></div>' +
+      '<div class="stat"><div class="v">' + state.stats.wrong + '</div><div class="k">note greșite auzite</div></div>' +
+      '<div class="stat"><div class="v">' + avg + ' s</div><div class="k">timp mediu / ancoră</div></div></div>' : "") +
+    '<div class="row"><button class="btn" id="capBtn" type="button">' +
+      (C.recording ? "■ Oprește înregistrarea" : "● Înregistrează peste riff") + "</button>" +
+      '<button class="btn ghost small" id="capClear" type="button">Șterge fraza</button></div>' +
+    beatbarHTML() +
+    '<div class="capture-notes" id="capNotes" style="margin-top:14px">' +
+      (C.notes.length ? esc(C.notes.map(midiName).join("  ·  "))
+        : '<span class="empty">Fraza ta apare aici, notă cu notă…</span>') + "</div>" +
+    '<div class="fb-wrap" id="capFb">' + fretboardHTML(anchorHighlights("both"), true) + "</div>" +
+    '<div class="row" style="margin-top:14px;align-items:stretch">' +
+      '<input type="text" id="ideaName" placeholder="Numele ideii (ex. primul riff în E minor)" ' +
+      'style="flex:1;min-width:220px" maxlength="80">' +
+      '<button class="btn teal" id="ideaSave" type="button"' + (C.notes.length ? "" : " disabled") + ">Salvează ideea</button></div>" +
+    '<p class="hint" style="color:var(--faint);font-size:13px;margin:8px 0 0">Ideile se salvează doar în browserul ăsta, pe PC-ul ăsta.</p>' +
+    '<div id="ideasList">' + ideasListHTML() + "</div>" +
+    criteriaHTML() +
+    srcFooter("Mick Goodrick, The Advancing Guitarist + Guthrie Govan, Creative Guitar 1",
+      "studiul construit de tine + „General Stuff” (de ce cânți așa)",
+      "sesiunea se termină cu o idee a ta, nu cu un test bifat — mecanismul anti-uitare") +
+    navRow("Variația ta", null);
+  bindFretboardClicks(stage.querySelector("#capFb"), function(midi){
+    C.notes.push(midi);
+    if (C.notes.length > 48) C.notes.shift();
+    renderStep(4, true);
+  });
+  stage.querySelector("#capBtn").addEventListener("click", function(){
+    if (C.recording){ C.recording = false; loopStop(); paintBeat(-1); renderStep(4, true); }
+    else {
+      C.recording = true;
+      loop.highlightE = false;
+      loopStart(paintBeat);
+      renderStep(4, true);
+    }
+  });
+  stage.querySelector("#capClear").addEventListener("click", function(){
+    C.notes = []; renderStep(4, true);
+  });
+  stage.querySelector("#ideaSave").addEventListener("click", function(){
+    if (!C.notes.length) return;
+    var name = stage.querySelector("#ideaName").value.trim() ||
+      ("Ideea " + (loadIdeas().length + 1) + " — E minor");
+    var list = loadIdeas();
+    list.unshift({ name:name, notes:C.notes.slice(),
+      when:new Date().toLocaleString("ro-RO", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }) });
+    saveIdeas(list);
+    C.notes = []; C.recording = false; loopStop();
+    state.done[4] = true; renderStepsNav();
+    renderStep(4, true);
+  });
+  bindIdeaButtons(stage);
+  bindCriteria(stage);
+}
+onDetectedNote(function(midi){
+  if (state.lesson !== "u1" || state.step !== 4 || state.manual) return;
+  var C = state.capture;
+  if (!C || !C.recording) return;
+  var now = Date.now();
+  if (now - C.lastAt < 220) return;
+  if (C.notes.length && C.notes[C.notes.length - 1] === midi && now - C.lastAt < 700) return;
+  C.lastAt = now;
+  C.notes.push(midi);
+  if (C.notes.length > 48) C.notes.shift();
+  var box = document.getElementById("capNotes");
+  if (box) box.textContent = C.notes.map(midiName).join("  ·  ");
+  var saveBtn = document.getElementById("ideaSave");
+  if (saveBtn) saveBtn.disabled = false;
+});
+function criteriaHTML(){
+  var qs = [
+    { id:"detect", q:"Detecția a recunoscut notele corect?" },
+    { id:"latency", q:"Răspunsul a venit imediat după notă?" },
+    { id:"music", q:"Ai simțit că ai cântat, nu că ai dat un test?" }
+  ];
+  return '<h3 style="margin:26px 0 4px;font-size:18px">Verdictul prototipului</h3>' +
+    '<p class="sub" style="margin-bottom:0">Notează-le sincer — din ele decidem dacă construim tot jocul pe ruta asta.</p>' +
+    '<div class="criteria">' + qs.map(function(item){
+      return '<div class="crit"><div class="q">' + esc(item.q) + '</div><div class="opts">' +
+        ["Da","Parțial","Nu"].map(function(opt){
+          return '<button type="button" data-crit="' + item.id + '" data-val="' + opt + '"' +
+            (state.criteria[item.id] === opt ? ' class="on"' : "") + ">" + opt + "</button>";
+        }).join("") + "</div></div>";
+    }).join("") + "</div>" +
+    '<div class="row" style="margin-top:14px"><button class="btn ghost small" id="copyVerdict" type="button">Copiază verdictul</button>' +
+    '<span id="copyMsg" style="color:var(--muted);font-size:14px"></span></div>';
+}
+function bindCriteria(stage){
+  stage.querySelectorAll("[data-crit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.criteria[b.dataset.crit] = b.dataset.val;
+      stage.querySelectorAll('[data-crit="' + b.dataset.crit + '"]').forEach(function(x){
+        x.classList.toggle("on", x === b);
+      });
+    });
+  });
+  var copyBtn = stage.querySelector("#copyVerdict");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var avg = state.stats.times.length
+      ? (state.stats.times.reduce(function(a,b){return a+b;},0) / state.stats.times.length / 1000).toFixed(1) : "—";
+    var text = "Prototip U1 — verdict:\n" +
+      "• Detecție corectă: " + (state.criteria.detect || "nenotat") + "\n" +
+      "• Latență imediată: " + (state.criteria.latency || "nenotat") + "\n" +
+      "• S-a simțit a cântat: " + (state.criteria.music || "nenotat") + "\n" +
+      "• Ancore: " + state.stats.correct + " corecte, " + state.stats.wrong +
+      " greșite, timp mediu " + avg + " s\n" +
+      "• Intrare: " + (state.manual ? "mod manual" : (mic.deviceLabel || "detecție pornită")) +
+      ", " + state.strings + " corzi";
+    var msg = stage.querySelector("#copyMsg");
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = "Copiat — lipește-l în chat."; },
+        function(){ msg.textContent = text; });
+    } else msg.textContent = text;
+  });
+}
+
+
+/* ============================== lecția avansată (preview U4/U5) ============================== */
+/* Progresie originală i–VI–III–VII în E minor, 84 BPM. Aceeași colecție de note
+   (E Aeolian / G major) peste toate acordurile — se schimbă funcția, nu scala. */
+var ADV_BPM = 84, ADV_STEPS = 64; /* 4 măsuri × 16 șaisprezecimi */
+function prettyNote(name){ return String(name).replace(/#/g, "♯"); }
+var ADV_CHORDS = [
+  { name:"Em9", rn:"i", fn:"acasă, dar deschis",
+    formula:"1 ♭3 5 ♭7 9 = E G B D F♯",
+    tones:{4:["1","show-root"],7:["♭3","show-third"],11:["5","show-fifth"],2:["♭7","show-seventh"],6:["9","show-color"]},
+    targets:[{pc:7,name:"G",role:"♭3 — spune că e minor"},{pc:2,name:"D",role:"♭7 — culoarea Em7"},{pc:6,name:"F#",role:"9 — culoarea modernă"}],
+    skeleton:{midi:67,name:"G",where:"coarda 2, fretul 8"},
+    voicing:[55,59,62,66], bass:{0:40,7:52,10:47},
+    explain:"<b>G (♭3)</b> e nota care face acordul minor — dacă aterizezi pe ea, urechea știe unde e acasă. <b>F♯ (9)</b> e culoarea care scoate Em din folk și îl duce în fusion: nu definește acordul, îl îmbracă." },
+  { name:"Cmaj7♯11", rn:"VI", fn:"lumina — ♯11 e F♯",
+    formula:"1 3 5 7 ♯11 = C E G B F♯",
+    tones:{0:["1","show-root"],4:["3","show-third"],7:["5","show-fifth"],11:["7","show-seventh"],6:["♯11","show-color"]},
+    targets:[{pc:4,name:"E",role:"3 — terța majoră"},{pc:11,name:"B",role:"7 — septima mare, visătoare"},{pc:6,name:"F#",role:"♯11 — tensiunea luminoasă"}],
+    skeleton:{midi:64,name:"E",where:"coarda 3, fretul 9"},
+    voicing:[52,55,59,66], bass:{0:36,7:48,10:43},
+    explain:"Același <b>F♯</b> care era 9 peste Em devine <b>♯11</b> peste C — nota n-a mișcat, funcția s-a schimbat. <b>B (7)</b> e nota visătoare a Cmaj7; <b>E (3)</b> e aterizarea sigură." },
+  { name:"G(add9)", rn:"III", fn:"respirația majoră",
+    formula:"1 3 5 9 = G B D A (F♯ = 7, culoare)",
+    tones:{7:["1","show-root"],11:["3","show-third"],2:["5","show-fifth"],9:["9","show-color"],6:["7","show-seventh"]},
+    targets:[{pc:11,name:"B",role:"3 — terța majoră"},{pc:2,name:"D",role:"5 — stabilă, deschisă"},{pc:9,name:"A",role:"9 — culoare, cere continuare"}],
+    skeleton:{midi:62,name:"D",where:"coarda 3, fretul 7"},
+    voicing:[55,59,62,69], bass:{0:43,7:55,10:50},
+    explain:"<b>B (3)</b> confirmă majorul. <b>A (9)</b> e nota care nu te lasă să te oprești — sună a întrebare, perfectă înainte de D/F♯. F♯ ca 7 e culoare permisă, dar nu o lăsa să sune a greșeală: rezolv-o spre G sau E." },
+  { name:"D/F♯", rn:"VII", fn:"împinge înapoi spre Em",
+    formula:"1 3 5 9 = D F♯ A E, cu basul pe F♯",
+    tones:{2:["1","show-root"],6:["3","show-third"],9:["5","show-fifth"],4:["9","show-color"]},
+    targets:[{pc:6,name:"F#",role:"3 — și basul acordului"},{pc:9,name:"A",role:"5 — deschisă"},{pc:4,name:"E",role:"9 — anticipă Em-ul următor"}],
+    skeleton:{midi:66,name:"F#",where:"coarda 2, fretul 7"},
+    voicing:[54,57,62,64], bass:{0:42,7:54,10:45},
+    explain:"Basul <b>F♯</b> urcă semiton spre G și trage tot ciclul înapoi spre Em. <b>E (9)</b> peste D e anticipare: cânți nota de acasă cu o măsură mai devreme și progresia pare că respiră." }
+];
+/* frază originală întrebare–răspuns, în poziția 5–12 (pas de șaisprezecime -> midi) */
+var ADV_PHRASE = {0:71,4:69,7:67, 16:66,22:64,28:62, 34:70,36:71,42:69, 50:65,52:66,60:64};
+var adv = {
+  step:0, done:[false,false,false,false,false],
+  currentBar:-1, currentStep:-1, stepInBar:-1,
+  hearMode:null, hearSkeleton:true, conceptChord:0,
+  play:null, variation:null, capture:null, criteria:{}
+};
+var advLoop = { playing:false, timer:null, step:0, nextTime:0, cyclesLeft:Infinity, cycle:0,
+                opts:{}, onStepUI:null, onEndUI:null };
+function advLoopStart(opts){
+  var ctx = audioCtx();
+  advLoopStop();
+  opts = opts || {};
+  advLoop.opts = opts;
+  advLoop.onStepUI = opts.onStep || null;
+  advLoop.onEndUI = opts.onEnd || null;
+  advLoop.cyclesLeft = (opts.cycles == null ? Infinity : opts.cycles);
+  advLoop.playing = true; advLoop.step = 0; advLoop.cycle = 0;
+  advLoop.nextTime = ctx.currentTime + 0.08;
+  var spb = 60 / ADV_BPM / 4;
+  advLoop.timer = setInterval(function(){
+    while (advLoop.nextTime < ctx.currentTime + 0.14){
+      scheduleAdvStep(advLoop.step, advLoop.nextTime);
+      (function(s2, t2){
+        var delay = Math.max(0, (t2 - ctx.currentTime) * 1000);
+        setTimeout(function(){
+          if (!advLoop.playing) return;
+          adv.currentStep = s2;
+          adv.currentBar = Math.floor(s2 / 16);
+          adv.stepInBar = s2 % 16;
+          if (advLoop.onStepUI) advLoop.onStepUI(s2);
+        }, delay);
+      })(advLoop.step, advLoop.nextTime);
+      advLoop.step++;
+      if (advLoop.step >= ADV_STEPS){
+        advLoop.step = 0; advLoop.cycle++; advLoop.cyclesLeft--;
+        if (advLoop.cyclesLeft <= 0){
+          var endDelay = Math.max(0, (advLoop.nextTime + spb - ctx.currentTime) * 1000);
+          clearInterval(advLoop.timer); advLoop.timer = null;
+          setTimeout(function(){
+            advLoop.playing = false;
+            adv.currentBar = -1; adv.currentStep = -1; adv.stepInBar = -1;
+            if (advLoop.onEndUI) advLoop.onEndUI();
+          }, endDelay);
+          break;
+        }
+      }
+      advLoop.nextTime += spb;
+    }
+  }, 27);
+}
+function advLoopStop(){
+  if (advLoop.timer) clearInterval(advLoop.timer);
+  advLoop.timer = null; advLoop.playing = false;
+  adv.currentBar = -1; adv.currentStep = -1; adv.stepInBar = -1;
+}
+function scheduleAdvStep(s, t){
+  var bar = Math.floor(s / 16), st = s % 16, chord = ADV_CHORDS[bar];
+  var muted = advLoop.opts.muteLastBar && bar === 3;
+  var seed = advLoop.cycle * 128 + s;
+  var swing = (st % 2 === 1) ? 0.016 : 0;
+  function jit(amt){ return (Math.random() - 0.5) * 2 * amt; }
+  var barDur = 60 / ADV_BPM * 4;
+  /* tobe moi, cu ghost notes și deschidere la final de ciclu */
+  if (st === 0 || st === 8) kick(t + jit(0.002), 0.50 * (1 + jit(0.05)));
+  if (st === 10) kick(t, 0.34);
+  if (st === 4 || st === 12) snare(t + jit(0.0025), 0.26 * (1 + hum(seed, 0.06) + jit(0.05)));
+  if (st === 7 && bar % 2 === 1) snare(t + swing, 0.065);
+  if (st === 15 && bar === 2) snare(t + swing, 0.080);
+  if (st % 2 === 0) hat(t, st % 4 === 0 ? 0.065 : 0.046, bar === 3 && st === 14);
+  else hat(t + swing, 0.017 * (1 + hum(seed + 1, 0.25)), false);
+  /* pad cald sub tot acordul; în măsura goală se retrage, ca să ai loc */
+  if (st === 0 && !muted)
+    padChord(chord.voicing.concat([chord.voicing[3] + 12]), t, barDur + 0.3, 0.036);
+  if (st === 0 && muted)
+    padChord(chord.voicing, t, barDur + 0.3, 0.014);
+  /* pian electric: voicing arpeggiat la început de măsură, comping sincopat după */
+  if (!muted){
+    if (st === 0) pianoChord(chord.voicing, t + jit(0.003), 0.088 * (1 + jit(0.1)), 2.4, seed);
+    if (st === 7) pianoChord(chord.voicing.slice(1), t + swing, 0.058, 1.5, seed + 9);
+    if (st === 10) pianoChord(chord.voicing.slice(0, 3), t, 0.064, 1.6, seed + 17);
+    if (st === 14 && bar < 3){
+      var next = ADV_CHORDS[bar + 1];
+      pianoChord(next.voicing.slice(1), t, 0.050, 1.4, seed + 25); /* anticipare */
+    }
+  }
+  /* bas rotund pe patternul existent */
+  if (chord.bass[st] != null && (!muted || st === 0))
+    bassNote(chord.bass[st], t + (st % 2 ? swing : 0),
+             st === 0 ? 1.15 : 0.55, st === 0 ? 0.36 : 0.28);
+  /* scheletul și fraza: chitară în față, peste mix, fără swing — ținta e exactă */
+  if (advLoop.opts.skeleton && st === 0)
+    pluck(chord.skeleton.midi, t + jit(0.003), 1.25, 0.36 * (1 + jit(0.07)), true);
+  if (advLoop.opts.phrase && ADV_PHRASE[s] != null)
+    pluck(ADV_PHRASE[s], t + jit(0.004), 0.9, 0.38 * (1 + jit(0.09)), true);
+}
+function advChordCardsHTML(){
+  return '<div class="chord-row" id="advCards">' + ADV_CHORDS.map(function(c, i){
+    return '<div class="chord-card" data-bar="' + i + '"><div class="rn">' + c.rn +
+      ' · măsura ' + (i + 1) + '</div><div class="cn">' + esc(c.name) +
+      '</div><div class="fn">' + esc(c.fn) + "</div></div>";
+  }).join("") + '</div><div class="adv-progress"><i id="advProg"></i></div>';
+}
+function paintAdvCards(){
+  document.querySelectorAll("#advCards .chord-card").forEach(function(card){
+    card.classList.toggle("on", +card.dataset.bar === adv.currentBar);
+  });
+}
+function paintAdvProgress(s){
+  var bar = document.getElementById("advProg");
+  if (bar) bar.style.width = ((s + 1) / ADV_STEPS * 100) + "%";
+}
+function advPaintStep(s){ paintAdvCards(); paintAdvProgress(s); }
+function advModeNote(){
+  if (state.manual)
+    return '<div class="alert"><b>Mod manual (rezervă).</b> Detecția e oprită, deci confirmi tu aterizările. ' +
+      'Apasă „Pornește intrarea” în panoul din dreapta ca jocul să verifice singur.</div>';
+  if (!state.micOn)
+    return '<div class="alert"><b>Intrarea audio nu e pornită.</b> Apasă „Pornește intrarea” în panoul din dreapta ' +
+      '(varianta locală). Fără ea, jocul nu te poate auzi.</div>';
+  return "";
+}
+function advTargetMidi(pc){ return 62 + ((pc - 2 + 12) % 12); } /* registru D4–C♯5 */
+
+/* idei salvate — listă comună U1 + avansat */
+function ideasListHTML(){
+  return loadIdeas().map(function(idea, i){
+    var isAdv = idea.lesson === "adv";
+    var notes = idea.notes.map(function(m, j){
+      return midiName(m) + (idea.chords && idea.chords[j] && idea.chords[j] !== "—"
+        ? " (" + idea.chords[j] + ")" : "");
+    }).join("  ·  ");
+    return '<div class="idea"><div class="row between"><span><b>' + esc(idea.name) + '</b>' +
+      '<span class="tag ' + (isAdv ? "adv" : "u1") + '">' + (isAdv ? "Avansat U4/U5" : "U1") + "</span></span>" +
+      '<span class="when">' + esc(idea.when) + "</span></div>" +
+      (idea.context ? '<div class="when">' + esc(idea.context) + "</div>" : "") +
+      '<div class="notes">' + esc(notes) + "</div>" +
+      '<div class="row"><button class="btn ghost small" data-play-idea="' + i + '" type="button">▶ Ascult-o</button>' +
+      '<button class="btn ghost small" data-del-idea="' + i + '" type="button">Șterge</button></div></div>';
+  }).join("");
+}
+function bindIdeaButtons(stage){
+  stage.querySelectorAll("[data-play-idea]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var idea = loadIdeas()[+b.dataset.playIdea];
+      if (!idea) return;
+      var ctx = audioCtx(), t = ctx.currentTime + 0.05;
+      idea.notes.forEach(function(m, i){ pluck(m, t + i * 0.34, 0.5, 0.24, true); });
+    });
+  });
+  stage.querySelectorAll("[data-del-idea]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var list = loadIdeas(); list.splice(+b.dataset.delIdea, 1); saveIdeas(list);
+      renderStep(state.step, true);
+    });
+  });
+}
+
+/* ---- Avansat 1: Auzi ---- */
+function advHear(stage){
+  stage.innerHTML =
+    "<h2>1 · Auzi progresia <span class=\"badge-adv\">preview avansat</span></h2>" +
+    '<p class="sub">Patru acorduri, 84 BPM: <b>Em9 – Cmaj7♯11 – G(add9) – D/F♯</b> (i–VI–III–VII în E minor), cântate de backingul generat — pian electric arpeggiat, pad cald, bas rotund, tobe moi cu ghost notes. ' +
+    "Surpriza: peste toate patru merge <b>aceeași colecție de note</b> — E F♯ G A B C D. Nu schimbi scala la fiecare acord; " +
+    "schimbi <b>nota pe care aterizezi</b> când se schimbă acordul. Asta e tot jocul de aici înainte: " +
+    "shape-ul te ține pe gât, ținta te face să suni a muzică.</p>" +
+    '<div class="chips"><span class="chip">constrângere: <b>max 5 note / măsură</b></span>' +
+    '<span class="chip"><b>pauză obligatorie</b> în fiecare frază</span>' +
+    '<span class="chip">aterizare <b>la schimbarea acordului</b></span></div>' +
+    advChordCardsHTML() +
+    '<div class="row" style="margin-top:12px">' +
+    '<button class="btn" id="advLoopBtn" type="button">' +
+      (advLoop.playing && adv.hearMode === "loop" ? "■ Oprește progresia" : "▶ Pornește progresia") + "</button>" +
+    '<button class="btn ghost" id="advPhraseBtn" type="button">▶ Fraza întrebare–răspuns</button>' +
+    '<label class="row" style="gap:7px;font-size:14px;color:var(--muted);cursor:pointer;min-height:36px">' +
+    '<input type="checkbox" id="advSkel" ' + (adv.hearSkeleton ? "checked" : "") +
+    ' style="width:18px;height:18px"> auzi scheletul de ținte</label></div>' +
+    '<div class="explain-box"><p><b>Scheletul</b> — câte o notă-țintă pe prima bătaie a fiecărei măsuri, ' +
+    "melodia minimă care spune acordurile fără să cânți acordurile: " +
+    "<b>G → E → D → F♯</b> (♭3 peste Em9, 3 peste Cmaj7, 5 peste G, 3 peste D). " +
+    "Mișcare mică, sens mare: fiecare notă e aleasă pentru acordul ei, nu pentru scală.</p></div>" +
+    '<div class="tabbox" style="margin-top:14px"><pre>' +
+    "   Em9            Cmaj7#11\n" +
+    "e|--------------|--------------|\n" +
+    'B|-<span class="hl">8</span>------------|--------------|\n' +
+    'G|--------------|-<span class="hl">9</span>------------|\n' +
+    "   G              D/F#\n" +
+    "e|--------------|--------------|\n" +
+    'B|--------------|-<span class="hl">7</span>------------|\n' +
+    'G|-<span class="hl">7</span>------------|--------------|\n' +
+    "   G → E → D → F#  (scheletul)" +
+    "</pre></div>" +
+    '<div class="func-strip"><span style="color:var(--muted)">Același F♯, patru funcții:</span>' +
+    '<span class="func-chip">Em9 · <b>9</b></span><span class="func-arrow">→</span>' +
+    '<span class="func-chip">Cmaj7♯11 · <b>♯11</b></span><span class="func-arrow">→</span>' +
+    '<span class="func-chip">G · <b>7</b></span><span class="func-arrow">→</span>' +
+    '<span class="func-chip">D/F♯ · <b>3</b></span></div>' +
+    '<p class="sub" style="margin-top:10px">Nota nu e bună sau rea în sine — <b>funcția</b> ei față de acordul din clipa aia decide. ' +
+    "De aici vin și notele „greșite” care sună genial: sunt note cu funcție de tensiune, rezolvate la timp.</p>" +
+    '<div class="tabbox"><pre>' +
+    "Fraza întrebare–răspuns (originală):\n" +
+    "   Em9            Cmaj7#11\n" +
+    "e|-7------------|--------------|\n" +
+    "B|----10--8-----|-7------------|\n" +
+    "G|--------------|------9---7---|\n" +
+    "   B  A  G        F#  E   D\n\n" +
+    "   G              D/F#\n" +
+    "e|-6--7---------|--------------|\n" +
+    "B|--------10----|-6--7---------|\n" +
+    "G|--------------|----------9---|  → G\n" +
+    "   Bb→B   A       F→F#    E" +
+    "</pre></div>" +
+    '<p class="sub" style="margin-top:12px">Întrebarea coboară liniștit (B–A–G, apoi F♯–E–D). Răspunsul are două note ' +
+    "„greșite” — <b>B♭ peste G</b> și <b>F peste D</b> — fiecare rezolvată semiton în sus, pe țintă: B♭→B, F→F♯. " +
+    "Și observă pauzele: fraza respiră, nu umple. Apasă „Fraza întrebare–răspuns” și ascult-o peste progresie.</p>" +
+    srcFooter("Guthrie Govan, Creative Guitar II + Frank Gambale, Improvisation Made Easier",
+      "„The 'Wrong' Notes” + legătura scală ↔ acordurile ei",
+      "ținta se alege după acord, nota „greșită” se legitimează prin rezolvare; progresia, voicing-urile și fraza sunt originale") +
+    navRow(null, "Harta acordurilor");
+  stage.querySelector("#advLoopBtn").addEventListener("click", function(){
+    if (advLoop.playing && adv.hearMode === "loop"){
+      advLoopStop(); adv.hearMode = null; renderStep(0, true);
+    } else {
+      adv.hearMode = "loop";
+      advLoopStart({ skeleton: adv.hearSkeleton, onStep: advPaintStep });
+      adv.done[0] = true; renderStepsNav();
+      renderStep(0, true);
+    }
+  });
+  stage.querySelector("#advPhraseBtn").addEventListener("click", function(){
+    adv.hearMode = "phrase";
+    adv.done[0] = true; renderStepsNav();
+    advLoopStart({ phrase:true, cycles:1, onStep: advPaintStep, onEnd: function(){
+      pluck(67, null, 1.2, 0.30, true); /* rezolvarea pe G, acasă */
+      adv.hearMode = null;
+      if (state.lesson === "adv" && state.step === 0) renderStep(0, true);
+    }});
+    renderStep(0, true);
+  });
+  stage.querySelector("#advSkel").addEventListener("change", function(e){
+    adv.hearSkeleton = e.target.checked;
+    if (advLoop.playing && adv.hearMode === "loop") advLoop.opts.skeleton = adv.hearSkeleton;
+  });
+}
+
+/* ---- Avansat 2: Conceptul / harta ---- */
+function advChordHighlights(chord){
+  var h = {};
+  stringNumbers().forEach(function(sn){
+    for (var f = 5; f <= 12; f++){
+      var pc = (STRING_MIDI[sn] + f) % 12;
+      if (chord.tones[pc]) h[sn + ":" + f] = { cls: chord.tones[pc][1], label: chord.tones[pc][0] };
+    }
+  });
+  return h;
+}
+function advConcept(stage){
+  var chord = ADV_CHORDS[adv.conceptChord];
+  stage.innerHTML =
+    "<h2>2 · Harta acordurilor, pe gât</h2>" +
+    '<p class="sub">Poziția 5–12, câte un acord pe rând. Numerele sunt <b>funcția notei față de acord</b>, nu numele ei: ' +
+    "terța spune major/minor, septima spune culoarea, 9 și ♯11 sunt condimentul modern. Comută acordurile și urmărește " +
+    "cum aceeași poziție își schimbă harta — de asta un singur shape de scală nu ajunge. Apasă pe orice punct ca să-l auzi.</p>" +
+    '<div class="row"><div class="seg" role="group" aria-label="Alege acordul">' +
+    ADV_CHORDS.map(function(c, i){
+      return '<button type="button" data-chord="' + i + '"' +
+        (i === adv.conceptChord ? ' class="on"' : "") + ">" + esc(c.name) + "</button>";
+    }).join("") + '</div><span id="advReadout" class="mono" style="color:var(--muted);font-size:14px"></span></div>' +
+    '<div class="fb-wrap" id="advFb">' +
+      fretboardHTML(advChordHighlights(chord), true, { from:5, to:12 }) + "</div>" +
+    '<div class="legend">' +
+    '<span><span class="dot" style="background:var(--amber)"></span>rădăcină (1)</span>' +
+    '<span><span class="dot" style="background:var(--teal)"></span>terță (3/♭3)</span>' +
+    '<span><span class="dot" style="background:var(--violet)"></span>septimă (7/♭7)</span>' +
+    '<span><span class="dot" style="background:#334155"></span>cvintă (5)</span>' +
+    '<span><span class="dot" style="background:transparent;border:2px solid #f472b6"></span>culoare (9/♯11)</span></div>' +
+    '<div class="explain-box"><p><b>' + esc(chord.name) + "</b> · " + esc(chord.formula) + "<br>" +
+    chord.explain + "</p>" +
+    '<p style="margin-top:8px">Ținte bune la schimbare: ' +
+    chord.targets.map(function(t){ return "<b>" + prettyNote(t.name) + "</b> (" + esc(t.role) + ")"; }).join(" · ") +
+    ". Scheletul din pasul 1 folosește <b>" + prettyNote(chord.skeleton.name) + "</b> — " + esc(chord.skeleton.where) + ".</p></div>" +
+    '<div class="explain-box"><p><b>Nota „greșită”, regula ei:</b> o notă din afara acordului sună a intenție dacă ' +
+    "(1) e la <b>semiton sub țintă</b>, (2) e <b>scurtă și pe timp slab</b>, (3) <b>aterizezi pe țintă pe timp tare</b>. " +
+    "F peste D/F♯, rezolvat F→F♯, e frazare. F lăsat să sune peste D e greșeală. Aceeași notă — diferența e rezolvarea și ritmul. " +
+    "Asta antrenezi la pasul 4, cu detecție.</p></div>" +
+    srcFooter("Ted Greene, Chord Chemistry + Guthrie Govan, Creative Guitar II",
+      "voice leading / guide tones + „The 'Wrong' Notes”",
+      "terțele și septimele ca hartă de aterizare, tensiunea rezolvată cromatic; harta și exemplele sunt construite original pe progresia asta") +
+    navRow("Auzi", "Aterizezi la schimbare");
+  function bind(){
+    bindFretboardClicks(stage.querySelector("#advFb"), function(midi, sn, fret){
+      var pc = midi % 12;
+      var tone = chord.tones[pc];
+      stage.querySelector("#advReadout").textContent =
+        "coarda " + sn + " · fretul " + fret + " = " + prettyNote(midiName(midi)) +
+        (tone ? " · funcția " + tone[0] + " peste " + chord.name : "");
+      adv.done[1] = true; renderStepsNav();
+    });
+  }
+  bind();
+  stage.querySelectorAll("[data-chord]").forEach(function(b){
+    b.addEventListener("click", function(){
+      adv.conceptChord = +b.dataset.chord;
+      adv.done[1] = true;
+      renderStep(1, true);
+    });
+  });
+}
+
+/* ---- Avansat 3: Cânți cu detecție ---- */
+function newAdvPlay(){
+  return {
+    targets: ADV_CHORDS.map(function(c){
+      var t = shuffle(c.targets)[0];
+      return { pc:t.pc, name:t.name, role:t.role };
+    }),
+    running:false, finished:false, cycle:1, curBar:-1,
+    results:[null,null,null,null], onOne:[false,false,false,false],
+    counts:[0,0,0,0], cycleHits:[], best:0, maxCount:0,
+    restSeen:false, lastOnsetAt:0, feedback:""
+  };
+}
+function advPlayStep(stage){
+  if (!adv.play) adv.play = newAdvPlay();
+  var P = adv.play;
+  var summary = "";
+  if (P.finished){
+    summary = '<div class="explain-box"><p><b>Runda s-a terminat:</b> cel mai bun ciclu ' +
+      "<b>" + P.best + "/4 ținte</b> (ciclul 1: " + (P.cycleHits[0] || 0) + "/4, ciclul 2: " +
+      (P.cycleHits[1] || 0) + "/4) · cel mai aglomerat bar: <b>" + P.maxCount + " note</b> din max 5 · pauză de o bătaie: <b>" +
+      (P.restSeen ? "da" : "nu — fraza n-a respirat") + "</b>. " +
+      (P.best >= 3
+        ? "Asta e deja frazare peste schimbări, nu shape: ai gândit înaintea acordului."
+        : "Normal la început: urechea trebuie să audă acordul următor înainte să vină. Încă o rundă, ținte noi.") +
+      "</p></div>";
+  }
+  stage.innerHTML =
+    "<h2>3 · Aterizezi la schimbarea acordului</h2>" +
+    '<p class="sub">Progresia cântă <b>două cicluri</b>. La fiecare acord ai o <b>notă-țintă</b> — terță, septimă sau culoare. ' +
+    "Detecția verifică <b>doar țintele, la schimbarea acordului</b>, nu fiecare notă rapidă: între ținte cânți ce vrei, " +
+    "în orice octavă. Dar cu două constrângeri anti-robot: <b>max 5 note pe măsură</b> și <b>cel puțin o pauză de o bătaie</b> în rundă. " +
+    "Puține note, alese bine, bat multe note sigure. Cu căști auzi backing-ul fără să intre în detecție.</p>" +
+    advModeNote() +
+    '<div class="target-grid" id="advTargets">' + ADV_CHORDS.map(function(c, i){
+        return '<div class="target-card" data-bar="' + i + '"><div class="ch">' + esc(c.name) +
+          '</div><div class="big">' + prettyNote(P.targets[i].name) + '</div><div class="role">' +
+          esc(P.targets[i].role) + '</div><div class="st">—</div><div class="cnt" style="font-size:12.5px;color:var(--muted)">note: 0/5</div></div>';
+      }).join("") + "</div>" +
+    '<div class="adv-progress"><i id="advProg"></i></div>' +
+    '<div class="chips"><span class="chip" id="chipCycle">ciclu <b>' + P.cycle + "/2</b></span>" +
+    '<span class="chip" id="chipNotes">max 5 note/măsură: <b>—</b></span>' +
+    '<span class="chip" id="chipRest">pauză de o bătaie: <b>' + (P.restSeen ? "da ✓" : "încă nu") + "</b></span></div>" +
+    '<div class="feedback info" id="advPlayFeedback">' +
+      esc(P.feedback || (P.running ? "Te ascult… aterizează pe țintă când se schimbă acordul."
+        : "Apasă start și pregătește prima țintă: " + prettyNote(P.targets[0].name) + " peste Em9.")) + "</div>" +
+    '<div class="row" style="justify-content:center;margin-top:10px">' +
+    '<button class="btn" id="advPlayBtn" type="button">' + (P.running ? "■ Oprește runda" : "▶ Start — două cicluri") + "</button>" +
+    '<button class="btn ghost small" id="advHearTargets" type="button">♪ Auzi țintele</button>' +
+    '<button class="btn ghost small" id="advNewTargets" type="button"' + (P.running ? " disabled" : "") + ">↻ Ținte noi</button>" +
+    (state.manual && P.running ? '<button class="btn teal small" id="advConfirm" type="button">Am aterizat pe țintă</button>' : "") +
+    "</div>" + summary +
+    '<p class="hint" style="color:var(--faint);font-size:13px;margin:12px 0 0">Detecția numără notele stabile auzite pe măsură; ' +
+    "legato foarte rapid poate fi subnumărat. Ținta însă e verificată strict, cu octava liberă.</p>" +
+    srcFooter("Al Di Meola, A Guide to Chords, Scales & Arpeggios + Mick Goodrick, The Advancing Guitarist",
+      "precizia aterizării + constrângeri de studiu (puține note, pauze)",
+      "o singură sarcină verificabilă la fiecare schimbare de acord, libertate între ținte") +
+    navRow("Harta acordurilor", "Variația ta");
+  paintAdvPlay();
+  stage.querySelector("#advPlayBtn").addEventListener("click", function(){
+    if (P.running){
+      advLoopStop(); P.running = false; P.curBar = -1;
+      P.feedback = "Rundă oprită. Țintele rămân aceleași — start când ești gata.";
+      renderStep(2, true);
+    } else {
+      var keepTargets = P.targets;
+      adv.play = newAdvPlay(); adv.play.targets = keepTargets;
+      P = adv.play; P.running = true;
+      P.feedback = "Ciclu 1 — prima țintă: " + prettyNote(P.targets[0].name) + " peste Em9.";
+      advLoopStart({ cycles:2, onStep: advPlayOnStep, onEnd: advPlayOnEnd });
+      renderStep(2, true);
+    }
+  });
+  stage.querySelector("#advHearTargets").addEventListener("click", function(){
+    var ctx = audioCtx(), t = ctx.currentTime + 0.05;
+    P.targets.forEach(function(tg, i){ pluck(advTargetMidi(tg.pc), t + i * 0.55, 0.8, 0.28, true); });
+  });
+  var nt = stage.querySelector("#advNewTargets");
+  if (nt) nt.addEventListener("click", function(){ adv.play = null; renderStep(2, true); });
+  var cf = stage.querySelector("#advConfirm");
+  if (cf) cf.addEventListener("click", function(){
+    if (P.running && P.curBar >= 0 && !P.results[P.curBar]){
+      P.results[P.curBar] = "hit"; P.onOne[P.curBar] = adv.stepInBar < 4;
+      P.feedback = "Notat manual: " + prettyNote(P.targets[P.curBar].name) + " peste " +
+        ADV_CHORDS[P.curBar].name + ".";
+      paintAdvPlay();
+    }
+  });
+}
+function advPlayFeedback(text, cls){
+  var P = adv.play; if (P) P.feedback = text;
+  var f = document.getElementById("advPlayFeedback");
+  if (f){ f.textContent = text; f.className = "feedback " + (cls || "info"); }
+}
+function paintAdvPlay(){
+  var P = adv.play; if (!P) return;
+  document.querySelectorAll("#advTargets .target-card").forEach(function(card){
+    var i = +card.dataset.bar;
+    var cls = "target-card";
+    var st = "urmează";
+    if (P.results[i] === "hit"){ cls += " hit"; st = P.onOne[i] ? "✓ aterizat pe 1" : "✓ aterizat în măsură"; }
+    else if (P.results[i] === "missed"){ cls += " missed"; st = "✗ ratat"; }
+    else if (P.running && i === P.curBar){ cls += " now"; st = "● acum — " + prettyNote(P.targets[i].name); }
+    if (P.counts[i] > 5) cls += " over";
+    card.className = cls;
+    card.querySelector(".st").textContent = st;
+    card.querySelector(".cnt").textContent = "note: " + P.counts[i] + "/5";
+  });
+  var cc = document.getElementById("chipCycle");
+  if (cc) cc.innerHTML = "ciclu <b>" + P.cycle + "/2</b>";
+  var cn = document.getElementById("chipNotes");
+  if (cn){
+    var over = P.counts.some(function(n){ return n > 5; });
+    cn.className = "chip" + (over ? " warn" : "");
+    cn.innerHTML = "max 5 note/măsură: <b>" + (over ? "depășit — taie din note" : "respectat") + "</b>";
+  }
+  var cr = document.getElementById("chipRest");
+  if (cr){
+    cr.className = "chip" + (P.restSeen ? " ok" : "");
+    cr.innerHTML = "pauză de o bătaie: <b>" + (P.restSeen ? "da ✓" : "încă nu") + "</b>";
+  }
+}
+function advPlayFinalizeBar(bar){
+  var P = adv.play;
+  if (bar < 0) return;
+  if (!P.results[bar]){
+    P.results[bar] = "missed";
+    advPlayFeedback("Ai ratat " + prettyNote(P.targets[bar].name) + " peste " + ADV_CHORDS[bar].name +
+      " — gândește ținta următoare cu o măsură înainte.", "bad");
+  }
+  P.maxCount = Math.max(P.maxCount, P.counts[bar]);
+}
+function advPlayOnStep(s){
+  var P = adv.play; if (!P || !P.running) return;
+  paintAdvProgress(s);
+  var bar = adv.currentBar;
+  if (bar !== P.curBar){
+    if (P.curBar === 3 && bar === 0){
+      advPlayFinalizeBar(3);
+      P.cycleHits.push(P.results.filter(function(r){ return r === "hit"; }).length);
+      P.cycle = 2;
+      P.results = [null,null,null,null];
+      P.onOne = [false,false,false,false];
+      P.counts = [0,0,0,0];
+      advPlayFeedback("Ciclu 2 — aceleași ținte. Acum cu pauze mai curajoase.", "info");
+    } else if (P.curBar >= 0){
+      advPlayFinalizeBar(P.curBar);
+    }
+    P.curBar = bar;
+    paintAdvPlay();
+  }
+}
+function advPlayOnEnd(){
+  var P = adv.play; if (!P) return;
+  advPlayFinalizeBar(3);
+  P.cycleHits.push(P.results.filter(function(r){ return r === "hit"; }).length);
+  P.best = Math.max.apply(null, P.cycleHits.concat([0]));
+  P.running = false; P.finished = true; P.curBar = -1;
+  P.feedback = "Gata runda — cel mai bun ciclu: " + P.best + "/4 ținte.";
+  adv.done[2] = true; renderStepsNav();
+  if (state.lesson === "adv" && state.step === 2) renderStep(2, true);
+}
+
+/* ---- Avansat 4: Variația ---- */
+function newAdvVariation(){
+  return {
+    targets: shuffle([
+      { pc:6, name:"F#", approach:"F", where:"coarda 2: F (fretul 6) → F♯ (fretul 7)" },
+      { pc:9, name:"A", approach:"G#", where:"coarda 2: G♯ (fretul 9) → A (fretul 10)" },
+      { pc:4, name:"E", approach:"D#", where:"coarda 2: E♭ (fretul 4) → E (fretul 5)" }
+    ]).slice(0, 2),
+    round:0, phase:"ready", events:[], verdict:null, windowStartAt:0
+  };
+}
+function advVariationStep(stage){
+  if (!adv.variation) adv.variation = newAdvVariation();
+  var V = adv.variation;
+  if (V.round >= 2){
+    stage.innerHTML =
+      "<h2>4 · Finaluri cu intenție</h2>" +
+      '<p class="sub">Două finaluri compuse de tine, fiecare cu o notă „greșită” rezolvată cromatic, sub 5 note, cu pauză. ' +
+      "Asta e diferența dintre a cânta peste acorduri și a cânta <b>acordurile</b>: tensiunea e aleasă, rezolvarea e la timp.</p>" +
+      '<div class="row"><button class="btn ghost" id="advVarAgain" type="button">↻ Alte două finaluri</button></div>' +
+      srcFooter("Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist",
+        "„The 'Wrong' Notes” + variație sub constrângere",
+        "ținta și approach-ul sunt date, fraza dintre ele e a ta") +
+      navRow("Aterizezi", "Ideea salvată");
+    stage.querySelector("#advVarAgain").addEventListener("click", function(){
+      adv.variation = null; renderStep(3, true);
+    });
+    return;
+  }
+  var cur = V.targets[V.round];
+  var verdictHTML = "";
+  if (V.phase === "verdict" && V.verdict){
+    var vd = V.verdict;
+    function line(ok, text){
+      return '<div class="kv"><span class="k">' + esc(text) + '</span><span class="v">' +
+        (vd.manual ? '<span class="pill warn">manual</span>'
+          : '<span class="pill ' + (ok ? "ok" : "warn") + '">' + (ok ? "da ✓" : "nu") + "</span>") + "</span></div>";
+    }
+    verdictHTML = '<div class="explain-box"><p style="margin-bottom:8px"><b>' +
+      (vd.success ? "Final curat — tensiune rezolvată, frază cu aer."
+        : "Aproape. Verifică ce a lipsit și mai încearcă o dată, mai simplu.") + "</p>" +
+      line(vd.landed, "Aterizare pe " + prettyNote(cur.name) + " în fereastra D/F♯") +
+      line(vd.approach, "Approach cromatic " + prettyNote(cur.approach) + " → " + prettyNote(cur.name) + " înainte de aterizare") +
+      line(vd.count <= 5, "Note în fereastră: " + vd.count + " din max 5") +
+      line(vd.rest, "Pauză de cel puțin o bătaie") + "</div>";
+  }
+  stage.innerHTML =
+    "<h2>4 · Compune finalul, cu o notă „greșită”</h2>" +
+    '<p class="sub">Runda ' + (V.round + 1) + " din 2. Progresia cântă trei măsuri pline, iar măsura a patra (D/F♯) " +
+    "rămâne <b>goală — doar bas și tobă</b>. Acolo compui tu finalul: lasă prima bătaie liberă, apropie-te cromatic " +
+    "și aterizează pe țintă. Max 5 note în fereastră. Drumul e al tău; tensiunea și rezolvarea sunt obligatorii.</p>" +
+    advModeNote() +
+    advChordCardsHTML() +
+    '<div class="prompt-card" style="margin-top:14px"><div class="big-note">' + prettyNote(cur.approach) +
+      ' <span style="color:var(--violet)">→</span> ' + prettyNote(cur.name) + "</div>" +
+      '<div class="where">aterizează pe <b>' + prettyNote(cur.name) + "</b> peste D/F♯, venind din <b>" +
+      prettyNote(cur.approach) + "</b> · " + esc(cur.where) + "</div>" +
+      '<div class="feedback info" id="advVarFeedback">' +
+      (V.phase === "window" ? "Acum — fereastra e a ta. Pauză, approach, aterizare."
+        : V.phase === "playing" ? "Ascultă cele trei măsuri și pregătește finalul…"
+        : V.phase === "verdict" ? (V.verdict && V.verdict.success ? "Reușit." : "Mai încearcă — mai puține note, mai mult aer.")
+        : "Apasă start. Finalul se cântă în măsura a patra, cea goală.") + "</div>" +
+      '<div class="row" style="justify-content:center;margin-top:8px">' +
+      (V.phase === "verdict" && V.verdict && V.verdict.success
+        ? '<button class="btn teal" id="advVarNext" type="button">' +
+          (V.round === 0 ? "Runda a doua →" : "Gata ambele finaluri →") + "</button>"
+        : '<button class="btn" id="advVarPlay" type="button">' +
+          (V.phase === "playing" || V.phase === "window" ? "↻ Reia progresia" : "▶ Cântă progresia") + "</button>") +
+      '<button class="btn ghost small" id="advVarHear" type="button">♪ Auzi approach-ul</button>' +
+      (state.manual && V.phase === "window"
+        ? '<button class="btn teal small" id="advVarConfirm" type="button">Am compus finalul</button>' : "") +
+      "</div></div>" + verdictHTML +
+    srcFooter("Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist",
+      "„The 'Wrong' Notes” + variație sub constrângere",
+      "ținta și approach-ul sunt date, fraza dintre ele e a ta — greșeala rezolvată convingător bate fraza sigură") +
+    navRow("Aterizezi", "Ideea salvată");
+  var playBtn = stage.querySelector("#advVarPlay");
+  if (playBtn) playBtn.addEventListener("click", function(){
+    V.phase = "playing"; V.events = []; V.verdict = null; V.windowStartAt = 0;
+    advLoopStart({ cycles:1, muteLastBar:true,
+      onStep: function(s){
+        advPaintStep(s);
+        if (adv.currentBar === 3 && V.phase === "playing"){
+          V.phase = "window"; V.windowStartAt = Date.now();
+          var f = document.getElementById("advVarFeedback");
+          if (f){ f.textContent = "Acum — fereastra e a ta. Pauză, approach, aterizare."; f.className = "feedback info"; }
+          if (state.manual && state.lesson === "adv" && state.step === 3) renderStep(3, true);
+        }
+      },
+      onEnd: function(){
+        var beatMs = 60000 / ADV_BPM;
+        var ev = V.events;
+        var landIdx = -1;
+        for (var i = 0; i < ev.length; i++) if (ev[i].pc === cur.pc){ landIdx = i; break; }
+        var approach = false;
+        for (var j = 0; j < (landIdx >= 0 ? landIdx : ev.length); j++)
+          if (ev[j].pc === (cur.pc + 11) % 12) approach = true;
+        var rest = false;
+        if (ev.length && V.windowStartAt && ev[0].at - V.windowStartAt >= beatMs) rest = true;
+        for (var k = 1; k < ev.length; k++) if (ev[k].at - ev[k-1].at >= beatMs) rest = true;
+        V.verdict = { landed: landIdx >= 0, approach: approach, count: ev.length, rest: rest,
+          manual:false, success: landIdx >= 0 && approach && ev.length <= 5 && rest };
+        V.phase = "verdict";
+        if (state.lesson === "adv" && state.step === 3) renderStep(3, true);
+      }});
+    renderStep(3, true);
+  });
+  stage.querySelector("#advVarHear").addEventListener("click", function(){
+    var ctx = audioCtx(), t = ctx.currentTime + 0.05;
+    pluck(advTargetMidi(cur.pc) - 1, t, 0.45, 0.26, true);
+    pluck(advTargetMidi(cur.pc), t + 0.42, 1.0, 0.30, true);
+  });
+  var nextBtn = stage.querySelector("#advVarNext");
+  if (nextBtn) nextBtn.addEventListener("click", function(){
+    V.round++; V.phase = "ready"; V.verdict = null; V.events = [];
+    if (V.round >= 2){ adv.done[3] = true; renderStepsNav(); }
+    renderStep(3, true);
+  });
+  var confBtn = stage.querySelector("#advVarConfirm");
+  if (confBtn) confBtn.addEventListener("click", function(){
+    advLoopStop();
+    V.verdict = { landed:true, approach:true, count:0, rest:true, manual:true, success:true };
+    V.phase = "verdict";
+    renderStep(3, true);
+  });
+}
+
+/* ---- Avansat 5: Ideea salvată ---- */
+function advIdeaStep(stage){
+  if (!adv.capture) adv.capture = { notes:[], chords:[], recording:false, lastAt:0 };
+  var C = adv.capture;
+  stage.innerHTML =
+    "<h2>5 · Ideea ta, peste progresie</h2>" +
+    '<p class="sub">Ultimul minut: progresia cântă în buclă, tu improvizezi cu regulile de azi — ' +
+    "<b>ținte la schimbări, max 5 note pe măsură, pauze reale</b>. Jocul notează fiecare notă împreună cu acordul " +
+    "peste care a căzut, ca data viitoare să vezi nu doar ce ai cântat, ci <b>de ce a funcționat</b>. " +
+    (state.manual || !state.micOn
+      ? "Fără detecție, construiești fraza apăsând pe harta de mai jos."
+      : "Poți adăuga note și apăsând pe harta de mai jos.") + "</p>" +
+    advChordCardsHTML() +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="advCapBtn" type="button">' +
+      (C.recording ? "■ Oprește înregistrarea" : "● Înregistrează peste progresie") + "</button>" +
+    '<button class="btn ghost small" id="advCapClear" type="button">Șterge fraza</button></div>' +
+    '<div class="capture-notes" id="advCapNotes" style="margin-top:14px">' +
+      (C.notes.length
+        ? esc(C.notes.map(function(m, i){ return midiName(m) + " (" + C.chords[i] + ")"; }).join("  ·  "))
+        : '<span class="empty">Fraza ta apare aici, notă cu notă, cu acordul ei…</span>') + "</div>" +
+    '<div class="fb-wrap" id="advCapFb">' +
+      fretboardHTML(advChordHighlights(ADV_CHORDS[0]), true, { from:5, to:12 }) + "</div>" +
+    '<p class="hint" style="color:var(--faint);font-size:13px;margin:4px 0 0">Harta de mai sus e Em9, poziția 5–12 — ' +
+    "funcțiile se schimbă cu acordul, cum ai văzut la pasul 2.</p>" +
+    '<div class="row" style="margin-top:14px;align-items:stretch">' +
+      '<input type="text" id="advIdeaName" placeholder="Numele ideii (ex. prima frază peste Em9–Cmaj7♯11)" ' +
+      'style="flex:1;min-width:220px" maxlength="80">' +
+      '<button class="btn teal" id="advIdeaSave" type="button"' + (C.notes.length ? "" : " disabled") + ">Salvează ideea</button></div>" +
+    '<p class="hint" style="color:var(--faint);font-size:13px;margin:8px 0 0">Ideile se salvează doar în browserul ăsta, pe PC-ul ăsta — la un loc cu cele din U1.</p>' +
+    '<div id="ideasList">' + ideasListHTML() + "</div>" +
+    advCriteriaHTML() +
+    srcFooter("Mick Goodrick, The Advancing Guitarist + Guthrie Govan, Creative Guitar II",
+      "studiul construit de tine + „The 'Wrong' Notes”",
+      "sesiunea se termină cu o frază a ta peste acorduri reale, nu cu un test bifat") +
+    navRow("Variația ta", null);
+  bindFretboardClicks(stage.querySelector("#advCapFb"), function(midi){
+    C.notes.push(midi);
+    C.chords.push(advLoop.playing && adv.currentBar >= 0 ? ADV_CHORDS[adv.currentBar].name : "—");
+    if (C.notes.length > 48){ C.notes.shift(); C.chords.shift(); }
+    renderStep(4, true);
+  });
+  stage.querySelector("#advCapBtn").addEventListener("click", function(){
+    if (C.recording){ C.recording = false; advLoopStop(); renderStep(4, true); }
+    else {
+      C.recording = true;
+      advLoopStart({ onStep: advPaintStep });
+      renderStep(4, true);
+    }
+  });
+  stage.querySelector("#advCapClear").addEventListener("click", function(){
+    C.notes = []; C.chords = []; renderStep(4, true);
+  });
+  stage.querySelector("#advIdeaSave").addEventListener("click", function(){
+    if (!C.notes.length) return;
+    var name = stage.querySelector("#advIdeaName").value.trim() ||
+      ("Ideea avansată " + (loadIdeas().filter(function(i){ return i.lesson === "adv"; }).length + 1));
+    var list = loadIdeas();
+    list.unshift({ name:name, notes:C.notes.slice(), chords:C.chords.slice(), lesson:"adv",
+      context:"Em9 – Cmaj7♯11 – G(add9) – D/F♯ · 84 BPM",
+      when:new Date().toLocaleString("ro-RO", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }) });
+    saveIdeas(list);
+    C.notes = []; C.chords = []; C.recording = false; advLoopStop();
+    adv.done[4] = true; renderStepsNav();
+    renderStep(4, true);
+  });
+  bindIdeaButtons(stage);
+  bindAdvCriteria(stage);
+}
+function advCriteriaHTML(){
+  var qs = [
+    { id:"targets", q:"Țintele s-au auzit ca muzică, nu ca exercițiu?" },
+    { id:"rests", q:"Pauzele te-au făcut să spui mai mult cu mai puține note?" },
+    { id:"wrong", q:"Nota „greșită” a devenit intenție când ai rezolvat-o?" }
+  ];
+  return '<h3 style="margin:26px 0 4px;font-size:18px">Verdictul preview-ului avansat</h3>' +
+    '<p class="sub" style="margin-bottom:0">Asta e direcția în care merge jocul după U1–U3. Notează sincer dacă te trage într-acolo.</p>' +
+    '<div class="criteria">' + qs.map(function(item){
+      return '<div class="crit"><div class="q">' + esc(item.q) + '</div><div class="opts">' +
+        ["Da","Parțial","Nu"].map(function(opt){
+          return '<button type="button" data-acrit="' + item.id + '" data-val="' + opt + '"' +
+            (adv.criteria[item.id] === opt ? ' class="on"' : "") + ">" + opt + "</button>";
+        }).join("") + "</div></div>";
+    }).join("") + "</div>" +
+    '<div class="row" style="margin-top:14px"><button class="btn ghost small" id="advCopyVerdict" type="button">Copiază verdictul</button>' +
+    '<span id="advCopyMsg" style="color:var(--muted);font-size:14px"></span></div>';
+}
+function bindAdvCriteria(stage){
+  stage.querySelectorAll("[data-acrit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      adv.criteria[b.dataset.acrit] = b.dataset.val;
+      stage.querySelectorAll('[data-acrit="' + b.dataset.acrit + '"]').forEach(function(x){
+        x.classList.toggle("on", x === b);
+      });
+    });
+  });
+  var copyBtn = stage.querySelector("#advCopyVerdict");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var P = adv.play;
+    var text = "Preview avansat U4/U5 — verdict:\n" +
+      "• Țintele ca muzică: " + (adv.criteria.targets || "nenotat") + "\n" +
+      "• Pauzele ajută: " + (adv.criteria.rests || "nenotat") + "\n" +
+      "• Nota „greșită” rezolvată: " + (adv.criteria.wrong || "nenotat") + "\n" +
+      "• Cel mai bun ciclu: " + (P && P.finished ? P.best + "/4 ținte" : "nejucat") + "\n" +
+      "• Intrare: " + (state.manual ? "mod manual" : (mic.deviceLabel || "detecție pornită")) +
+      ", " + state.strings + " corzi";
+    var msg = stage.querySelector("#advCopyMsg");
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = "Copiat — lipește-l în chat."; },
+        function(){ msg.textContent = text; });
+    } else msg.textContent = text;
+  });
+}
+
+/* detecția lecției avansate: ținte la schimbare, evenimente în fereastră, captură */
+onDetectedNote(function(midi){
+  if (state.lesson !== "adv" || state.manual) return;
+  var pc = midi % 12, now = Date.now();
+  if (state.step === 2){
+    var P = adv.play;
+    if (!P || !P.running || P.curBar < 0) return;
+    if (P.lastOnsetAt && now - P.lastOnsetAt >= 60000 / ADV_BPM) P.restSeen = true;
+    P.lastOnsetAt = now;
+    P.counts[P.curBar]++;
+    if (pc === P.targets[P.curBar].pc && !P.results[P.curBar]){
+      P.results[P.curBar] = "hit";
+      P.onOne[P.curBar] = adv.stepInBar < 4;
+      advPlayFeedback("Exact — " + prettyNote(P.targets[P.curBar].name) + " peste " +
+        ADV_CHORDS[P.curBar].name + (P.onOne[P.curBar] ? ", pe 1. Așa se aude intenția." : ". Data viitoare încearc-o pe 1."), "ok");
+    }
+    paintAdvPlay();
+  } else if (state.step === 3){
+    var V = adv.variation;
+    if (!V || V.phase !== "window") return;
+    V.events.push({ pc:pc, midi:midi, at:now });
+  } else if (state.step === 4){
+    var C = adv.capture;
+    if (!C || !C.recording) return;
+    if (now - C.lastAt < 220) return;
+    if (C.notes.length && C.notes[C.notes.length - 1] === midi && now - C.lastAt < 700) return;
+    C.lastAt = now;
+    C.notes.push(midi);
+    C.chords.push(adv.currentBar >= 0 ? ADV_CHORDS[adv.currentBar].name : "—");
+    if (C.notes.length > 48){ C.notes.shift(); C.chords.shift(); }
+    var box = document.getElementById("advCapNotes");
+    if (box) box.textContent = C.notes.map(function(m, i){
+      return midiName(m) + " (" + C.chords[i] + ")";
+    }).join("  ·  ");
+    var saveBtn = document.getElementById("advIdeaSave");
+    if (saveBtn) saveBtn.disabled = false;
+  }
+});
+var ADV_STEPS_META = [
+  { t:"Auzi progresia", d:"scheletul de note-țintă" },
+  { t:"Harta acordurilor", d:"terțe, septime, culori pe gât" },
+  { t:"Aterizezi la schimbare", d:"ținte verificate, max 5 note" },
+  { t:"Variația ta", d:"final cu approach cromatic" },
+  { t:"Ideea salvată", d:"fraza ta peste progresie" }
+];
+var ADV_RENDERERS = [advHear, advConcept, advPlayStep, advVariationStep, advIdeaStep];
+
+/* ============================== navigare ============================== */
+var RENDERERS = [stepHear, stepConcept, stepPlay, stepVariation, stepIdea];
+var LESSON_HEAD = {
+  u1: {
+    tag: "Unitatea 1 · Harta gâtului · Lecția-prototip",
+    title: 'Ancorele E și A <span class="thin">— fără tabel de memorat</span>',
+    lede: "Ureche → chitară → nume. Auzi un riff în E minor, găsești unde locuiesc " +
+      "<b>E (mi)</b> și <b>A (la)</b> pe corzile groase, le cânți pe ritm cu detecție reală prin Scarlett, " +
+      "apoi termini riff-ul în felul tău. ~12 minute, o singură idee a ta la final.",
+    docTitle: "Guitar Theory Lessons — Unitatea 1",
+    verify: "Trei lucruri decid dacă merită tot jocul: <b>detecția</b> recunoaște notele " +
+      "(inclusiv coarda B joasă la 7 corzi, fără confuzii de octavă), <b>latența</b> se simte imediată " +
+      "și ai simțit că <b>ai cântat</b>, nu că ai dat un test. La finalul lecției le notezi tu, pe scurt."
+  },
+  adv: {
+    tag: "Preview avansat · Unitatea 4/5 · Frazare și compoziție",
+    title: 'Note-țintă și note „greșite” <span class="thin">— peste acorduri care se schimbă</span>',
+    lede: "Așa va arăta jocul mai târziu, după U1–U3 — <b>nu trebuie s-o termini acum</b>, e doar de gustat direcția. " +
+      "O progresie modernă <b>Em9 – Cmaj7♯11 – G(add9) – D/F♯</b>, ținte verificate la fiecare schimbare de acord, " +
+      "max 5 note pe măsură, pauze obligatorii și un final compus de tine cu o notă „greșită” rezolvată cromatic. " +
+      "Progresul din U1 rămâne neatins.",
+    docTitle: "Guitar Theory Lessons — Preview avansat U4/U5",
+    verify: "În preview verifici direcția, nu nivelul: <b>țintele</b> se aud ca muzică, " +
+      "<b>pauzele</b> te fac să spui mai mult cu mai puține note și nota „greșită” devine <b>intenție</b> " +
+      "când o rezolvi. Detecția verifică doar țintele la schimbarea acordului, nu fiecare notă rapidă."
+  }
+};
+function renderHeader(){
+  var head = LESSON_HEAD[state.lesson];
+  document.getElementById("unitTag").textContent = head.tag;
+  document.getElementById("lessonTitle").innerHTML = head.title;
+  document.getElementById("lessonLede").innerHTML = head.lede;
+  document.getElementById("sideVerify").innerHTML = head.verify;
+  document.title = head.docTitle;
+  document.querySelectorAll("[data-lesson]").forEach(function(b){
+    b.classList.toggle("on", b.dataset.lesson === state.lesson);
+  });
+}
+function stopAllLoops(){
+  loopStop(); loop.onEnd = null;
+  advLoopStop(); adv.hearMode = null;
+  if (state.capture) state.capture.recording = false;
+  if (adv.capture) adv.capture.recording = false;
+  if (adv.play) adv.play.running = false;
+  if (adv.variation && (adv.variation.phase === "playing" || adv.variation.phase === "window"))
+    adv.variation.phase = "ready";
+  if (state.variation && (state.variation.phase === "riff" || state.variation.phase === "window")){
+    state.variation.phase = "ready"; state.variation.idx = 0; state.variation.feedback = null;
+  }
+}
+function switchLesson(lesson){
+  if (state.lesson === lesson) return;
+  stopAllLoops();
+  if (state.lesson === "u1") state.u1Step = state.step; else adv.step = state.step;
+  state.lesson = lesson;
+  renderHeader();
+  renderStep(lesson === "u1" ? state.u1Step : adv.step, false);
+}
+function renderStepsNav(){
+  var meta = state.lesson === "adv" ? ADV_STEPS_META : STEPS_META;
+  var done = state.lesson === "adv" ? adv.done : state.done;
+  var nav = document.getElementById("stepsNav");
+  nav.innerHTML = meta.map(function(s, i){
+    return '<button type="button" class="step-btn' + (i === state.step ? " on" : "") +
+      (done[i] ? " done" : "") + '" data-step="' + i + '">' +
+      '<span class="n">' + (done[i] ? "✓" : i + 1) + '</span><span><span class="t">' + esc(s.t) +
+      '</span><br><span class="d">' + esc(s.d) + "</span></span></button>";
+  }).join("");
+  nav.querySelectorAll("[data-step]").forEach(function(b){
+    b.addEventListener("click", function(){ goStep(+b.dataset.step); });
+  });
+}
+function renderStep(i, keepScroll){
+  state.step = i;
+  if (state.lesson === "u1") state.u1Step = i; else adv.step = i;
+  var stage = document.getElementById("stage");
+  (state.lesson === "adv" ? ADV_RENDERERS : RENDERERS)[i](stage);
+  stage.querySelectorAll("[data-nav]").forEach(function(b){
+    b.addEventListener("click", function(){
+      goStep(state.step + (b.dataset.nav === "next" ? 1 : -1));
+    });
+  });
+  renderStepsNav();
+  if (!keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goStep(i){
+  if (i < 0 || i > 4) return;
+  stopAllLoops();
+  renderStep(i, false);
+}
+
+/* ============================== strategia: cărți + unități ============================== */
+var BOOKS = [
+  { who:"Guthrie Govan", title:"Creative Guitar 1", unit:"Coloana U1–U3",
+    body:"Singura care pornește de la teoria de bază aplicată pe gât: „Theory Without Tears”, „Scales and Chords”, backing tracks. La noi numele vine după sunet, nu înainte." },
+  { who:"Guthrie Govan", title:"Creative Guitar II", unit:"Mai ales U6 · trei capitole mai devreme",
+    body:"Tehnică avansată în context. „The 'Wrong' Notes”, „New Chordal Ideas” și „Approaching New Scales” hrănesc teoria devreme; restul intră când tehnica servește fraza." },
+  { who:"Ted Greene", title:"Chord Chemistry", unit:"Referință U2, nu curs",
+    body:"Dicționar de acorduri și voice leading. Îl folosim ca listă de verificare „am acoperit tot?” — în joc intră întâi triadele și mișcarea vocilor, nu tabelele." },
+  { who:"Frank Gambale", title:"Improvisation Made Easier", unit:"U3, reordonat",
+    body:"Ideea valoroasă e legătura scală ↔ acordurile ei. Ordinea noastră: Aeolian, Dorian, Ionian întâi; Mixolydian, Lydian, Phrygian ca culori; exoticul târziu, doar dacă trage urechea." },
+  { who:"Frank Gambale", title:"Technique Book 1 + 2", unit:"U6, selectiv",
+    body:"Economy picking și eficiența mișcării. Tehnica ta e deja decentă, deci intră doar ce deblochează fraze — sweep-ul doar dacă îl ceri, nu e necesar pentru improvizație." },
+  { who:"Mick Goodrick", title:"The Advancing Guitarist", unit:"U1, U4, U5 — antidotul anti-robot",
+    body:"Gândire creativă și studiu construit de tine: o singură coardă, puține note, pauze obligatorii, aceeași idee în alt ritm sau alt final. Constrângerea care te face să spui ceva." },
+  { who:"Al Di Meola", title:"A Guide to Chords, Scales & Arpeggios", unit:"U2–U4, precizie",
+    body:"Ritm, acuratețe, arpegii curate. Intră ca disciplină a aterizării: nota-țintă la timp, articulată clar — diferența dintre „pe grid” și „cu intenție”." }
+];
+var UNITS = [
+  { u:"U1", t:"Harta gâtului", d:"Ancore, octave, intervale ca sunete. Lecția asta." },
+  { u:"U2", t:"Acorduri care sună a tine", d:"Triade, inversiuni, voice leading, voicing-uri deschise." },
+  { u:"U3", t:"Scale ca sunete", d:"Moduri ca culori peste acorduri, note-țintă la schimbare." },
+  { u:"U4", t:"Frazare anti-robot", d:"Motive, pauze, ritm, nota „greșită” rezolvată. Preview jucabil în lecția avansată de mai sus." },
+  { u:"U5", t:"Compoziție ghidată", d:"Riff + melodie, secțiuni, dezvoltare de motiv." },
+  { u:"U6", t:"Tehnici în context", d:"Tapping melodic, hybrid/selective picking în frază." }
+];
+document.getElementById("booksGrid").innerHTML = BOOKS.map(function(b){
+  return '<div class="book"><div class="who">' + esc(b.who) + "</div><h3>" + esc(b.title) +
+    "</h3><p>" + esc(b.body) + '</p><div class="unit">' + esc(b.unit) + "</div></div>";
+}).join("");
+document.getElementById("unitsGrid").innerHTML = UNITS.map(function(u, i){
+  return '<div class="unit-card' + (i === 0 ? " now" : "") + '"><div class="u">' + u.u +
+    (i === 0 ? " · ești aici" : "") + '</div><div class="t">' + esc(u.t) + "</div><p>" + esc(u.d) + "</p></div>";
+}).join("");
+
+/* ============================== controale globale ============================== */
+document.querySelectorAll("[data-lesson]").forEach(function(b){
+  b.addEventListener("click", function(){ switchLesson(b.dataset.lesson); });
+});
+document.getElementById("str6").addEventListener("click", function(){ setStrings(6); });
+document.getElementById("str7").addEventListener("click", function(){ setStrings(7); });
+function setStrings(n){
+  if (state.strings === n) return;
+  state.strings = n;
+  document.getElementById("str6").classList.toggle("on", n === 6);
+  document.getElementById("str7").classList.toggle("on", n === 7);
+  state.play = null; /* pool-ul de ancore se schimbă cu coarda B joasă */
+  renderStep(state.step, true);
+}
+document.getElementById("micBtn").addEventListener("click", function(){
+  if (state.micOn){ stopMic(false); refreshStageMode(); }
+  else startMic();
+});
+document.querySelectorAll("[data-chan]").forEach(function(b){
+  b.addEventListener("click", function(){
+    mic.channel = b.dataset.chan === "auto" ? "auto" : +b.dataset.chan;
+    document.querySelectorAll("[data-chan]").forEach(function(x){
+      x.classList.toggle("on", x === b);
+    });
+  });
+});
+document.getElementById("manualBtn").addEventListener("click", function(){
+  state.manual = !state.manual;
+  updateManualUI();
+  refreshStageMode();
+});
+renderHeader();
+renderStep(0, true);
+</script>
+</body>
+</html>
