@@ -487,6 +487,25 @@
   #mixCard .mix-row{margin:2px 0}
   #mixCard .mix-row input[type=range]{min-height:22px}
   #mixCard select{padding:8px 10px;min-height:2.25rem}
+  /* rail dreapta pliabil, ca roadmap-ul: bandă îngustă cu nota tunerului */
+  .shell.side-folded{grid-template-columns:276px minmax(0,1fr) 62px}
+  .shell.folded.side-folded{grid-template-columns:62px minmax(0,1fr) 62px}
+  @media (max-width:1280px){
+    .shell.side-folded{grid-template-columns:240px minmax(0,1fr) 62px}
+    .shell.folded.side-folded{grid-template-columns:62px minmax(0,1fr) 62px}
+  }
+  @media (min-width:1121px){
+    .shell.side-folded .side{padding:12px 6px;overflow:hidden}
+    .shell.side-folded #audioCard{padding:10px 2px}
+    .shell.side-folded .tuner-head{justify-content:center}
+    .shell.side-folded #micState,.shell.side-folded #mixCard,
+    .shell.side-folded .tuner .freq,.shell.side-folded .cents,
+    .shell.side-folded .cents-labels,.shell.side-folded .chan-wrap,
+    .shell.side-folded .level,.shell.side-folded #micError{display:none}
+    .shell.side-folded .tuner .note{height:34px;font-size:19px}
+    .shell.side-folded .tuner .note small{font-size:12px}
+  }
+  @media (max-width:1120px){ #sideToggle{display:none} }
   @media (max-width:1280px){
     .shell{grid-template-columns:240px minmax(0,1fr) 302px}
     .shell.folded{grid-template-columns:62px minmax(0,1fr) 302px}
@@ -617,6 +636,7 @@
         <div class="tuner-head">
           <span class="pill warn" id="micState">pornește…</span>
           <button class="btn ghost small" id="mixToggle" type="button" aria-expanded="false" aria-controls="mixCard">Mixer ▾</button>
+          <button class="rail-toggle" id="sideToggle" type="button" aria-label="Restrânge / extinde tunerul și mixerul" aria-expanded="true">›</button>
         </div>
         <div class="tuner">
           <div class="note" id="tunerNote">—</div>
@@ -6102,6 +6122,28 @@ if (mixToggleBtn) mixToggleBtn.addEventListener("click", function(){
     shell.classList.add("rail-open");
   });
   document.getElementById("railBackdrop").addEventListener("click", closeRail);
+})();
+/* tuner+mixer pliabile (desktop), ca roadmap-ul; starea rămâne pe dispozitiv */
+(function(){
+  var shell = document.getElementById("shell");
+  var btn = document.getElementById("sideToggle");
+  try {
+    if (localStorage.getItem("guitar-side-folded") === "1") shell.classList.add("side-folded");
+  } catch(e){}
+  function syncSideToggle(){
+    var folded = shell.classList.contains("side-folded");
+    btn.textContent = folded ? "‹" : "›";
+    btn.setAttribute("aria-expanded", folded ? "false" : "true");
+  }
+  syncSideToggle();
+  btn.addEventListener("click", function(){
+    shell.classList.toggle("side-folded");
+    try {
+      localStorage.setItem("guitar-side-folded",
+        shell.classList.contains("side-folded") ? "1" : "0");
+    } catch(e){}
+    syncSideToggle();
+  });
 })();
 /* pornire: reluăm lecția unde ai rămas (dacă e deblocată), altfel următoarea */
 state.lesson = (progress.last && lessonUnlocked(progress.last)) ? progress.last : nextLessonId();
