@@ -717,14 +717,12 @@ var state = {
   lesson: "u1",
   step: 0,
   u1Step: 0,
-  done: [false,false,false,false,false],
+  done: [false,false,false,false],
   micOn: false,
   conceptFilter: "both",
   play: null,        /* starea pasului 3 */
-  variation: null,   /* starea pasului 4 */
-  capture: null,     /* starea pasului 5 */
-  stats: { correct:0, wrong:0, times:[] },
-  criteria: {}
+  capture: null,     /* starea pasului 4 (ideea peste backing) */
+  stats: { correct:0, wrong:0, times:[] }
 };
 function stringNumbers(){ return state.strings === 7 ? [1,2,3,4,5,6,7] : [1,2,3,4,5,6]; }
 
@@ -1838,6 +1836,7 @@ function pluckSynth(midi, t, dur, gain, bright, opts){
   pickG.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
   pick.connect(pickF); pickF.connect(pickG); pickG.connect(AU.leadIn);
   src.start(t); src.stop(t + dur + 0.12);
+  AU.leadVoices.push({ src:src, gain:g, peak:ksGain * 1.25, start:t, end:t + dur });
   pick.start(t, Math.random() * 1.5); pick.stop(t + 0.04);
 }
 
@@ -2194,13 +2193,13 @@ var RIFF = [
   40,null,null,40, null,null,43,null, 45,null,null,47, null,null,50,null,
   40,null,null,40, null,null,43,null, 45,null,47,null, 52,null,null,null
 ];
-var loop = { playing:false, timer:null, step:0, nextTime:0, onStep:null, barsLeft:Infinity, highlightE:true, cycle:0, riffOffCycles:null };
+var loop = { playing:false, timer:null, step:0, nextTime:0, onStep:null, barsLeft:Infinity, highlightE:true, cycle:0, riffOff:false };
 function loopStart(onStep, bars, opts){
   var ctx = audioCtx();
   if (AU.delayNode) AU.delayNode.delayTime.setTargetAtTime(60 / BPM * 0.75, ctx.currentTime, 0.05);
   loopStop();
-  setPaletteContext((opts && opts.palette) || "rhodes"); /* U1 = Rhodes, variația = Funk */
-  loop.riffOffCycles = (opts && opts.riffOffCycles) || null;
+  setPaletteContext((opts && opts.palette) || "rhodes"); /* U1 = Rhodes */
+  loop.riffOff = !!(opts && opts.riffOff); /* riff oprit pe toate ciclurile: rămâne doar backing-ul */
   loop.playing = true; loop.step = 0; loop.cycle = 0; loop.onStep = onStep || null;
   loop.barsLeft = (bars == null ? Infinity : bars);
   loop.nextTime = ctx.currentTime + 0.08;
@@ -2276,11 +2275,11 @@ function scheduleStep(s, t){
     bassNote(40, t + swing + 0.004, 0.15, 0.15, { ghost:true, vel:0.22 });
   if (bar === 1 && st === 15 && cyc % 4 === 3)
     bassNote(39, t + swing + 0.003, 0.16, 0.19, { vel:0.42, staccato:true }); /* Eb -> E, apropiere cromatică */
-  /* riff-ul de chitară, în față; în ciclurile de răspuns (ex. 4) riff-ul tace
-     și rămâne doar backing-ul, ca să cânți tu peste el.
+  /* riff-ul de chitară, în față; cu riffOff (pasul 4) riff-ul tace pe toate
+     ciclurile și rămâne doar backing-ul, ca să cânți tu peste el.
      Interpretare, nu grid: accente pe timpii tari, notele slabe laid-back,
      palm mute pe E-urile joase, legato/slide pe urcările treptate. */
-  var riffOn = !(loop.riffOffCycles && loop.riffOffCycles.indexOf(cyc) >= 0);
+  var riffOn = !loop.riffOff;
   var note = RIFF[s];
   if (riffOn && note != null){
     var isE = (note % 12 === 4);
@@ -2689,8 +2688,7 @@ var STEPS_META = [
   { t:"Auzi", d:"riff-ul în E minor, ancora evidențiată" },
   { t:"Conceptul, pe gât", d:"unde locuiesc E și A" },
   { t:"Cânți, cu detecție", d:"note-țintă în ordine aleatorie" },
-  { t:"Variația ta", d:"răspunzi riff-ului peste backing" },
-  { t:"Ideea salvată", d:"fraza ta rămâne în joc" }
+  { t:"Ideea ta", d:"peste backing, fără riff" }
 ];
 function srcFooter(book, topic, concept){
   return '<div class="src"><b>Sursă:</b> ' + esc(book) + " — " + esc(topic) +
@@ -2870,7 +2868,7 @@ function stepPlay(stage){
       srcFooter("Mick Goodrick, The Advancing Guitarist + Al Di Meola, A Guide to Chords, Scales & Arpeggios",
         "exerciții deschise cu constrângeri + precizie și acuratețe",
         "o singură sarcină clară, repetată în contexte diferite, până devine reflex muzical") +
-      navRow("Conceptul", "Variația ta");
+      navRow("Conceptul", "Ideea ta");
     stage.querySelector("#againBtn").addEventListener("click", function(){
       state.play = null; renderStep(2, true);
     });
@@ -2901,7 +2899,7 @@ function stepPlay(stage){
     srcFooter("Mick Goodrick, The Advancing Guitarist + Al Di Meola, A Guide to Chords, Scales & Arpeggios",
       "exerciții deschise cu constrângeri + precizie și acuratețe",
       "o singură sarcină clară, repetată în contexte diferite, până devine reflex muzical") +
-    navRow("Conceptul", "Variația ta");
+    navRow("Conceptul", "Ideea ta");
   P.startedAt = Date.now();
   var hintBtn = stage.querySelector("#hintBtn");
   if (hintBtn) hintBtn.addEventListener("click", function(){ P.hint = true; renderStep(2, true); });
@@ -2939,176 +2937,13 @@ onDetectedNote(function(midi){
       (P.wrongThis >= 2 && !P.hint ? ". Apasă „Arată-mi-o pe gât” dacă vrei ajutorul." : "."), "bad");
 });
 
-/* ---- Pasul 4: Variația — întrebare–răspuns peste backing ----
-   Riff-ul întreabă (2 măsuri, cu chitara jocului), backing-ul continuă singur
-   (2 măsuri, fără riff) și tu răspunzi cu o secvență scurtă de ținte, în
-   ordine, pe groove. Nu e „detectează E, apoi G” la întâmplare: fiecare
-   secvență are un sens — culoare minoră → acasă, respectiv urcare → acasă. */
-var VAR_ROUNDS = [
-  {
-    title: "Răspunsul care închide",
-    why: "<b>G3</b> e terța minoră — nota care spune „suntem în minor”. <b>E3</b> e tonica, acasă. " +
-      "Coborârea G3 → E3 peste backing sună ca o frază încheiată, nu ca două note izolate: prima colorează, a doua rezolvă.",
-    seq: [
-      { midi:55, full:"G3", string:3, where:"coarda 3 (G)", role:"terța minoră — culoarea" },
-      { midi:52, full:"E3", string:4, where:"coarda 4 (D)", role:"tonica — acasă" }
-    ]
-  },
-  {
-    title: "Răspunsul care urcă și aterizează",
-    why: "<b>A2</b> e ancora a doua, <b>B2</b> e cvinta — tensiune care cere continuare, <b>E3</b> închide. " +
-      "Urcarea A2 → B2 → E3 e scheletul a jumătate din riff-urile în E minor: pleci de pe ancoră, creezi tensiune, aterizezi acasă, pe timp.",
-    seq: [
-      { midi:45, full:"A2", string:5, where:"coarda 5 (A)", role:"ancora a doua" },
-      { midi:47, full:"B2", string:5, where:"coarda 5 (A)", role:"cvinta — tensiunea" },
-      { midi:52, full:"E3", string:4, where:"coarda 4 (D)", role:"tonica — acasă" }
-    ]
-  }
-];
-function stepVariation(stage){
-  if (!state.variation)
-    state.variation = { round:0, phase:"ready", idx:0, extra:0 };
-  var V = state.variation;
-  if (V.round >= VAR_ROUNDS.length){
-    stage.innerHTML =
-      "<h2>4 · Ai răspuns riff-ului, de două ori</h2>" +
-      '<p class="sub">Același riff, două răspunsuri cu sens diferit: <b>G3 → E3</b> închide, ' +
-      "<b>A2 → B2 → E3</b> urcă și aterizează. Asta e diferența dintre shape și frază: nu notele în sine, " +
-      "ci <b>ordinea lor peste groove și nota pe care termini</b>. În unitățile următoare, răspunsurile " +
-      "devin terțe și septime peste acorduri care se schimbă.</p>" +
-      '<div class="row"><button class="btn ghost" id="varAgain" type="button">↻ Reia cele două răspunsuri</button></div>' +
-      srcFooter("Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist",
-        "„The 'Wrong' Notes” + variație sub constrângere",
-        "întrebare–răspuns peste backing: țintele și ordinea sunt date, ritmul și drumul dintre ele sunt ale tale") +
-      navRow("Cânți", "Ideea salvată");
-    stage.querySelector("#varAgain").addEventListener("click", function(){
-      state.variation = null; renderStep(3, true);
-    });
-    return;
-  }
-  var R = VAR_ROUNDS[V.round];
-  var modeNote = !state.micOn
-    ? '<div class="alert"><b>Intrarea audio nu e pornită.</b> Pornește automat; verifică permisiunea de microfon ca răspunsul să fie verificat.</div>' : "";
-  var phaseLabel = V.phase === "riff" ? "① Ascultă riff-ul — nu cânta încă"
-    : V.phase === "window" ? "② Acum tu — răspunde peste backing"
-    : V.phase === "done" ? "✓ Răspuns complet"
-    : "Pregătit când ești tu";
-  var feedback = V.feedback ||
-    (V.phase === "riff" ? "Riff-ul întreabă. Pregătește prima notă: " + R.seq[0].full + " (" + R.seq[0].where + ")."
-    : V.phase === "window" ? "Backing-ul continuă fără riff — cântă secvența în ordine: " +
-        R.seq.map(function(n){ return n.full; }).join(" → ") + "."
-    : "Apasă start: riff-ul cântă 2 măsuri, apoi backing-ul rămâne singur 2 măsuri pentru răspunsul tău.");
-  stage.innerHTML =
-    "<h2>4 · Răspunde riff-ului</h2>" +
-    '<p class="sub">Runda ' + (V.round + 1) + " din 2 · <b>" + esc(R.title) + "</b>. Cum funcționează, pas cu pas:</p>" +
-    '<div class="explain-box" style="margin:0 0 14px"><p>' +
-    "<b>1.</b> Riff-ul cântă 2 măsuri peste backing (chitara jocului). Tu doar asculți și te pregătești.<br>" +
-    "<b>2.</b> Riff-ul tace, dar <b>backing-ul continuă</b> încă 2 măsuri — pian, pad, bas, tobe. Acolo răspunzi tu, pe groove.<br>" +
-    "<b>3.</b> Cânți secvența de mai jos <b>în ordine</b>. Poți adăuga note între ele sau lăsa pauze — ritmul e al tău. " +
-    "Doar țintele, în ordine, trebuie auzite înainte să se termine fereastra.</p>" +
-    '<p style="margin-top:8px">' + R.why + "</p></div>" + modeNote +
-    '<div class="prompt-card"><div class="phase-label" id="varPhase">' + esc(phaseLabel) + "</div>" +
-    '<div class="seq" id="varSeq">' + R.seq.map(function(n, i){
-        var cls = "seq-step" + (V.phase === "window" && i === V.idx ? " now" : "") +
-                  ((V.phase === "done" || i < V.idx) ? " done" : "");
-        return (i ? '<span class="seq-arrow">→</span>' : "") +
-          '<div class="' + cls + '"><div class="sn">nota ' + (i + 1) + (i < V.idx || V.phase === "done" ? " ✓" : "") + '</div>' +
-          '<div class="big">' + n.full + ' <span class="str">· coarda ' + n.string + '</span></div><div class="where2">' + esc(n.where) + "</div>" +
-          '<div class="where2">' + esc(n.role) + "</div></div>";
-      }).join("") + "</div>" +
-    '<div class="feedback info" id="varFeedback">' + esc(feedback) + "</div>" +
-    '<div class="row" style="justify-content:center;margin-top:8px">' +
-    '<button class="btn" id="varPlay" type="button">' +
-      (V.phase === "riff" || V.phase === "window" ? "↻ Reia runda" : "▶ Start — riff, apoi răspunsul tău") + "</button>" +
-    '<button class="btn ghost small" id="varHear" type="button">♪ Auzi secvența</button>' +
-    "</div></div>" +
-    beatbarHTML() +
-    '<p class="hint" style="color:var(--faint);font-size:13px;margin:8px 0 0">Bara de mai sus: primele 2 măsuri = riff-ul, ' +
-    "următoarele 2 = fereastra ta de răspuns. Dacă fereastra se termină înainte să termini secvența, runda se reia — fără penalizare.</p>" +
-    srcFooter("Guthrie Govan, Creative Guitar II + Mick Goodrick, The Advancing Guitarist",
-      "„The 'Wrong' Notes” + variație sub constrângere",
-      "întrebare–răspuns peste backing: țintele și ordinea sunt date, ritmul și drumul dintre ele sunt ale tale") +
-    navRow("Cânți", "Ideea salvată");
-  stage.querySelector("#varHear").addEventListener("click", function(){
-    var ctx = audioCtx(), t = ctx.currentTime + 0.05;
-    R.seq.forEach(function(n, i){ pluck(n.midi, t + i * 0.55, 0.9, 0.30, true); });
-  });
-  stage.querySelector("#varPlay").addEventListener("click", function(){
-    V.phase = "riff"; V.idx = 0; V.extra = 0; V.feedback = null;
-    loop.highlightE = true;
-    var stepsSeen = 0;
-    loop.onEnd = function(){
-      if (V.phase === "done") return;
-      V.phase = "ready"; V.idx = 0;
-      V.feedback = "Fereastra s-a terminat înainte de ultima notă. Reia runda — aceeași secvență, mai simplu: " +
-        R.seq.map(function(n){ return n.full; }).join(" → ") + ", fără note în plus.";
-      if (state.lesson === "u1" && state.step === 3) renderStep(3, true);
-    };
-    /* 2 cicluri: primul cu riff, al doilea doar backing (fereastra de răspuns) */
-    loopStart(function(s){
-      paintBeat(s);
-      stepsSeen++;
-      /* fereastra se deschide exact după cele 32 de pași ai riff-ului */
-      if (stepsSeen === STEPS + 1 && V.phase === "riff"){
-        V.phase = "window";
-        if (state.lesson === "u1" && state.step === 3) renderStep(3, true);
-      }
-    }, 2, { riffOffCycles:[1], palette:"funk" });
-    renderStep(3, true);
-  });
-}
-function variationSuccess(stage){
-  var V = state.variation;
-  if (!V || V.phase !== "window") return;
-  V.phase = "done"; V.feedback = null;
-  loopStop(); loop.onEnd = null;
-  var R = VAR_ROUNDS[V.round];
-  var f = stage.querySelector("#varFeedback");
-  if (f){
-    f.textContent = "Răspuns complet: " + R.seq.map(function(n){ return n.full; }).join(" → ") +
-      (V.extra ? " (cu " + V.extra + (V.extra === 1 ? " notă" : " note") + " în plus, ale tale)." : ". Curat, fără note în plus.");
-    f.className = "feedback ok";
-  }
-  var ph = stage.querySelector("#varPhase");
-  if (ph) ph.textContent = "✓ Răspuns complet";
-  V.round++;
-  if (V.round >= VAR_ROUNDS.length){ state.done[3] = true; renderStepsNav(); }
-  else { V.phase = "ready"; V.idx = 0; }
-  setTimeout(function(){ if (state.lesson === "u1" && state.step === 3) renderStep(3, true); }, 1400);
-}
-onDetectedNote(function(midi){
-  if (state.lesson !== "u1" || state.step !== 3) return;
-  var V = state.variation;
-  if (!V || V.phase !== "window" || V.round >= VAR_ROUNDS.length) return;
-  var R = VAR_ROUNDS[V.round];
-  var target = R.seq[V.idx];
-  var stage = document.getElementById("stage");
-  if (midi === target.midi){
-    V.idx++;
-    if (V.idx >= R.seq.length){ variationSuccess(stage); return; }
-    V.feedback = "✓ " + target.full + ". Următoarea: " + R.seq[V.idx].full + " (" + R.seq[V.idx].where + ").";
-    renderStep(3, true);
-    return;
-  }
-  /* notă în plus între ținte: permisă, e frazarea ta — dar o notă-țintă
-     cântată prea devreme nu sare peste ordine */
-  var later = R.seq.slice(V.idx + 1).some(function(n){ return n.midi === midi; });
-  if (later){
-    V.feedback = "Am auzit " + midiName(midi) + " — e în secvență, dar mai târziu. Întâi " +
-      target.full + " (" + target.where + "), apoi restul, în ordine.";
-  } else if (midi % 12 === target.midi % 12){
-    V.feedback = "Am auzit " + midiName(midi) + " — nota bună, octava greșită. Ținta e " +
-      target.full + " (" + target.where + ").";
-  } else {
-    V.extra++;
-    V.feedback = "Notă în plus (" + midiName(midi) + ") — e voie, e frazarea ta. Ținta următoare rămâne " +
-      target.full + ".";
-  }
-  var f = stage.querySelector("#varFeedback");
-  if (f){ f.textContent = V.feedback; f.className = "feedback info"; }
-});
-
-/* ---- Pasul 5: Ideea salvată ---- */
+/* ---- Pasul 4: Ideea ta peste backing ----
+   Backing-ul (pian/pad/bas/tobe, FĂRĂ riff-ul de chitară al jocului) pornește
+   automat la intrarea în pas, în buclă, cu capturarea notelor pornită: faci
+   ideea ta peste el și o salvezi. Oprirea manuală e respectată la re-render-uri
+   din același pas (backingStopped); reintrarea din alt pas îl repornește
+   (stopAllLoops resetează backingStopped). La salvare backing-ul se oprește
+   și rămâne oprit. */
 var IDEAS_KEY = "guitar-theory-lessons-ideas-v1";
 function loadIdeas(){
   try { return JSON.parse(localStorage.getItem(IDEAS_KEY) || "[]"); } catch(e){ return []; }
@@ -3116,17 +2951,28 @@ function loadIdeas(){
 function saveIdeas(list){
   try { localStorage.setItem(IDEAS_KEY, JSON.stringify(list)); } catch(e){}
 }
+function startIdeaBacking(C){
+  C.recording = true;
+  C.backingStopped = false;
+  loop.highlightE = false;
+  loop.onEnd = null;
+  loopStart(paintBeat, null, { riffOff:true });
+}
 function stepIdea(stage){
-  if (!state.capture) state.capture = { notes:[], recording:false, lastAt:0 };
+  if (!state.capture)
+    state.capture = { notes:[], recording:false, lastAt:0, backingStopped:false };
   var C = state.capture;
+  /* pornire automată la intrarea în pas; dacă utilizatorul l-a oprit manual
+     (sau tocmai a salvat ideea), re-render-urile nu-l repornesc singure */
+  if (!C.recording && !C.backingStopped) startIdeaBacking(C);
   var avg = state.stats.times.length
     ? (state.stats.times.reduce(function(a,b){return a+b;},0) / state.stats.times.length / 1000).toFixed(1) : null;
-  var ideas = loadIdeas();
   stage.innerHTML =
-    "<h2>5 · Ideea ta, salvată</h2>" +
-    '<p class="sub">Ultimul minut e al tău: riff-ul cântă în buclă, tu improvizezi peste el cu ancorele de azi — ' +
-    "<b>E și A ca puncte de sprijin</b>, pauze între fraze. Jocul notează notele auzite și le salvează ca primă idee, " +
-    "reluabilă data viitoare. " + (!state.micOn
+    "<h2>4 · Ideea ta peste backing</h2>" +
+    '<p class="sub">Backing-ul a pornit automat, în buclă — <b>fără riff-ul de chitară al jocului</b>: ' +
+    "doar pian, pad, bas și tobe, ca să faci <b>ideea ta</b> peste el, cu ancorele de azi " +
+    "(<b>E și A ca puncte de sprijin</b>, pauze între fraze). Cât cântă backing-ul, jocul notează " +
+    "notele auzite; când fraza îți place, îi dai un nume și o salvezi. " + (!state.micOn
       ? "Fără detecție, construiești fraza apăsând pe gâtul de mai jos."
       : "Dacă vrei, poți adăuga note și apăsând pe gât.") + "</p>" +
     (avg ? '<div class="stat-row" style="margin:0 0 16px">' +
@@ -3134,7 +2980,7 @@ function stepIdea(stage){
       '<div class="stat"><div class="v">' + state.stats.wrong + '</div><div class="k">note greșite auzite</div></div>' +
       '<div class="stat"><div class="v">' + avg + ' s</div><div class="k">timp mediu / ancoră</div></div></div>' : "") +
     '<div class="row"><button class="btn" id="capBtn" type="button">' +
-      (C.recording ? "■ Oprește înregistrarea" : "● Înregistrează peste riff") + "</button>" +
+      (C.recording ? "■ Oprește backing-ul" : "▶ Pornește backing-ul") + "</button>" +
       '<button class="btn ghost small" id="capClear" type="button">Șterge fraza</button></div>' +
     beatbarHTML() +
     '<div class="capture-notes" id="capNotes" style="margin-top:14px">' +
@@ -3142,32 +2988,31 @@ function stepIdea(stage){
         : '<span class="empty">Fraza ta apare aici, notă cu notă…</span>') + "</div>" +
     '<div class="fb-wrap" id="capFb">' + fretboardHTML(anchorHighlights("both"), true) + "</div>" +
     '<div class="row" style="margin-top:14px;align-items:stretch">' +
-      '<input type="text" id="ideaName" placeholder="Numele ideii (ex. primul riff în E minor)" ' +
+      '<input type="text" id="ideaName" placeholder="Numele ideii (ex. prima idee în E minor)" ' +
       'style="flex:1;min-width:220px" maxlength="80">' +
       '<button class="btn teal" id="ideaSave" type="button"' + (C.notes.length ? "" : " disabled") + ">Salvează ideea</button></div>" +
     '<p class="hint" style="color:var(--faint);font-size:13px;margin:8px 0 0">Ideile se salvează doar în browserul ăsta, pe PC-ul ăsta.</p>' +
     '<div id="ideasList">' + ideasListHTML() + "</div>" +
-    criteriaHTML() +
     srcFooter("Mick Goodrick, The Advancing Guitarist + Guthrie Govan, Creative Guitar 1",
       "studiul construit de tine + „General Stuff” (de ce cânți așa)",
-      "sesiunea se termină cu o idee a ta, nu cu un test bifat — mecanismul anti-uitare") +
-    navRow("Variația ta", null);
+      "backing fără riff, ca să-ți faci ideea peste el; sesiunea se termină cu o idee a ta, nu cu un test bifat — mecanismul anti-uitare") +
+    navRow("Cânți", null);
   bindFretboardClicks(stage.querySelector("#capFb"), function(midi){
     C.notes.push(midi);
     if (C.notes.length > 48) C.notes.shift();
-    renderStep(4, true);
+    renderStep(3, true);
   });
   stage.querySelector("#capBtn").addEventListener("click", function(){
-    if (C.recording){ C.recording = false; loopStop(); paintBeat(-1); renderStep(4, true); }
-    else {
-      C.recording = true;
-      loop.highlightE = false;
-      loopStart(paintBeat);
-      renderStep(4, true);
+    if (C.recording){
+      C.recording = false; C.backingStopped = true;
+      loopStop(); paintBeat(-1); renderStep(3, true);
+    } else {
+      startIdeaBacking(C);
+      renderStep(3, true);
     }
   });
   stage.querySelector("#capClear").addEventListener("click", function(){
-    C.notes = []; renderStep(4, true);
+    C.notes = []; renderStep(3, true);
   });
   stage.querySelector("#ideaSave").addEventListener("click", function(){
     if (!C.notes.length) return;
@@ -3177,15 +3022,15 @@ function stepIdea(stage){
     list.unshift({ name:name, notes:C.notes.slice(), lesson:"u1", tag:"U1 · Lecția 1 · Ancorele E și A",
       when:new Date().toLocaleString("ro-RO", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }) });
     saveIdeas(list);
-    C.notes = []; C.recording = false; loopStop();
-    state.done[4] = true; markLessonDone("u1"); renderStepsNav();
-    renderStep(4, true);
+    stopIdeaPlayback();
+    C.notes = []; C.recording = false; C.backingStopped = true; loopStop();
+    state.done[3] = true; markLessonDone("u1"); renderStepsNav();
+    renderStep(3, true);
   });
   bindIdeaButtons(stage);
-  bindCriteria(stage);
 }
 onDetectedNote(function(midi){
-  if (state.lesson !== "u1" || state.step !== 4) return;
+  if (state.lesson !== "u1" || state.step !== 3) return;
   var C = state.capture;
   if (!C || !C.recording) return;
   var now = Date.now();
@@ -3199,54 +3044,6 @@ onDetectedNote(function(midi){
   var saveBtn = document.getElementById("ideaSave");
   if (saveBtn) saveBtn.disabled = false;
 });
-function criteriaHTML(){
-  var qs = [
-    { id:"detect", q:"Detecția a recunoscut notele corect?" },
-    { id:"latency", q:"Răspunsul a venit imediat după notă?" },
-    { id:"music", q:"Ai simțit că ai cântat, nu că ai dat un test?" }
-  ];
-  return '<h3 style="margin:26px 0 4px;font-size:18px">Verdictul prototipului</h3>' +
-    '<p class="sub" style="margin-bottom:0">Notează-le sincer — din ele decidem dacă construim tot jocul pe ruta asta.</p>' +
-    '<div class="criteria">' + qs.map(function(item){
-      return '<div class="crit"><div class="q">' + esc(item.q) + '</div><div class="opts">' +
-        ["Da","Parțial","Nu"].map(function(opt){
-          return '<button type="button" data-crit="' + item.id + '" data-val="' + opt + '"' +
-            (state.criteria[item.id] === opt ? ' class="on"' : "") + ">" + opt + "</button>";
-        }).join("") + "</div></div>";
-    }).join("") + "</div>" +
-    '<div class="row" style="margin-top:14px"><button class="btn ghost small" id="copyVerdict" type="button">Copiază verdictul</button>' +
-    '<span id="copyMsg" style="color:var(--muted);font-size:14px"></span></div>';
-}
-function bindCriteria(stage){
-  stage.querySelectorAll("[data-crit]").forEach(function(b){
-    b.addEventListener("click", function(){
-      state.criteria[b.dataset.crit] = b.dataset.val;
-      stage.querySelectorAll('[data-crit="' + b.dataset.crit + '"]').forEach(function(x){
-        x.classList.toggle("on", x === b);
-      });
-    });
-  });
-  var copyBtn = stage.querySelector("#copyVerdict");
-  if (copyBtn) copyBtn.addEventListener("click", function(){
-    var avg = state.stats.times.length
-      ? (state.stats.times.reduce(function(a,b){return a+b;},0) / state.stats.times.length / 1000).toFixed(1) : "—";
-    var text = "Prototip U1 — verdict:\n" +
-      "• Detecție corectă: " + (state.criteria.detect || "nenotat") + "\n" +
-      "• Latență imediată: " + (state.criteria.latency || "nenotat") + "\n" +
-      "• S-a simțit a cântat: " + (state.criteria.music || "nenotat") + "\n" +
-      "• Ancore: " + state.stats.correct + " corecte, " + state.stats.wrong +
-      " greșite, timp mediu " + avg + " s\n" +
-      "• Intrare: " + (mic.deviceLabel || "detecție pornită") +
-      ", " + state.strings + " corzi";
-    var msg = stage.querySelector("#copyMsg");
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ msg.textContent = "Copiat — lipește-l în chat."; },
-        function(){ msg.textContent = text; });
-    } else msg.textContent = text;
-  });
-}
-
-
 /* ============================== lecția avansată (preview U4/U5) ============================== */
 /* Progresie originală i–VI–III–VII în E minor, 84 BPM. Aceeași colecție de note
    (E Aeolian / G major) peste toate acordurile — se schimbă funcția, nu scala. */
@@ -3443,17 +3240,77 @@ function ideasListHTML(){
       '<button class="btn ghost small" data-del-idea="' + i + '" type="button">Șterge</button></div></div>';
   }).join("");
 }
+/* Redarea unei idei salvate: o singură redare la un moment dat, în toate
+   lecțiile. Notele NU se programează toate în avans (dampVoices sare peste
+   vocile programate în viitor, deci n-ar mai putea fi anulate): se cântă notă
+   cu notă, cu token + timer anulabil. Al doilea click pe aceeași idee oprește
+   redarea — inclusiv nota care sună în acel moment (damp strict pe vocile
+   pornite de redare); click pe altă idee o oprește pe cea curentă întâi. */
+var ideaPlayback = { token:0, timer:null, btn:null, key:null, voices:[] };
+function ideaKey(idea){
+  return JSON.stringify([idea.name, idea.when, idea.lesson, idea.notes]);
+}
+function stopIdeaPlayback(){
+  ideaPlayback.token++; /* invalidează timer-ul redării curente */
+  if (ideaPlayback.timer){ clearTimeout(ideaPlayback.timer); ideaPlayback.timer = null; }
+  if (AC && AU && ideaPlayback.voices.length)
+    dampVoices(ideaPlayback.voices.slice(), AC.currentTime, 0, 0.008, true);
+  ideaPlayback.voices = [];
+  if (ideaPlayback.btn) ideaPlayback.btn.textContent = "▶ Ascult-o";
+  ideaPlayback.btn = null;
+  ideaPlayback.key = null;
+}
+function playIdea(idea, btn){
+  stopIdeaPlayback();
+  var token = ideaPlayback.token;
+  ideaPlayback.btn = btn;
+  ideaPlayback.key = ideaKey(idea);
+  ideaPlayback.voices = [];
+  btn.textContent = "■ Oprește";
+  audioCtx();
+  var i = 0;
+  function next(){
+    if (token !== ideaPlayback.token) return;
+    if (i >= idea.notes.length){
+      /* lasă ultima notă să sune, apoi butonul revine la „▶ Ascult-o” */
+      ideaPlayback.timer = setTimeout(function(){
+        if (token === ideaPlayback.token) stopIdeaPlayback();
+      }, 550);
+      return;
+    }
+    var before = AU ? AU.leadVoices.slice() : [];
+    pluck(idea.notes[i], null, 0.5, 0.24, true);
+    if (AU) AU.leadVoices.forEach(function(v){
+      if (before.indexOf(v) < 0 && ideaPlayback.voices.indexOf(v) < 0)
+        ideaPlayback.voices.push(v);
+    });
+    i++;
+    ideaPlayback.timer = setTimeout(next, 340);
+  }
+  next();
+}
 function bindIdeaButtons(stage){
+  var ideas = loadIdeas();
   stage.querySelectorAll("[data-play-idea]").forEach(function(b){
+    var idea = ideas[+b.dataset.playIdea];
+    /* re-render în timpul redării: butonul nou arată tot „■ Oprește” */
+    if (idea && ideaPlayback.key && ideaKey(idea) === ideaPlayback.key){
+      b.textContent = "■ Oprește";
+      ideaPlayback.btn = b;
+    }
     b.addEventListener("click", function(){
-      var idea = loadIdeas()[+b.dataset.playIdea];
-      if (!idea) return;
-      var ctx = audioCtx(), t = ctx.currentTime + 0.05;
-      idea.notes.forEach(function(m, i){ pluck(m, t + i * 0.34, 0.5, 0.24, true); });
+      var cur = loadIdeas()[+b.dataset.playIdea];
+      if (!cur || !cur.notes || !cur.notes.length) return;
+      if (ideaPlayback.key && ideaKey(cur) === ideaPlayback.key){
+        stopIdeaPlayback(); /* al doilea click pe aceeași idee: stop */
+        return;
+      }
+      playIdea(cur, b); /* altă idee: playIdea o oprește întâi pe cea curentă */
     });
   });
   stage.querySelectorAll("[data-del-idea]").forEach(function(b){
     b.addEventListener("click", function(){
+      stopIdeaPlayback();
       var list = loadIdeas(); list.splice(+b.dataset.delIdea, 1); saveIdeas(list);
       renderStep(state.step, true);
     });
@@ -5887,14 +5744,14 @@ onDetectedNote(function(midi){
 });
 
 /* ============================== navigare ============================== */
-var RENDERERS = [stepHear, stepConcept, stepPlay, stepVariation, stepIdea];
+var RENDERERS = [stepHear, stepConcept, stepPlay, stepIdea];
 var LESSON_HEAD = {
   u1: {
     tag: "U1 · Lecția 1 · Harta gâtului",
     title: 'Ancorele E și A <span class="thin">— fără tabel de memorat</span>',
     lede: "Ureche → chitară → nume. Auzi un riff în E minor, găsești unde locuiesc " +
       "<b>E (mi)</b> și <b>A (la)</b> pe corzile groase, le cânți pe ritm cu detecție reală prin Scarlett, " +
-      "apoi termini riff-ul în felul tău. ~12 minute, o singură idee a ta la final.",
+      "apoi faci o idee a ta peste backing-ul fără riff. ~12 minute, o singură idee a ta la final.",
     docTitle: "Guitar Theory Lessons — Ancorele E și A",
     authors: [["Guthrie Govan","Creative Guitar 1"],["Ted Greene","Chord Chemistry"],["Mick Goodrick","The Advancing Guitarist"],["Al Di Meola","A Guide to Chords, Scales & Arpeggios"]],
   },
@@ -5968,14 +5825,12 @@ function stopAllLoops(){
   loopStop(); loop.onEnd = null;
   advLoopStop(); adv.hearMode = null;
   genLoopStop();
-  if (state.capture) state.capture.recording = false;
+  stopIdeaPlayback();
+  if (state.capture){ state.capture.recording = false; state.capture.backingStopped = false; }
   if (adv.capture) adv.capture.recording = false;
   if (adv.play) adv.play.running = false;
   if (adv.variation && (adv.variation.phase === "playing" || adv.variation.phase === "window"))
     adv.variation.phase = "ready";
-  if (state.variation && (state.variation.phase === "riff" || state.variation.phase === "window")){
-    state.variation.phase = "ready"; state.variation.idx = 0; state.variation.feedback = null;
-  }
   var gl = genLesson(state.lesson);
   if (gl){
     var G = gs(gl.id);
@@ -6037,6 +5892,9 @@ function renderStepsNav(){
     (done.filter(Boolean).length / meta.length * 100) + "%";
 }
 function renderStep(i, keepScroll){
+  var metaLen = state.lesson === "adv" ? ADV_STEPS_META.length
+    : genLesson(state.lesson) ? GEN_STEPS_META.length : STEPS_META.length;
+  i = Math.max(0, Math.min(i, metaLen - 1)); /* clamp: lecția 1 are acum 4 pași */
   state.step = i;
   var gl = genLesson(state.lesson);
   if (state.lesson === "u1") state.u1Step = i;
@@ -6055,7 +5913,8 @@ function renderStep(i, keepScroll){
   if (!keepScroll) anchorStage();
 }
 function goStep(i){
-  if (i < 0 || i > 4) return;
+  var maxStep = (state.lesson === "adv" || genLesson(state.lesson)) ? 4 : STEPS_META.length - 1;
+  if (i < 0 || i > maxStep) return;
   stopAllLoops();
   renderStep(i, false);
 }
